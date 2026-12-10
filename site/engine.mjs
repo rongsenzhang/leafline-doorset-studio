@@ -32,7 +32,7 @@ function normalize(field, value) {
   return { value: token };
 }
 
-function readCsv(input) {
+export function readCsv(input) {
   const source = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const records = [];
   let fields = [], value = '', line = 1, start = 1, quoted = false, closed = false;

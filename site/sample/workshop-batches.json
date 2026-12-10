@@ -1,0 +1,6 @@
+[
+  {"id":"Training batch A","quantity":20,"prepHoursEach":1.5,"assemblyHoursEach":2,"eligible":true},
+  {"id":"Training batch B","quantity":18,"prepHoursEach":1,"assemblyHoursEach":2.5,"eligible":true},
+  {"id":"Training batch C","quantity":12,"prepHoursEach":2,"assemblyHoursEach":2,"eligible":true},
+  {"id":"West Wing D02","quantity":1,"prepHoursEach":0,"assemblyHoursEach":0,"eligible":false,"reason":"Technical evidence pending"}
+]

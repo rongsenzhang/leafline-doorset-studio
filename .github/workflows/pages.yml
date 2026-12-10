@@ -64,6 +64,8 @@ jobs:
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/v2-browser.mjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/intake-browser.mjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/handover-browser.mjs
+          PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/trial-browser.mjs
+          PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/blueprint-browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,31 @@
+.trial {padding-bottom:45px}
+.trial-head {padding:clamp(35px,6vw,84px) 0 28px}
+.trial-head h1 {font-size:clamp(43px,7vw,90px)}
+.trial section {padding:36px 0;border-top:1px solid var(--rule);scroll-margin:16px}
+.trial h2 {font-size:clamp(29px,4vw,50px);line-height:1.13}
+.trial h3 {font-size:19px;line-height:1.3;font-weight:600}
+.trial p:not(.eyebrow) {max-width:80ch;margin:12px 0;color:var(--muted)}
+.trial a {text-underline-offset:3px}
+.trial-links,.trial-sources,.pilot-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.trial-grid {display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.6fr);gap:20px;margin:22px 0}
+.trial-controls,.trial-readout,.trial-days article {padding:clamp(16px,2.1vw,29px);border:1px solid var(--rule);background:var(--card);min-width:0}
+.trial label,.trial small {display:block;font-size:14px;color:var(--muted)}
+.trial label {font-weight:600}
+.trial input,.trial select {min-width:0;max-width:100%;padding:7px;margin:3px 0 12px;min-height:42px}
+.trial input[type=number],.trial select,.trial input[type=range] {width:100%}
+.trial output {float:right}
+.trial details {padding:12px 0;border-top:1px solid var(--rule)}
+.trial summary {font-weight:600;cursor:pointer}
+.trial-assumptions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
+.trial-table {max-width:100%;overflow-x:auto;margin:12px 0}
+.trial table {width:100%;border-collapse:collapse;font-size:14px}
+.trial th,.trial td {text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.trial th {background:#eee}
+.trial-days {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.trial .trial-note {font-size:13px}
+.trial .pilot-actions label input {display:block;font-weight:400}
+.trial-bars {display:flex;height:13px;background:var(--rule);margin:10px 0 22px}
+.trial-bars span {background:var(--green)}
+#tradeoff svg {display:block;width:min(100%,570px);font:12px var(--sans);fill:var(--muted);margin:14px 0}
+.work-packages li {margin:9px 0}
+@media(max-width:700px){.trial-grid,.trial-days {grid-template-columns:1fr}.trial h1 {font-size:49px}.trial th,.trial td {padding:7px}.trial section {padding:25px 0}}

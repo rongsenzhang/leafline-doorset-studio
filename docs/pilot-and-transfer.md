@@ -1,6 +1,6 @@
 # From the public study to an industrial pilot
 
-Leeds describes a 32-month partnership role. The stages below are an indicative research and delivery plan. The project team would agree the actual dates, ownership and acceptance thresholds. [Candidate brief](https://jobs.leeds.ac.uk/Org/AdditionalInfo.aspx?ref=CSRIS1410&report=1)
+Leeds describes a 32-month partnership role. The work packages below overlap. Month numbers run from the agreed project start. The project team would agree the actual dates, ownership and acceptance thresholds. [Candidate brief](https://jobs.leeds.ac.uk/Org/AdditionalInfo.aspx?ref=CSRIS1410&report=1)
 
 ## Process discovery
 
@@ -19,11 +19,11 @@ The published project describes architects' drawings, specifications, site infor
 | Months | Work | Evidence for the next decision |
 | --- | --- | --- |
 | 1–4 | Observe enquiries, agree information owners, map revisions, select permitted historical cases. | An agreed current-state map, rates scope, data permissions, baseline timing protocol and evidence dictionary. |
-| 5–9 | Build a revision-aware corpus of plans, schedules, specifications and labelled decisions. | Independent review of a project-separated reference set, with disagreement and coverage recorded. |
-| 10–15 | Compare document extraction, drawing interpretation and matching with simple baselines. | Per-field scores, candidate-level precision/recall, missed conflicts and review minutes across drawing families. |
-| 16–21 | Integrate assembly evidence, price books and assisted quoting in a shadow workflow. | Side-by-side budgets with explained differences, withheld lines and approvals traceable to original documents. |
-| 22–27 | Trial the workflow with estimating, compliance, sales and production. | Observed operator tasks, exceptions, rework, deployment costs and revisions to the design. |
-| 28–32 | Transfer ownership, rehearse failure recovery, train maintainers and evaluate sustained use. | Named business and technical owners, maintained rule catalogue, repeatable evaluation and an agreed support route. |
+| 4–13 | Build a revision-aware corpus of plans, schedules, specifications and labelled decisions. | Independent review of a project-separated reference set, with disagreement and coverage recorded. |
+| 7–17 | Validate extraction and matching against simple baselines and encode controlled assembly assessments. | Per-field scores, project holdouts, source-linked boundary tests and approval of rule ownership. |
+| 14–23 | Integrate assembly evidence, price books and assisted quoting in a shadow workflow. | Side-by-side budgets with explained differences, withheld lines and approvals traceable to original documents. |
+| 20–28 | Trial the workflow with estimating, compliance, sales and production. | Observed operator tasks, exceptions, rework, deployment costs and revisions to the design. |
+| 26–32 | Transfer ownership, rehearse failure recovery, train maintainers and evaluate sustained use. | Named business and technical owners, maintained rule catalogue, repeatable evaluation and an agreed support route. |
 
 ## Staff walkthrough and measures
 

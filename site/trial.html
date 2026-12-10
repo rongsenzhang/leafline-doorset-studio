@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#252729"><title>Operations trial · Leafline</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="trial.css">
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to the experiment</a>
+<header class="topbar"><div class="wrap mast">
+  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Leafline</a>
+  <nav aria-label="Main navigation"><a href="intake.html">Intake</a><a href="assembly.html">Evidence</a><a href="handover.html">Handover</a><a href="trial.html" aria-current="page">Operations trial</a></nav>
+</div></header>
+<main class="wrap trial">
+  <header class="trial-head"><p class="eyebrow"><i></i>Operations research</p><h1>The review queue</h1>
+    <p>Choose which drawing marks an estimator inspects first. See the workload and the doors still to find, then compare review methods on paired pilot records.</p>
+    <nav class="trial-links" aria-label="Trial sections"><a href="#experiment">Drawing experiment</a><a href="#capacity">Workshop capacity</a><a href="#pilot">Pilot results</a><a href="#transfer">First 90 days</a></nav>
+  </header>
+  <section id="experiment">
+    <div class="section-head"><div><p class="eyebrow">Five authored drawings · 14 labelled doors</p><h2>First-pass inspection</h2></div></div>
+    <p>The straight-edge and leaf-and-arc detectors ran on the same five drawings. Each proposed mark can match one labelled centre within 12 pixels. A higher cutoff shortens the first-pass list. Every source drawing and evidence hold still needs review.</p>
+    <div class="trial-grid">
+      <div class="trial-controls">
+        <label>Detector<select id="method"><option value="enhanced">Leaf and arc</option><option value="baseline">Straight edge</option></select></label>
+        <label for="cutoff">Minimum template score <output id="score">85%</output></label>
+        <input id="cutoff" type="range" min="80" max="100" step="1" value="85">
+        <small>Score measures agreement with the shape template. The percentage describes matched features.</small>
+        <details><summary>Scenario assumptions</summary>
+          <p>Enter illustrative values for one five-drawing pack. The same case mix repeats across the example backlog.</p>
+          <div class="trial-assumptions">
+           <label>Minutes per selected mark<input id="minutesPerMark" type="number" min="0" max="240" step="any" value="2"></label>
+           <label>Setup minutes per drawing<input id="minutesPerSheet" type="number" min="0" max="480" step="any" value="4"></label>
+           <label>Packs in backlog<input id="packs" type="number" min="1" max="1000" value="6"></label>
+           <label>Reviewers available<input id="reviewers" type="number" min="1" max="200" value="2"></label>
+           <label>Review hours per person per day<input id="hoursPerDay" type="number" min="0.01" max="24" step="any" value="4"></label>
+           <label>Chance of rework per outstanding door (%)<input id="consequencePct" type="number" min="0" max="100" step="any" value="10"></label>
+           <label>Rework per affected door (£)<input id="reworkGbp" type="number" min="0" max="100000" step="any" value="150"></label>
+           <label>Material per affected door (m²)<input id="materialM2" type="number" min="0" max="1000" step="any" value="1.5"></label>
+          </div>
+        </details>
+      </div>
+      <div class="trial-readout">
+        <h3>Recorded detector output</h3>
+        <p id="queue-result" role="status">At the full leaf-and-arc operating point, 11 of 14 doors matched, two extra marks appeared and three doors were missed.</p>
+        <div id="queue-bars" aria-hidden="true"></div>
+        <h3>Scenario estimate</h3><p id="scenario-result" role="status">Workload, rework and material estimates use the assumptions you choose.</p>
+        <div id="tradeoff" aria-label="Workload and conditional rework exposure"></div>
+        <p class="trial-note">Time includes setup and first-pass inspection. Expected rework and material exposure use the assumed chance per outstanding door. Quote turnaround and factory delivery require separate observations.</p>
+        <button type="button" id="save-scenario" class="button secondary" disabled>Download experiment JSON ↓</button>
+      </div>
+    </div>
+    <details><summary>Inspect all five drawings at this setting</summary><div id="drawing-breakdown" class="trial-table"></div></details>
+    <details><summary>Comparison across score cutoffs</summary><div id="sensitivity" class="trial-table"></div></details>
+    <p class="trial-sources"><a href="sample/review-queue.json">Score bins by drawing ↗</a><a href="index.html#methods">Detection benchmark →</a></p>
+  </section>
+  <section id="capacity"><p class="eyebrow">Illustrative workshop · Two processes</p><h2>Can the batches fit?</h2>
+    <p>Schedule three fictional batches through preparation and assembly. Each whole batch moves to the next available station in listed order. D02 retains its technical hold and consumes no workshop slot. Change productive hours or the target to examine the bottleneck.</p>
+    <div class="trial-assumptions shop-inputs">
+      <label>Preparation stations<input type="number" id="prepStations" min="1" max="20" value="1"></label>
+      <label>Assembly stations<input type="number" id="assemblyStations" min="1" max="20" value="1"></label>
+      <label>Productive hours per station per day<input type="number" id="shopHours" min="0.01" max="24" step="any" value="7"></label>
+      <label>Requested window (working days)<input type="number" id="targetDays" min="1" max="365" value="15"></label>
+    </div>
+    <p id="capacity-status" role="status">The model uses authored quantities and service times.</p><div id="capacity-table" class="trial-table"></div>
+    <p class="trial-note">A working day is the entered number of productive hours. Materials, procurement, shipping, calendars and unplanned downtime require separate evidence. The target window is a scenario input.</p>
+    <a href="sample/workshop-batches.json">Batch quantities and per-unit hours ↗</a>
+  </section>
+  <section id="pilot"><p class="eyebrow">Manual · Rules · Assisted</p><h2>Compare paired reviews</h2>
+    <p>Use one row per project, enquiry pack and review method. Compare each method with the manual review of the same pack. Count missed issues against an independently adjudicated answer. Optional absolute budget errors use a shared, approved scope and rate date.</p>
+    <div class="pilot-actions">
+      <label for="pilot-file">Open a local pilot CSV<input type="file" id="pilot-file" accept=".csv,text/csv"></label>
+      <button type="button" class="button secondary" id="try-pilot">Load the fictional pilot example</button>
+      <a href="sample/pilot-template.csv" download>Download blank template ↓</a>
+    </div>
+    <p id="pilot-status" role="status">The browser reads the file locally. Use anonymous reviewer IDs.</p>
+    <div id="pilot-result" class="trial-table"></div>
+    <p class="trial-note">A positive paired time difference means the method took fewer minutes. Unpaired packs and same-reviewer pairs are counted explicitly. A missing cost comparison stays blank.</p>
+  </section>
+  <section id="transfer"><p class="eyebrow">Proposed industrial pilot</p><h2>The first 90 days</h2>
+    <div class="trial-days">
+      <article><h3>Days 1–30 · Observe</h3><p>Follow an enquiry through Sales, Estimating, Technical and Production. Agree access to representative revision pairs, how to time active review and who can release a quote. Deliver a process map and a baseline sampling plan.</p></article>
+      <article><h3>Days 31–60 · Establish the reference</h3><p>Register controlled assembly reports and price-book owners. Two reviewers independently mark source positions, decisions and exclusions. Adjudicate disagreements and reserve entire projects for testing.</p></article>
+      <article><h3>Days 61–90 · Run in parallel</h3><p>Counterbalance manual and assisted reviews across estimators and pack difficulty. Compare time, missed issues, avoidable holds and budget error. Agree the next deployment gate with the team.</p></article>
+    </div>
+    <details><summary>Proposed 32-month work packages and acceptance evidence</summary>
+      <ol class="work-packages">
+        <li><strong>M1–4 · Discovery and governance.</strong> Approve the process map, access arrangements, baseline and evidence ownership.</li>
+        <li><strong>M4–13 · Multimodal intake.</strong> Evaluate mark-to-cell matching on unseen projects with separate results for scans and native files.</li>
+        <li><strong>M7–17 · Technical rules.</strong> Domain owners review each source, boundary case, expiry and route for unresolved evidence.</li>
+        <li><strong>M14–23 · Costs and handover.</strong> Reconcile line prices with an authorised rate book and rehearse import into the team’s staging system.</li>
+        <li><strong>M20–28 · Shadow evaluation.</strong> Measure paired review time, material errors, unnecessary holds, rework and adoption on real enquiries.</li>
+        <li><strong>M26–32 · Knowledge transfer.</strong> Train business owners to update a rule, repeat the tests and restore a known release. Agree support responsibilities and report the observed impact.</li>
+      </ol>
+    </details>
+  </section>
+  <section id="external"><h2>Other drawing benchmarks</h2>
+    <p>AECV-Bench studies 120 plans and 192 drawing-grounded questions. Its authors report OCR performance up to 0.95 and frequent symbol-counting results of 0.40–0.55. Those tasks use different data and measures from the Leafline centre-matching experiment. <a href="https://arxiv.org/abs/2601.04819">AECV-Bench paper ↗</a></p>
+    <p>Construction’s Last Exam covers areas, linear measurements and counting across 33 tasks. The publisher’s Togal reference includes a human operator with up to 30 seconds. It supplies an external comparison protocol. <a href="https://cle.togal.ai/overview.html">Publisher’s benchmark ↗</a></p>
+  </section>
+</main><footer><div class="wrap footer-inner"><span>Leafline · Independent application project</span><a href="index.html">Return to the studio →</a></div></footer>
+<script type="module" src="trial-ui.mjs"></script>
+</body></html>

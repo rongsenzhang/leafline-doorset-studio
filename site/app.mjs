@@ -984,6 +984,7 @@ function checkText(csv, spec) {
     );
 }
 const resources = [
+  ["Architecture, releases and field validation", "docs/blueprint.md"],
   ["Role, duties and selection criteria", "docs/role-and-evidence.md"],
   ["Company, projects and competing offers", "docs/company-and-market.md"],
   ["Academic and commercial sources", "docs/supervisor-research.md"],

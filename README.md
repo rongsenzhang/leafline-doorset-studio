@@ -16,6 +16,12 @@ Open the [assembly reviews](https://rongsenzhang.github.io/leafline-doorset-stud
 
 Open [Team handover](https://rongsenzhang.github.io/leafline-doorset-studio/handover.html) from a worked D02 revision, a D05 check, an assembly finding or a reconciled intake. Choose Estimating, Technical or Commercial, save a decision and record why it changed. Download the estimator/RFI draft, a review-only BOM in JSON or CSV, or a traceability record with eight unassessed installation questions. A locally generated QR carries an anonymous opening locator. A second browser needs the matching traceability file to display that opening and its history.
 
+## Evaluate the operating model
+
+The [operations trial](https://rongsenzhang.github.io/leafline-doorset-studio/trial.html) replays real detector outputs from five authored drawings. Adjust the first-pass template cutoff to see workload and outstanding marks. Change explicit time and cost assumptions to explore capacity, rework and material exposure. A separate two-stage workshop model schedules batches subject to available stations and keeps the D02 technical hold out of the queue. A local paired-pilot CSV compares manual, rules-only and assisted reviews by project and pack.
+
+The [release blueprint](docs/blueprint.md) maps each architecture layer to working software, tests and partner evidence needed for an industrial pilot. The [first 90 days and 32-month work packages](https://rongsenzhang.github.io/leafline-doorset-studio/trial.html#transfer) describe prospective acceptance checks.
+
 ## Public data and assisted review
 
 The [full Swiss floor catalogue](https://rongsenzhang.github.io/leafline-doorset-studio/swiss-catalogue.html) indexes all 13,905 floor keys in the v3 geometry table. It includes 346,079 ordinary-door and 108,776 entrance-door records. A [local SQLite importer](research/swiss_dwellings/full-database.md) also preserves every original field from all four published CSV tables, including simulations and location ratings.
@@ -95,7 +101,7 @@ python3 research/handover.py import leafline-handover.json --db leafline.sqlite
 python3 research/handover.py issues --db leafline.sqlite
 ```
 
-The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.3.0) live in this repository.
+The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.4.0) live in this repository.
 
 ## Research and implementation notes
 
