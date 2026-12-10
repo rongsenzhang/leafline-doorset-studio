@@ -1,0 +1,8 @@
+Door D01 requires FD30S and an acoustic rating of 32 dB.
+Door D01 has nominal dimensions of 926 × 2040 mm.
+Door D02 is specified as FD60S with an acoustic rating of 35 dB.
+Door D02 has nominal dimensions of 926 by 2040 mm.
+Door D03 requires a fire rating of FD30S.
+Door D03 has nominal dimensions of 826 x 2040 mm.
+Door D04 requires FD30S and an acoustic rating of 30 dB.
+Door D04 has nominal dimensions of 826 × 2040 mm.

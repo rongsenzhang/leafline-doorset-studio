@@ -1,0 +1,99 @@
+{
+  "dataset": "Five original synthetic line-drawing fixtures fixed before evaluation",
+  "nCases": 5,
+  "nDoors": 14,
+  "matching": "One-to-one centre match within 12 px, highest-scoring predictions first",
+  "thresholdPx": 12,
+  "methods": {
+    "baseline": "Straight leaf, short orthogonal wall and clear interior",
+    "enhanced": "Straight leaf, quarter-circle samples and clear interior"
+  },
+  "cases": [
+    {
+      "image": "orthogonal.png",
+      "nDoors": 4,
+      "baseline": {
+        "tp": 3,
+        "fp": 21,
+        "fn": 1
+      },
+      "enhanced": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    {
+      "image": "annotated.png",
+      "nDoors": 3,
+      "baseline": {
+        "tp": 2,
+        "fp": 49,
+        "fn": 1
+      },
+      "enhanced": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    {
+      "image": "scale-range.png",
+      "nDoors": 4,
+      "baseline": {
+        "tp": 2,
+        "fp": 27,
+        "fn": 2
+      },
+      "enhanced": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    {
+      "image": "partial-arcs.png",
+      "nDoors": 3,
+      "baseline": {
+        "tp": 3,
+        "fp": 36,
+        "fn": 0
+      },
+      "enhanced": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 2
+      }
+    },
+    {
+      "image": "no-doors.png",
+      "nDoors": 0,
+      "baseline": {
+        "tp": 0,
+        "fp": 37,
+        "fn": 0
+      },
+      "enhanced": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  ],
+  "baseline": {
+    "tp": 10,
+    "fp": 170,
+    "fn": 4,
+    "precision": 0.0556,
+    "recall": 0.7143,
+    "f1": 0.1031
+  },
+  "enhanced": {
+    "tp": 11,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.8462,
+    "recall": 0.7857,
+    "f1": 0.8148
+  }
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A working study of drawing interpretation, specification review and timber doorset estimating."
+    />
+    <meta name="theme-color" content="#242724" />
+    <title>Leafline — Doorset review studio</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to workspace</a>
+    <header class="topbar">
+      <div class="wrap mast">
+        <a class="brand" href="#home" aria-label="Leafline home"
+          ><img src="assets/mark.svg" alt="" width="34" height="34" /><span
+            >Leafline</span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#workspace">Workspace</a><a href="#methods">Methods</a
+          ><a href="#fieldnotes">Field notes</a>
+        </nav>
+        <a
+          class="repo"
+          href="https://github.com/rongsenzhang/leafline-doorset-studio"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main>
+      <div id="studio">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><i></i> Doorset review studio</p>
+            <h1 id="hero-title">
+              From drawing<br />
+              to <em>doorset.</em>
+            </h1>
+            <p class="intro">
+              Trace a timber doorset from the architect’s plan to an itemised
+              budget. See which details agree and which need a second look.
+            </p>
+            <div class="actions">
+              <a class="button main" href="#workspace"
+                >Open workspace <span>↘</span></a
+              ><a class="plain" href="#methods">View methods <span>→</span></a>
+            </div>
+          </div>
+          <figure class="hero-image">
+            <img
+              src="assets/timber-study.jpg"
+              alt="Illustrative architectural interior with a veneered timber doorset and a narrow vision panel."
+              fetchpriority="high"
+            />
+            <figcaption>Material study <span>/</span> Oak veneer</figcaption>
+          </figure>
+        </section>
+
+        <section
+          class="wrap workspace"
+          id="workspace"
+          aria-labelledby="pack-title"
+        >
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><i></i> Review workspace</p>
+              <h2 id="pack-title">West Wing <em>enquiry.</em></h2>
+              <p id="pack-meta">Ground floor · Authored demonstration pack</p>
+            </div>
+            <button type="button" class="button secondary" id="import-btn">
+              Import pack <span>↑</span>
+            </button>
+          </div>
+          <div class="tabs" role="group" aria-label="Workspace views">
+            <button data-tab="review" aria-pressed="true">Drawing review</button
+            ><button data-tab="budget" aria-pressed="false">Budget draft</button
+            ><button data-tab="handover" aria-pressed="false">Handover</button>
+          </div>
+          <div id="pack-status" class="pack-status" aria-live="polite"></div>
+          <div id="content">
+            <p class="loading" role="status">Opening the drawing pack…</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="wrap editorial" id="methods" hidden>
+        <p class="eyebrow"><i></i> Methods &amp; evaluation</p>
+        <h1>Behind the <em>review.</em></h1>
+        <p class="lede">
+          Three different tasks call for three different methods. The results
+          below come from authored test material. Real project drawings and
+          independent labels are the next test.
+        </p>
+        <div id="method-content"></div>
+      </section>
+      <section class="wrap editorial" id="fieldnotes" hidden>
+        <p class="eyebrow"><i></i> Field notes</p>
+        <h1>The commercial <em>context.</em></h1>
+        <p class="lede">
+          An independent application project for the University of Leeds and
+          Decrobond Knowledge Transfer Partnership, CSRIS1410.
+        </p>
+        <div class="story-grid">
+          <article>
+            <span class="kicker">Project evidence</span>
+            <h2>A complete doorset enquiry</h2>
+            <p>
+              At Lowry House in Manchester, Decrobond describes DP Performance
+              doorsets, matching fire-resistant hardware and a 15-day turnaround
+              requirement. That combination motivates a traceable handoff
+              between specification, estimating and production.
+            </p>
+            <a href="https://decrobond.co.uk/projects/lowry-house-manchester/"
+              >Read the project ↗</a
+            >
+          </article>
+          <article>
+            <span class="kicker">Document review</span>
+            <h2>When a range page disagrees</h2>
+            <p>
+              Decrobond’s DX+ overview describes up to FD60 and 35 dB. The
+              specification on the same page also lists FD90, FD120 and up to 43
+              dB. A reviewer would need the evidence for the particular assembly
+              before assigning a performance claim.
+            </p>
+            <a href="https://decrobond.co.uk/products/bespoke-doors/dx/"
+              >Inspect the source ↗</a
+            >
+          </article>
+          <article>
+            <span class="kicker">Operations research</span>
+            <h2>Measure the decision</h2>
+            <p>
+              Dr Manish Shukla’s work in operations management and his use of
+              simulation and case studies informed the choice to show baseline
+              results, exceptions and trade-offs. A trial would measure review
+              effort and missed discrepancies by project.
+            </p>
+            <a
+              href="https://business.leeds.ac.uk/departments-analytics-technology-operations/staff/2160/dr-manish-shukla"
+              >Academic profile ↗</a
+            >
+          </article>
+          <article>
+            <span class="kicker">Commercial operations</span>
+            <h2>Make the handoff inspectable</h2>
+            <p>
+              The vacancy names Alistair Williams as Head of Commercial
+              Operations. Decrobond lists distinct operations and sales and
+              estimating responsibilities. Leafline therefore records the source
+              of a hold, its owner and the lines excluded from a budget.
+            </p>
+            <a href="https://decrobond.co.uk/about-us/our-people/"
+              >Company team ↗</a
+            >
+          </article>
+        </div>
+        <h2>Research notebook</h2>
+        <div class="resource-list" id="resource-links"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#home"
+          ><img src="assets/mark.svg" width="26" height="26" alt="" />
+          Leafline</a
+        ><span>Independent application project · v1.0.0</span
+        ><a href="https://github.com/rongsenzhang/leafline-doorset-studio"
+          >Source on GitHub ↗</a
+        >
+      </div>
+    </footer>
+    <dialog id="modal">
+      <div class="dialog-head">
+        <span class="eyebrow">Workspace tools</span
+        ><button type="button" id="close-modal" aria-label="Close dialog">
+          ×
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <noscript
+      ><p>
+        Enable JavaScript to open the interactive workspace. The study, source
+        files and evaluation are also available on GitHub.
+      </p></noscript
+    >
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

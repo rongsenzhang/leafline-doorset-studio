@@ -1,0 +1,5 @@
+id,location,quantity,width,height,fire,acoustic,finish,evidence
+D01,Meeting room,1,926,2040,FD30S,32,Oak veneer,TRAIN-E01
+D02,Consultation room,1,926,2040,FD30S,35,Paint grade,TRAIN-E02
+D03,Quiet room,1,826,2040,FD30S,,Ash veneer,
+D04,Store,1,826,2040,FD30S,30,Paint grade,TRAIN-E04

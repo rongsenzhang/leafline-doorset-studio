@@ -1,0 +1,138 @@
+{
+  "sample": [
+    {
+      "x": 263.5,
+      "y": 185.5,
+      "radius": 33,
+      "id": "D01"
+    },
+    {
+      "x": 645.5,
+      "y": 185.5,
+      "radius": 33,
+      "id": "D02"
+    },
+    {
+      "x": 270.5,
+      "y": 272.5,
+      "radius": 33,
+      "id": "D03"
+    },
+    {
+      "x": 638.5,
+      "y": 272.5,
+      "radius": 33,
+      "id": "D04"
+    }
+  ],
+  "heldOut": [
+    {
+      "image": "orthogonal.png",
+      "truth": [
+        {
+          "x": 83.5,
+          "y": 97.5,
+          "radius": 23,
+          "id": null
+        },
+        {
+          "x": 166.0,
+          "y": 124.0,
+          "radius": 28,
+          "id": null
+        },
+        {
+          "x": 317.5,
+          "y": 195.5,
+          "radius": 35,
+          "id": null
+        },
+        {
+          "x": 394.5,
+          "y": 189.5,
+          "radius": 31,
+          "id": null
+        }
+      ]
+    },
+    {
+      "image": "annotated.png",
+      "truth": [
+        {
+          "x": 92.5,
+          "y": 93.5,
+          "radius": 27,
+          "id": null
+        },
+        {
+          "x": 292.0,
+          "y": 87.0,
+          "radius": 30,
+          "id": null
+        },
+        {
+          "x": 336.0,
+          "y": 194.0,
+          "radius": 36,
+          "id": null
+        }
+      ]
+    },
+    {
+      "image": "scale-range.png",
+      "truth": [
+        {
+          "x": 86.5,
+          "y": 110.5,
+          "radius": 17,
+          "id": null
+        },
+        {
+          "x": 161.0,
+          "y": 104.0,
+          "radius": 20,
+          "id": null
+        },
+        {
+          "x": 289.0,
+          "y": 125.0,
+          "radius": 40,
+          "id": null
+        },
+        {
+          "x": 375.0,
+          "y": 182.0,
+          "radius": 54,
+          "id": null
+        }
+      ]
+    },
+    {
+      "image": "partial-arcs.png",
+      "truth": [
+        {
+          "x": 101.5,
+          "y": 86.5,
+          "radius": 29,
+          "id": null
+        },
+        {
+          "x": 208.0,
+          "y": 125.0,
+          "radius": 32,
+          "id": null
+        },
+        {
+          "x": 360.0,
+          "y": 213.0,
+          "radius": 28,
+          "id": null
+        }
+      ]
+    },
+    {
+      "image": "no-doors.png",
+      "truth": []
+    }
+  ]
+}

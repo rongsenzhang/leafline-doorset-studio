@@ -1,0 +1,4 @@
+D01: Fire FD30S; acoustic 32 dB; width 926 mm; height 2040 mm; finish Oak veneer; evidence TRAIN-E01.
+D02: Fire FD60S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint grade; evidence TRAIN-E02.
+D03: Fire FD30S; width 826 mm; height 2040 mm; finish Ash veneer.
+D04: Fire FD30S; acoustic 30 dB; width 826 mm; height 2040 mm; finish Paint grade; evidence TRAIN-E04.

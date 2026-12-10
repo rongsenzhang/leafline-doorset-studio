@@ -1,0 +1,73 @@
+id,split,family,label,text
+E01,train,rate_breakdown,Estimating,Please split the supply rate into materials and labour.
+E02,train,rate_breakdown,Estimating,What allowance covers the frame in the unit price?
+E03,train,rate_breakdown,Estimating,Show me the material cost and labour allowance per opening.
+E04,train,rate_breakdown,Estimating,Can you break down the price for sheet material and ironmongery?
+E05,train,quantity_reprice,Estimating,Reprice the schedule for twelve additional openings.
+E06,train,quantity_reprice,Estimating,Please recalculate the quotation for the revised quantity.
+E07,train,quantity_reprice,Estimating,Our count has changed. Can you update the total cost?
+E08,train,quantity_reprice,Estimating,What is the extra cost for a second pair?
+E09,train,tender_allowance,Estimating,Please include a separate fitting allowance in the estimate.
+E10,train,tender_allowance,Estimating,Price the alternative finish as an option on the tender.
+E11,train,tender_allowance,Estimating,Add a provisional sum for the unspecified hardware set.
+E12,train,tender_allowance,Estimating,What rate should we carry for the optional glazed panel?
+S01,train,sample_requests,Sales,Can you post a sample of the oak finish?
+S02,train,sample_requests,Sales,Please send a colour sample for the client to choose.
+S03,train,sample_requests,Sales,Is there a veneer swatch the architect can see?
+S04,train,sample_requests,Sales,Which colours can the client look at before making a selection?
+S05,train,enquiry_contact,Sales,Who is the contact for a new project enquiry?
+S06,train,enquiry_contact,Sales,Can your sales team call our buyer about a new enquiry?
+S07,train,enquiry_contact,Sales,Please book an introductory call with the customer.
+S08,train,enquiry_contact,Sales,We need someone to discuss our enquiry with the architect.
+S09,train,tender_followup,Sales,Could you confirm to the client that our enquiry was received?
+S10,train,tender_followup,Sales,The customer is chasing a response to last week's tender.
+S11,train,tender_followup,Sales,When can we expect an update on the quotation we requested?
+S12,train,tender_followup,Sales,Our buyer would appreciate an acknowledgement of the new enquiry.
+C01,train,certificate_scope,Compliance,Which assessment covers this core and glazing combination?
+C02,train,certificate_scope,Compliance,Please check the certificate scope for the specified closer.
+C03,train,certificate_scope,Compliance,Can we see the test report that supports this fire rating?
+C04,train,certificate_scope,Compliance,The certificate and assessment reference appear to disagree.
+C05,train,acoustic_evidence,Compliance,The architect asks for acoustic evidence for the chosen seal.
+C06,train,acoustic_evidence,Compliance,Please verify the test evidence for the specified acoustic rating.
+C07,train,acoustic_evidence,Compliance,Which report supports this sound reduction requirement?
+C08,train,acoustic_evidence,Compliance,The technical evidence is missing for the acoustic configuration.
+C09,train,smoke_requirement,Compliance,The schedule specifies smoke control but the test evidence is unclear.
+C10,train,smoke_requirement,Compliance,Please review the smoke seal and fire classification.
+C11,train,smoke_requirement,Compliance,Check whether the smoke requirement is covered by the assessment.
+C12,train,smoke_requirement,Compliance,Does the evidence include smoke performance for the complete assembly?
+P01,train,workshop_sequence,Production,Which batch reaches the workshop first on Monday?
+P02,train,workshop_sequence,Production,Move machining for the second floor to the next production slot.
+P03,train,workshop_sequence,Production,Please rearrange the workshop sequence for the joinery team.
+P04,train,workshop_sequence,Production,Has the machining slot been booked for this batch?
+P05,train,packing_despatch,Production,Please pack and label the completed sets by floor.
+P06,train,packing_despatch,Production,The despatch team needs a loading list for the first delivery.
+P07,train,packing_despatch,Production,Can the sets be packed in installation order?
+P08,train,packing_despatch,Production,Which pallet holds the finished frames for tomorrow's delivery?
+P09,train,drawing_release,Production,Release the revised cutting list to the shop floor.
+P10,train,drawing_release,Production,The workshop must use the latest approved drawing revision.
+P11,train,drawing_release,Production,Please stop machining until the signed drawing reaches the bench.
+P12,train,drawing_release,Production,Can we issue the approved dimensions to production today?
+E13,test,margin_change,Estimating,The timber cost rose overnight. What margin remains on the quoted rate?
+E14,test,margin_change,Estimating,Our margin has changed. Please amend the estimate before submission.
+E15,test,margin_change,Estimating,How much headroom is left after the labour increase?
+E16,test,package_comparison,Estimating,We need the price difference between the two hardware packages.
+E17,test,package_comparison,Estimating,Would it cost less to supply leaves as a separate lot?
+E18,test,package_comparison,Estimating,Compare the financial impact of the two proposed options.
+S13,test,product_literature,Sales,The customer would like a brochure and a finish card for the meeting.
+S14,test,product_literature,Sales,Where can a prospective buyer obtain the range guide?
+S15,test,product_literature,Sales,Is there a catalogue for our architect to browse?
+S16,test,introduction_visit,Sales,Please arrange a showroom visit for our new client.
+S17,test,introduction_visit,Sales,Can the buyer meet a representative before the tender starts?
+S18,test,introduction_visit,Sales,Our design team would like a presentation of the door ranges.
+C13,test,hardware_substitution,Compliance,Does the assessment allow a different closer on the tested assembly?
+C14,test,hardware_substitution,Compliance,Would substituting the hinges take this opening outside the certificate?
+C15,test,hardware_substitution,Compliance,Can you verify the fire evidence for a replacement latch?
+C16,test,evidence_expiry,Compliance,The report issue has expired. Who can verify continued coverage?
+C17,test,evidence_expiry,Compliance,The referenced certificate predates the revised glazing detail.
+C18,test,evidence_expiry,Compliance,Please review the validity date on our supporting paperwork.
+P13,test,bench_rework,Production,The workshop needs to remake one damaged frame in the next batch.
+P14,test,bench_rework,Production,Please plan a replacement leaf after the edge was damaged on the bench.
+P15,test,bench_rework,Production,Is there room in machining for one more replacement today?
+P16,test,delivery_split,Production,Can the despatch team divide the shipment between two site entrances?
+P17,test,delivery_split,Production,Load the ground floor sets onto the first delivery vehicle.
+P18,test,delivery_split,Production,Will the second lorry carry the remaining doors to site?
