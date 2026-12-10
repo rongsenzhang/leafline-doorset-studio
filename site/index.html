@@ -7,10 +7,11 @@
       name="description"
       content="A working study of drawing interpretation, specification review and timber doorset estimating."
     />
-    <meta name="theme-color" content="#242724" />
+    <meta name="theme-color" content="#252729" />
     <title>Leafline — Doorset review studio</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="assistant-ui.css" />
   </head>
   <body>
     <a class="skip" href="#workspace">Skip to workspace</a>
@@ -22,8 +23,10 @@
           ></a
         >
         <nav aria-label="Main navigation">
-          <a href="#workspace">Workspace</a><a href="#methods">Methods</a
-          ><a href="#fieldnotes">Field notes</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#methods">Methods</a>
+          <a href="#fieldnotes">Field notes</a>
+          <a href="evidence.html">Public data</a>
         </nav>
         <a
           class="repo"
@@ -36,19 +39,21 @@
       <div id="studio">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><i></i> Doorset review studio</p>
+            <p class="eyebrow"><i></i> Timber doorset review studio</p>
             <h1 id="hero-title">
               From drawing<br />
-              to <em>doorset.</em>
+              to quotation.
             </h1>
             <p class="intro">
-              Trace a timber doorset from the architect’s plan to an itemised
-              budget. See which details agree and which need a second look.
+              In the sample, opening D02 is marked FD30S on the schedule and
+              FD60S in the specification. Follow the discrepancy into the
+              estimator’s budget.
             </p>
             <div class="actions">
-              <a class="button main" href="#workspace"
-                >Open workspace <span>↘</span></a
-              ><a class="plain" href="#methods">View methods <span>→</span></a>
+              <a class="button main" href="#opening-D02"
+                >Review D02 conflict <span aria-hidden="true">↘</span></a>
+              <a class="button secondary" href="#methods"
+                >Compare methods <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <figure class="hero-image">
@@ -90,13 +95,13 @@
 
       <section class="wrap editorial" id="methods" hidden>
         <p class="eyebrow"><i></i> Methods &amp; evaluation</p>
-        <h1>Behind the <em>review.</em></h1>
+        <h1>How the methods perform</h1>
         <p class="lede">
-          Three different tasks call for three different methods. The results
-          below come from authored test material. Real project drawings and
-          independent labels are the next test.
+          Inspect test drawings, compare detections with a baseline or
+          <a href="#enquiry">extract requirements from an enquiry excerpt</a>.
         </p>
         <div id="method-content"></div>
+        <div id="enquiry"></div>
       </section>
       <section class="wrap editorial" id="fieldnotes" hidden>
         <p class="eyebrow"><i></i> Field notes</p>
@@ -169,7 +174,7 @@
         <a class="brand" href="#home"
           ><img src="assets/mark.svg" width="26" height="26" alt="" />
           Leafline</a
-        ><span>Independent application project · v1.0.0</span
+        ><span>Independent application project · v1.1.0</span
         ><a href="https://github.com/rongsenzhang/leafline-doorset-studio"
           >Source on GitHub ↗</a
         >

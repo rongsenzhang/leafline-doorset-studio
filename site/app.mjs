@@ -1,6 +1,8 @@
 import { parsePack, estimate } from "./engine.mjs";
 import { analysePlan } from "./vision.mjs";
 import { renderMethods } from "./methods.mjs";
+import { mountAssistant } from "./assistant-ui.mjs";
+import { mountExtractor } from "./extract-ui.mjs";
 
 const el = (id) => document.getElementById(id);
 const escape = (value) =>
@@ -16,6 +18,7 @@ const money = (n) =>
     n,
   );
 const repo = "https://github.com/rongsenzhang/leafline-doorset-studio";
+const reviewEndpoint = "https://leafline-review-assistant.rongsenzhang-common-hours-8c01a2fc7d8b.workers.dev";
 const sampleURL = (name) => new URL(`sample/${name}`, import.meta.url).href;
 const roles = ["Estimating", "Sales", "Compliance", "Production", "Technical"];
 const rateFields = [
@@ -63,25 +66,44 @@ const options = (items, selected) =>
     .join("");
 function route() {
   const hash = location.hash || "#home";
-  const section = ["#methods", "#fieldnotes"].includes(hash)
-    ? hash.slice(1)
-    : "studio";
+  const sections = { "#methods": "methods", "#enquiry": "methods", "#fieldnotes": "fieldnotes" };
+  const section = sections[hash] ?? "studio";
   for (const id of ["studio", "methods", "fieldnotes"])
     el(id).hidden = id !== section;
   for (const link of document.querySelectorAll(".mast nav a")) {
-    if (link.hash === hash || (link.hash === "#workspace" && hash === "#home"))
+    const active = link.hash === hash || link.hash === "#" + section ||
+      (link.hash === "#workspace" && ["#home", "#opening-D02"].includes(hash));
+    if (active)
       link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   if (section === "methods" && !methodsLoaded) {
     methodsLoaded = true;
-    renderMethods(el("method-content")).catch((e) => {
+    renderMethods(el("method-content")).then(() => {
+      if (location.hash === "#enquiry") el("enquiry").scrollIntoView();
+    }).catch((e) => {
       methodsLoaded = false;
       el("method-content").textContent =
         "Could not load evaluation. " + e.message;
     });
   }
-  if (hash === "#workspace")
+  if (hash === "#opening-D02") {
+    if (!s.rows.length || s.busy) return;
+    if (!s.sample) {
+      showModal("Open the West Wing example", '<p>Your current enquiry stays in this tab. Open the original D02 discrepancy in a separate tab.</p><div class="form-actions"><a class="button main" href="./index.html#opening-D02" target="_blank" rel="noopener">Open example ↗</a></div>');
+      return;
+    }
+    s.tab = "review";
+    s.selected = s.rows.findIndex(row => row.id === "D02");
+    if (s.selected < 0) s.selected = 0;
+    render();
+    const detail = el("door-detail");
+    detail.tabIndex = -1;
+    detail.focus({preventScroll:true});
+    detail.scrollIntoView({block:"start"});
+  } else if (hash === "#enquiry") {
+    requestAnimationFrame(() => el("enquiry").scrollIntoView());
+  } else if (hash === "#workspace")
     requestAnimationFrame(() => el("workspace").scrollIntoView());
   else window.scrollTo(0, 0);
 }
@@ -188,7 +210,10 @@ async function loadSample() {
     .catch(() => null);
   await pending;
   next.planHash = await digest;
-  if (s === next) render();
+  if (s === next) {
+    render();
+    if (location.hash === "#opening-D02") route();
+  }
 }
 function replace(next) {
   if (s.planURL.startsWith("blob:")) URL.revokeObjectURL(s.planURL);
@@ -241,6 +266,8 @@ function render() {
       : s.tab === "budget"
         ? budgetView()
         : handoverView();
+  const assistant = el("sample-assistant");
+  if (assistant) mountAssistant(assistant, { door: s.rows[s.selected].id, endpoint: reviewEndpoint });
 }
 function reviewView() {
   const active = s.rows[s.selected];
@@ -307,7 +334,8 @@ function detailView(row) {
    .join("")}
  <div class="source-card"><span class="src-ref">Drawing evidence</span>${marks.length ? marks.map((d) => `<p class="hint">${escape(s.planName)} · (${Math.round(d.x)}, ${Math.round(d.y)}) px · ${d.manual ? "reviewer-placed mark" : `geometric match ${Math.round(d.score * 100)}%`} · ${s.planSample && !d.reviewed && !d.manual ? "known sample label anchor" : "reviewer-linked ID"}</p>`).join("") : "Opening has no linked drawing mark."}</div></div></div>
  ${missing ? `<div class="notice"><strong>Clarification required</strong><ul class="list">${missing}</ul></div>` : `<p class="hint">The checked fields agree. Actual fire and acoustic performance requires evidence for the complete assembly and competent technical review.</p>`}
- <div class="tools">${button("Record review note", "note")}${button("Revise source text", "revise", "button lite")}${button("Open budget line →", "to-budget", "button lite")}</div></article>`;
+ <div class="tools">${button("Record review note", "note")}${button("Revise source text", "revise", "button lite")}${button("Open budget line →", "to-budget", "button lite")}</div>
+ ${s.sample && s.planSample && !s.busy && s.vision && !s.vision.detections.some(mark => mark.reviewed || mark.manual) ? '<div id="sample-assistant"></div>' : ""}</article>`;
 }
 function rowSelect() {
   return `<label class="field">Opening<select id="row-select">${s.rows.map((r, i) => `<option value="${i}" ${i === s.selected ? "selected" : ""}>${escape(r.id)} · ${escape(r.location)}</option>`).join("")}</select></label>`;
@@ -651,6 +679,11 @@ function runAction(action) {
 }
 function bind() {
   document.addEventListener("click", async (e) => {
+    if (e.target.closest('a[href="#opening-D02"]') && location.hash === "#opening-D02") {
+      e.preventDefault();
+      route();
+      return;
+    }
     const target = e.target.closest("button");
     if (!target) return;
     if (target.matches("[data-tab]")) {
@@ -930,6 +963,7 @@ el("resource-links").innerHTML = resources
   )
   .join("");
 bind();
+mountExtractor(el("enquiry"), { endpoint: reviewEndpoint });
 route();
 loadSample().catch((e) => {
   el("content").innerHTML =

@@ -1,0 +1,458 @@
+.evidence-main {
+  padding-bottom: 68px;
+}
+.evidence-header {
+  padding: clamp(32px, 5vw, 72px) 0 27px;
+  max-width: 900px;
+}
+.evidence-page h1,
+.evidence-page h2,
+.evidence-page h3 {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+.evidence-header h1 {
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1.02;
+}
+.evidence-header > p:last-child,
+.section-intro > p {
+  color: var(--muted);
+  max-width: 72ch;
+  margin: 14px 0 0;
+}
+.dataset-nav {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 10px;
+  font-size: 14px;
+}
+.dataset-nav a,
+.source-links a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.source-section {
+  padding: 34px 0 4px;
+  scroll-margin-top: 1rem;
+}
+.source-section h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.08;
+}
+.source-section h3 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.floor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 14px;
+}
+.floor-toolbar label,
+.record-card label,
+.cad-class-card label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.evidence-page select {
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 10px 28px 10px 11px;
+  max-width: 100%;
+  min-height: 42px;
+  text-overflow: ellipsis;
+}
+#sample-count {
+  margin-left: auto;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.evidence-deck,
+.cad-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.drawing-card,
+.record-card,
+.cad-class-card,
+.cad-rights,
+.scope-band {
+  border: 1px solid var(--rule);
+  background: var(--card);
+  min-width: 0;
+}
+.drawing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.drawing-head span {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.map-sheet {
+  background: #fbfbf9;
+  position: relative;
+  isolation: isolate;
+}
+#floor-map {
+  display: block;
+  width: 100%;
+  height: clamp(270px, 33vw, 470px);
+}
+.map-feature {
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+  fill-rule: evenodd;
+}
+.map-feature.room {
+  fill: #f0f1ee;
+  stroke: #d3d6d2;
+  stroke-width: 0.6;
+}
+.map-feature.wall {
+  fill: #545953;
+  stroke: #545953;
+  stroke-width: 0.3;
+}
+.map-feature.window {
+  fill: #a7bdc2;
+  stroke: #67898f;
+  stroke-width: 0.7;
+}
+.map-feature.door {
+  fill: #bb3c2a;
+  stroke: #aa3425;
+  stroke-width: 0.7;
+}
+.map-feature.entranceDoor {
+  fill: #334b54;
+  stroke: #2e454d;
+  stroke-width: 0.7;
+}
+.map-anchor {
+  cursor: pointer;
+}
+.map-anchor .hit {
+  fill: transparent;
+}
+.map-anchor .map-dot,
+.selection-ring {
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+.map-anchor .map-dot {
+  fill: #bd3b29;
+  stroke: white;
+  stroke-width: 1;
+}
+.map-anchor.entranceDoor .map-dot {
+  fill: #304a56;
+}
+.selection-ring {
+  stroke: #191d1b;
+  stroke-width: 2;
+  fill: none;
+}
+.map-anchor.selected .map-dot {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.map-scalebar {
+  stroke: #393c39;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.map-scale-label {
+  fill: #444a45;
+  font-family: var(--mono);
+}
+.drawing-card figcaption {
+  display: flex;
+  gap: 8px 17px;
+  flex-wrap: wrap;
+  padding: 10px 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.map-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.map-key:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 4px;
+  background: #545953;
+}
+.map-key[data-kind="door"]:before,
+.map-key[data-kind="entranceDoor"]:before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bd3b29;
+}
+.map-key[data-kind="entranceDoor"]:before {
+  background: #304a56;
+}
+.map-key[data-kind="window"]:before {
+  background: #78969c;
+}
+.map-instruction {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 16px 12px;
+}
+.record-card,
+.cad-class-card,
+.cad-rights {
+  padding: 18px;
+}
+.record-card label,
+.cad-class-card label {
+  display: block;
+  margin: 16px 0 5px;
+}
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 40px;
+  gap: 4px;
+}
+.picker button {
+  font-size: 17px;
+  padding: 3px;
+}
+.record-copy {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.record-copy strong {
+  color: var(--ink);
+}
+.record-list {
+  padding: 0;
+  margin: 14px 0 0;
+}
+.record-list div {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.25fr);
+  gap: 8px;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding: 7px 0;
+  font-size: 13px;
+}
+.record-list dt,
+.floor-counts dt {
+  color: var(--muted);
+}
+.record-list dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.coordinates {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.coordinates summary,
+.citation-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.coordinates pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 11rem;
+  overflow: auto;
+  padding: 7px;
+  background: #f4f5f2;
+}
+.floor-counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 16px 0;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+.floor-counts > div {
+  padding: 11px 15px;
+  border-right: 1px solid var(--rule);
+}
+.floor-counts > div:last-child {
+  border-right: 0;
+}
+.floor-counts dt {
+  font-size: 12px;
+}
+.floor-counts dd {
+  margin: 2px 0 0;
+  font-weight: 650;
+  font-size: 21px;
+}
+.scope-band {
+  padding: 13px 16px;
+  border-left: 3px solid var(--accent);
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+}
+.scope-band > h3 {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.scope-band > p,
+.citation-panel p,
+.cad-overview p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.citation-panel {
+  margin: 16px 0 8px;
+}
+.citation-panel p {
+  margin: 8px 0;
+  max-width: 100ch;
+}
+.source-links {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.cad-section {
+  border-top: 1px solid var(--rule);
+  margin-top: 34px;
+}
+.cad-overview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0 16px;
+}
+.cad-class-card p,
+.cad-rights p {
+  margin: 12px 0;
+}
+@media (max-width: 760px) {
+  .evidence-deck,
+  .cad-overview {
+    grid-template-columns: 1fr;
+  }
+  .floor-toolbar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .floor-counts > div {
+    padding: 9px 6px;
+  }
+  .floor-counts dt {
+    font-size: 11px;
+  }
+  .scope-band {
+    display: block;
+  }
+  .scope-band p {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 460px) {
+  .evidence-main {
+    padding-bottom: 40px;
+  }
+  .evidence-header {
+    padding-top: 28px;
+  }
+  .source-section {
+    padding-top: 24px;
+  }
+  .floor-toolbar label {
+    width: 100%;
+  }
+  .floor-toolbar select {
+    max-width: 100%;
+  }
+  #sample-count {
+    font-size: 11px;
+    margin-left: 0;
+  }
+  .evidence-page .drawing-head,
+  .record-card,
+  .cad-class-card,
+  .cad-rights {
+    padding: 12px;
+  }
+  .drawing-card figcaption {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .floor-counts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .floor-counts > div {
+    border: 0;
+  }
+  .floor-counts > div:nth-child(n + 4) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+#cad-annotations > details {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+#cad-annotations summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#cad-annotations p {
+  margin: 10px 0;
+  max-width: 80ch;
+  font-size: 14px;
+}
+#cad-annotations form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 14px;
+}
+#cad-annotations form .field {
+  min-width: 0;
+  max-width: 100%;
+}
+#cad-annotations form input {
+  width: 100%;
+  max-width: 100%;
+}
+#cad-annotations [role="status"] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  list-style: none;
+  padding: 0;
+}
+#cad-annotations [role="status"] li {
+  font-size: 13px;
+}
+#cad-annotations label.field {
+  overflow: clip;
+}

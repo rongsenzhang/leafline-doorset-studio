@@ -1,11 +1,11 @@
 :root {
-  --ink: #252824;
-  --muted: #585e55;
-  --paper: #f8f7f2;
-  --card: #fffefa;
-  --rule: #d8d8cd;
-  --accent: #a6402b;
-  --redbg: #f6e7e1;
+  --ink: #252729;
+  --muted: #575b5d;
+  --paper: #f6f6f4;
+  --card: #fff;
+  --rule: #dcdedb;
+  --accent: #a3332c;
+  --redbg: #f8eeea;
   --green: #315342;
   --greenbg: #e7eee5;
   --serif: Georgia, "Times New Roman", serif;
@@ -88,7 +88,7 @@ a:hover,
 }
 .topbar {
   background: var(--ink);
-  color: #fffdf8;
+  color: #fff;
 }
 .mast,
 .brand,
@@ -109,7 +109,7 @@ a:hover,
   align-items: center;
 }
 .mast {
-  min-height: 68px;
+  min-height: 62px;
   gap: 36px;
 }
 .brand {
@@ -120,18 +120,20 @@ a:hover,
 }
 .mast nav {
   margin-left: auto;
-  gap: 30px;
+  gap: clamp(16px, 2vw, 28px);
 }
 .mast nav a,
 .repo {
   font-size: 13px;
   text-decoration: none;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.025em;
 }
 .mast nav a:hover,
 .mast nav a[aria-current],
 .repo:hover {
-  color: #f5bfaa;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 .repo {
   border-left: 1px solid #61625b;
@@ -143,10 +145,10 @@ a:hover,
 }
 .hero {
   display: grid;
-  grid-template-columns: 47% 53%;
+  grid-template-columns: 46% 54%;
   min-height: 420px;
   border-bottom: 1px solid var(--rule);
-  background: #f0eee6;
+  background: var(--card);
 }
 .hero-copy {
   align-self: center;
@@ -191,18 +193,19 @@ h4 {
 h1,
 h2,
 .detail-title {
-  font-family: var(--serif);
-  letter-spacing: -0.047em;
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -0.043em;
 }
 h1 {
   font-size: clamp(62px, 6.9vw, 111px);
-  line-height: 0.94;
+  line-height: 0.99;
 }
 h1 em,
 h2 em,
 .detail-title em {
-  font-weight: 400;
-  color: var(--accent);
+  font-style: normal;
+  font-weight: inherit;
 }
 .intro,
 .lede {
@@ -210,7 +213,7 @@ h2 em,
   font-size: 16px;
 }
 .intro {
-  max-width: 425px;
+  max-width: 450px;
   margin: 20px 0 25px;
 }
 .actions,
@@ -239,6 +242,12 @@ h2 em,
 .button.main {
   background: var(--ink);
   color: white;
+}
+.hero .button.main {
+  background: var(--accent);
+}
+.hero .button.secondary {
+  border-color: #a9adac;
 }
 .button:hover {
   filter: brightness(0.93);
@@ -273,7 +282,7 @@ h2 em,
   position: absolute;
   bottom: 17px;
   right: 18px;
-  background: #272923e6;
+  background: #252729e6;
   color: #fff;
   padding: 5px 10px;
   font: 10px/1.5 var(--mono);
@@ -365,7 +374,7 @@ h2 em,
 .panel-head h3,
 .story-grid h2,
 .box-title {
-  font: 400 clamp(23px, 2.2vw, 35px) / 1.14 var(--serif);
+  font: 350 clamp(23px, 2.2vw, 35px) / 1.14 var(--sans);
   letter-spacing: -0.035em;
 }
 .panel-head {
@@ -465,7 +474,7 @@ h2 em,
   border-bottom: 1px solid var(--rule);
 }
 .register button[aria-pressed="true"] {
-  background: #f0efe7;
+  background: #f2f2ef;
   box-shadow: inset 3px 0 var(--accent);
 }
 .door-id {
@@ -871,28 +880,23 @@ dialog p {
   }
   .hero-copy {
     align-self: stretch;
-    padding: 34px 20px 27px;
+    padding: 29px 20px 24px;
   }
   .hero h1 {
     font-size: clamp(56px, 12vw, 77px);
   }
-  .hero h1 br {
-    display: none;
-  }
-  .hero h1 br:after {
-    content: " ";
-  }
-  .hero h1 em:before {
-    content: " ";
+  .hero .button {
+    gap: 8px;
+    padding: 10px 12px;
   }
   .intro {
     margin: 14px 0 18px;
     max-width: 550px;
   }
   .hero-image {
-    min-height: 175px;
-    height: 26vh;
-    max-height: 235px;
+    min-height: 152px;
+    height: 23vh;
+    max-height: 205px;
   }
   .hero-image img {
     object-position: 50% 46%;
@@ -1038,15 +1042,40 @@ dialog p {
   }
 }
 @media (max-width: 520px) {
+  .hero .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero .button {
+    gap: 5px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .mast {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: 1px;
+    padding-top: 9px;
+  }
+  .mast .brand {
+    justify-self: start;
+  }
   .mast .repo {
-    display: none;
+    grid-column: 2;
+    grid-row: 1;
+    border-left: 0;
+    padding: 4px 0 4px 10px;
   }
   .mast nav a,
   .section-head .button {
     white-space: nowrap;
   }
   .mast nav {
-    gap: 16px;
+    grid-column: 1 / -1;
+    margin: 0;
+    gap: clamp(10px, 4.5vw, 21px);
   }
   .section-head {
     align-items: center;
@@ -1056,22 +1085,13 @@ dialog p {
   }
 }
 @media (max-width: 360px) {
-  .mast {
-    min-height: 72px;
-    display: grid;
+  .hero .actions {
     grid-template-columns: 1fr;
-    align-content: center;
-    gap: 3px;
+    gap: 6px;
+    max-width: 220px;
   }
-  .mast .brand {
-    justify-self: start;
-  }
-  .mast nav {
-    margin-left: 0;
-    gap: 18px;
-  }
-  .mast nav a {
-    padding: 2px 0;
+  .hero .button {
+    font-size: 13px;
   }
   .section-head {
     align-items: flex-start;

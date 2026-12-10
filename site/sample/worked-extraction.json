@@ -1,0 +1,44 @@
+{
+  "text": "The earlier schedule listed FD30S for door D07. Please price D07 to FD60S; the acoustic target is still awaiting confirmation.",
+  "capturedOn": "2026-12-10",
+  "response": {
+    "mode": "live",
+    "model": "gpt-5-mini",
+    "revision": "extract-v1.1",
+    "fields": [
+      {
+        "field": "fire",
+        "quote": "FD30S",
+        "start": 28,
+        "end": 33,
+        "context": "superseded",
+        "method": "model-and-literal"
+      },
+      {
+        "field": "opening",
+        "quote": "door D07",
+        "start": 38,
+        "end": 46,
+        "context": "superseded",
+        "method": "model-verified"
+      },
+      {
+        "field": "fire",
+        "quote": "FD60S",
+        "start": 68,
+        "end": 73,
+        "context": "requested",
+        "method": "model-and-literal"
+      },
+      {
+        "field": "acoustic",
+        "quote": "acoustic target is still awaiting confirmation",
+        "start": 79,
+        "end": 125,
+        "context": "uncertain",
+        "method": "model-verified"
+      }
+    ],
+    "discarded": 0
+  }
+}

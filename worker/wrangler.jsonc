@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "leafline-review-assistant",
+  "main": "index.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{"name": "REVIEWS", "class_name": "ReviewLedger"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["ReviewLedger"]}]
+}

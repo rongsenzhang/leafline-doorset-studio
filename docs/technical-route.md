@@ -37,3 +37,10 @@ The workflow is a discovery hypothesis. Map observed handoffs with the estimatin
 ## Released evidence
 
 The [v1.0 walkthrough and duty matrix](../README.md) identifies each working feature. The [trial and transfer plan](pilot-and-transfer.md) proposes stage gates for the 32-month appointment. The source importer also supports an explicitly selected English-sentence mode for narrow performance and dimension declarations. Unrecognised qualifications return to review.
+
+## Version 1.1 implementation
+
+1. **Bring in public geometry.** Verify the Swiss Dwellings v3 archive checksum, extract source rows from three distinct sites, and publish the attributed subset together with a byte-for-byte reproduction command. Add a local FloorPlanCAD annotation reader with an explicit encoding choice. [Data and reproduction](../research/swiss_dwellings/README.md)
+2. **Provide two review routes.** Open the D02 conflict directly for a commercial review and put baseline comparisons and missed cases one click from the landing page. Use a charcoal header, a restrained red accent and original architectural imagery. [Professional and company sources](supervisor-research.md)
+3. **Introduce optional language-model assistance.** Serve the public application from GitHub Pages. A Cloudflare Worker with a server-side secret sends explicit requests to the OpenAI Responses API. The public case review cites exact source lines. A separate enquiry form takes one explicitly submitted excerpt, checks returned text spans and shows their revision context. SQLite-backed Durable Objects bound inference usage. Prices, review holds and file imports stay in the browser. [Worker deployment and data handling](../worker/README.md)
+4. **Verify and release.** Exercise both browser engines locally at phone and desktop sizes, test request guards against SQLite, verify links and check the deployed application and inference endpoints. Publish the version alongside its source and research notes.

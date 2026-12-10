@@ -1,8 +1,20 @@
 # Leafline · Doorset review studio
 
-[Open the live studio](https://rongsenzhang.github.io/leafline-doorset-studio/) · [Try the drawing workspace](https://rongsenzhang.github.io/leafline-doorset-studio/#workspace) · [Inspect the methods](https://rongsenzhang.github.io/leafline-doorset-studio/#methods)
+[Open the live studio](https://rongsenzhang.github.io/leafline-doorset-studio/) · [Review the D02 conflict](https://rongsenzhang.github.io/leafline-doorset-studio/#opening-D02) · [Explore public floor geometry](https://rongsenzhang.github.io/leafline-doorset-studio/evidence.html) · [Inspect the methods](https://rongsenzhang.github.io/leafline-doorset-studio/#methods)
 
 Leafline follows a bespoke timber doorset from a floor-plan mark to an internal budget line. It is an independent, AI-assisted application project for the University of Leeds / Decrobond Knowledge Transfer Partnership, vacancy CSRIS1410. A reviewer can use it on a phone or computer without signing in.
+
+## Public data and assisted review in v1.1
+
+The [public evidence viewer](https://rongsenzhang.github.io/leafline-doorset-studio/evidence.html) opens three floors from **Swiss Dwellings v3**. Select a floor and a door to see its original CSV row and polygon coordinates. The 518 retained polygons include **62 ordinary doors and 23 entrance doors**. Leafline redraws the publisher's geometry and credits the authors under CC BY 4.0. These are ground-truth geometry records. Detection performance is measured separately on the five drawing fixtures. [Source, selection and exact reproduction](research/swiss_dwellings/README.md)
+
+The FloorPlanCAD area explains six door classes and lets a visitor count labelled instances in a locally held annotated SVG. The reader groups primitives by instance and reports ambiguous or missing IDs. In a single author-distributed test crop, the browser reader and an independent XML count both found 8 single, 3 double and 2 sliding-door instances. [Reproduce this check](research/floorplancad.md). Select the raw or remapped encoding from the export. The site distributes its own reader and links to the research source. The publisher applies CC BY-NC 4.0 to its annotations and website and reserves the underlying drawings to their respective owners. [FloorPlanCAD terms](https://floorplancad.github.io/#license) · [Class mapping](https://github.com/VITA-Group/CADTransformer/blob/4cf93756642244e4cea35d99912b2d09b20f7387/config/anno_config.py)
+
+On the original West Wing pack, select a door and ask the optional OpenAI reviewer for a clarification or a handover question. The reply shows its source lines and whether it was newly generated or retrieved from the shared cache. The server accepts a published example door ID and a review task. Visitor files, notes and rates stay in the browser. The key is stored as a secret on the separate Leafline Cloudflare Worker. Rule checks and budget calculations run locally and retain control of every hold. [Worker source and deployment](worker/README.md)
+
+On the [enquiry extraction page](https://rongsenzhang.github.io/leafline-doorset-studio/#enquiry), visitors can write an example of their own. After explicit consent, the Worker sends that excerpt to OpenAI. Each accepted field links to a verbatim span and distinguishes a current request, superseded wording or uncertainty. A local pass checks literal FD mentions even when the model overlooks one. A recorded run on the public D07 example can be inspected without using the live allowance. Uploaded files are never used to fill this form. The Worker keeps usage counters and discards excerpt content after processing. The public allowance is six generation attempts per UTC day and 24 over the lifetime of this extraction service.
+
+The commercial walkthrough starts at the specific D02 discrepancy and leads to its pricing consequence. The research walkthrough opens the benchmark, its baseline and its failures. The charcoal navigation, light surfaces, limited red accent and original architectural photograph reflect Decrobond’s public visual language. These are design choices informed by the two supervisors’ professional responsibilities. [Professional evidence](docs/supervisor-research.md)
 
 ## A three-minute review
 
@@ -13,7 +25,7 @@ Leafline follows a bespoke timber doorset from a floor-plan mark to an internal 
 
 For a revision exercise, use **Revise source text** and record the reason for a change to the fictional specification. The prior texts and rates remain in the handover and the revised openings require pricing again. For a new pack, download the sample files from **Import pack**. A visitor drawing starts with unlabelled candidates. The reviewer can link, exclude or manually add a mark. The optional English input mode recognises the example sentence patterns.
 
-## What each responsibility looks like in v1.0
+## How the studio demonstrates the eight duties
 
 | Duty from the brief | Inspect in Leafline | Evidence requiring an industrial pilot |
 | --- | --- | --- |
@@ -34,9 +46,9 @@ For a revision exercise, use **Revise source text** and record the reason for a 
 | Team routing on 24 held-out authored messages | Multinomial naïve Bayes matched 20 labels. The majority baseline matched 6. Four cases were misrouted, including two of six Compliance enquiries. [Labels, scores and errors](research/README.md) |
 | Interactive sample | Four marks on the display drawing. D01 and D04 have aligned checked fields. D02 has a fire-rating conflict. D03 lacks an acoustic target and a supporting reference. [Sample sources](site/sample) |
 
-The West Wing project, identifiers, rates entered for testing and labelled evaluation data are exercise material. The architectural hero is an original AI-generated material study. Public company projects, product pages and certification documents are separately cited in the field research. Leafline checks data consistency. Approval of fire/acoustic performance or a buildable design needs the applicable configuration-specific evidence and a competent decision. The public demo contains no Decrobond price book, partner enquiry or measured company ROI. No hosted model or API key is needed.
+The West Wing project, identifiers, rates entered for testing and labelled evaluation data are exercise material. The architectural hero is an original AI-generated material study. Public company projects, product pages and certification documents are separately cited in the field research. Leafline checks data consistency. Approval of fire/acoustic performance or a buildable design needs the applicable configuration-specific evidence and a competent decision. The public demo contains no Decrobond price book, partner enquiry or measured company ROI. The core workspace runs locally. The optional sample review uses a server-side OpenAI integration.
 
-Work in the tab is temporary. Files are read by the browser, with no upload endpoint, account, analytics or shared workspace. Export a handover to retain your review and keep the original drawing alongside it. The JSON describes the drawing and its marks. The original image is a separate file. Role selections are exercise labels.
+Work in the tab is temporary. The browser reads visitor files locally. The eight public sample-review tasks share validated answers across visitors. Enquiry excerpts are a separate opt-in operation and their answers are never shared or cached by the app. Export a handover to retain your review and keep the original drawing alongside it. The JSON describes the drawing and its marks. The original image is a separate file. Role selections are exercise labels.
 
 ## Run and reproduce
 
@@ -51,6 +63,7 @@ Run code and research checks with Node.js 22+ and Python 3.9+. The image checks 
 ```sh
 node --test tests/*.test.mjs
 python3 -m unittest discover -s research -v
+python3 -m unittest discover -s research/swiss_dwellings -v
 node vision/check-sample.mjs
 node vision/evaluate.mjs
 ```
@@ -63,7 +76,7 @@ python3 research/handover.py import leafline-handover.json --db leafline.sqlite
 python3 research/handover.py issues --db leafline.sqlite
 ```
 
-The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. Only the site directory is deployed to GitHub Pages. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v1.0.0) live in this repository.
+The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v1.1.0) live in this repository.
 
 ## Research and implementation notes
 
