@@ -1,0 +1,3 @@
+book_id,rate_id,valid_from,valid_to,currency,opening,requested_fire,leaf,frame,hardware,hours,hourly,markup
+LL-DEMO-2026-12,PB-D01-30,2026-12-01,2026-12-31,GBP,D01,FD30S,100.00,40.00,10.00,2.00,25.00,10.00
+LL-DEMO-2026-12,PB-D02-60,2026-12-01,2026-12-31,GBP,D02,FD60S,165.00,58.00,27.00,2.50,25.00,10.00

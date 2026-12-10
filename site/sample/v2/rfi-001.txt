@@ -1,0 +1,4 @@
+RFI-001 | West Wing | D02 consultation room | 2026-12-08
+Fictional enquiry from Sales to the client for this training exercise.
+The Rev B schedule requests FD30S and the specification requests FD60S. Which requirement should we use for the internal budget for D02?
+The technical reviewer still needs evidence for the proposed assembly.

@@ -1113,6 +1113,40 @@ dialog p {
   min-width: 16px;
   accent-color: var(--accent);
 }
+.case-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.case-switch a, .opening-shortcut {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.case-switch a { text-decoration: none; }
+.case-switch a[aria-current], .case-switch a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--accent);
+}
+.case-summary { max-width: 730px; padding: 40px 0; }
+.case-summary h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 20px; }
+.case-summary dl { display: grid; gap: 12px; margin: 20px 0; }
+.case-summary dt { font-weight: 600; }
+.case-summary dd { margin: 3px 0 0; }
+@media (max-width: 520px) {
+  .case-switch { gap: 0 14px; }
+  .mast { grid-template-columns: minmax(0,1fr) auto; }
+  .mast nav { flex-wrap: wrap; justify-content: space-between; gap: 0 8px; min-width: 0; }
+}
 .source-card details {
   margin: 8px 0 0;
   padding: 5px 0 0;

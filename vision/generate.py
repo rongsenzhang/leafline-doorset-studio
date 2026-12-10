@@ -52,8 +52,7 @@ class Drawing:
         self.image.resize(self.size, Image.Resampling.LANCZOS).save(path, optimize=True)
 
 
-def sample():
-    d=Drawing((920,480))
+def draw_sample(d):
     d.text(38,16,"WEST WING  /  GROUND FLOOR",16,INK)
     d.text(880,20,"ENQUIRY DRAWING    W-101    REV B",11,MID,"ra")
     d.line((38,46,880,46),1,LIGHT)
@@ -86,6 +85,11 @@ def sample():
     d.line((left-5,402,right+5,402),1,LIGHT)
     d.text(38,441,"SCHEMATIC   /   DOOR MARKS D01–D04",10,MID)
     d.text(880,441,"ORIGINAL DEMONSTRATION DRAWING   •   NOT TO SCALE",10,MID,"ra")
+
+
+def sample():
+    d=Drawing((920,480))
+    draw_sample(d)
     d.save(ROOT/"site/sample/plan.png")
     return d.truth
 

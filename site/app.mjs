@@ -3,6 +3,8 @@ import { analysePlan } from "./vision.mjs";
 import { renderMethods } from "./methods.mjs";
 import { mountAssistant } from "./assistant-ui.mjs";
 import { mountExtractor } from "./extract-ui.mjs";
+import { mountQuoteCase } from "./quote-case-ui.mjs";
+import { mountHardwareCase } from "./hardware-case.mjs";
 
 const el = (id) => document.getElementById(id);
 const escape = (value) =>
@@ -57,6 +59,8 @@ const initial = () => ({
 let s = initial();
 let modalReturnFocus;
 let methodsLoaded = false;
+let sampleStarted = false;
+const caseMounts = { "#case-D02": ["quote-case", mountQuoteCase], "#case-D05": ["hardware-case", mountHardwareCase] };
 const options = (items, selected) =>
   items
     .map(
@@ -67,11 +71,41 @@ const options = (items, selected) =>
 function route() {
   const hash = location.hash || "#home";
   const sections = { "#methods": "methods", "#enquiry": "methods", "#fieldnotes": "fieldnotes" };
-  const section = sections[hash] ?? "studio";
-  for (const id of ["studio", "methods", "fieldnotes"])
+  const activeCase = caseMounts[hash];
+  const section = activeCase ? "case-reviews" : sections[hash] ?? "studio";
+  for (const id of ["studio", "methods", "fieldnotes", "case-reviews"])
     el(id).hidden = id !== section;
+  for (const caseHash of Object.keys(caseMounts))
+    el(caseHash.slice(1)).hidden = hash !== caseHash;
+  if (activeCase) {
+    const [id, mount] = activeCase;
+    const root = el(id);
+    if (!root.dataset.mounted) {
+      root.dataset.mounted = "true";
+      Promise.resolve().then(() => mount(root)).catch(() => {
+        delete root.dataset.mounted;
+        const message = document.createElement("p");
+        message.setAttribute("role", "status");
+        message.textContent = "Could not open the interactive case. Reload to try again.";
+        root.append(message);
+      });
+    }
+  }
+  if (section === "studio" && !sampleStarted) {
+    sampleStarted = true;
+    loadSample().catch((e) => {
+      sampleStarted = false;
+      el("content").innerHTML =
+        `<p class="notice">Unable to open the sample. ${escape(e.message)}. Reload or import a local pack.</p>`;
+    });
+  }
+  for (const link of document.querySelectorAll(".case-switch a")) {
+    if (link.hash === hash) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
   for (const link of document.querySelectorAll(".mast nav a")) {
     const active = link.hash === hash || link.hash === "#" + section ||
+      (link.hash === "#case-D02" && activeCase) ||
       (link.hash === "#workspace" && ["#home", "#opening-D02"].includes(hash));
     if (active)
       link.setAttribute("aria-current", "page");
@@ -314,6 +348,7 @@ function detailView(row) {
     .join("");
   return `<article class="panel detail" id="door-detail"><div class="bar"><div><span class="kicker">Selected opening</span><h3 class="detail-title">${escape(row.id || "No ID")} <em>/</em> ${escape(row.location || "Unspecified location")}</h3></div>${pill(lineState(row))}</div>
  <div class="detail-layout"><figure class="elevation">${row.height && row.width ? `<div class="leaf-drawing" style="aspect-ratio:${row.width}/${row.height}" aria-hidden="true"></div>` : ""}<figcaption class="micro">Elevation study<br>${escape(row.width || "?")} × ${escape(row.height || "?")} mm</figcaption><p class="hint">Nominal dimensions.<br>Illustrative leaf.</p></figure><div><dl class="facts">${attrs.map(([k, v]) => `<div><dt>${k}</dt><dd>${escape(v ?? "Missing") || "Missing"}</dd></div>`).join("")}</dl>
+ ${s.sample && row.id === "D02" ? '<a class="opening-shortcut" href="#case-D02">Follow this clarification through to the revised budget →</a>' : ""}
  <div class="source-card"><span class="src-ref">${escape(s.csvName)} · line ${row.sourceLine}</span><blockquote>${escape(src)}</blockquote></div>
  ${row.specs
    .map(
@@ -965,7 +1000,3 @@ el("resource-links").innerHTML = resources
 bind();
 mountExtractor(el("enquiry"), { endpoint: reviewEndpoint });
 route();
-loadSample().catch((e) => {
-  el("content").innerHTML =
-    `<p class="notice">Unable to open the sample. ${escape(e.message)}. Reload or import a local pack.</p>`;
-});

@@ -1,0 +1,4 @@
+Reply to RFI-001 | West Wing | D02 consultation room | 2026-12-09
+Fictional customer reply supplied with schedule Rev C.
+For the D02 budget, use FD60S as requested in the specification. The attached Rev C schedule corrects D02 from FD30S to FD60S.
+The target for this opening remains 35 dB. Please refer the proposed construction and supporting evidence to Technical for review.

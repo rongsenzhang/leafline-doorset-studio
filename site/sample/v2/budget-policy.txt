@@ -1,0 +1,5 @@
+West Wing training exercise | Internal budget policy | DEMO-BUD-01 | 2026-12-01
+This worked subtotal covers only D01 and D02. D03 and D04 remain in the source pack outside this exercise.
+The estimator may include a provisional line after the client requirement is reconciled and the estimator applies a dated matching training rate. Technical review of the proposed assembly remains open.
+All rates are authored examples for one nominal doorset in GBP. Apply markup to direct cost. Reuse the D01 rate while its source inputs and price-book basis remain unchanged.
+Exclude VAT, freight, installation and components outside the listed rates. This budget gives no authority to issue a customer quotation, manufacture, certify or release a doorset.

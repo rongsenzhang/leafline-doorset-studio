@@ -12,9 +12,15 @@
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="assistant-ui.css" />
+    <link rel="stylesheet" href="quote-case.css" />
+    <link rel="stylesheet" href="hardware-case.css" />
+    <noscript><style>
+      #case-reviews[hidden], #case-D02[hidden], #case-D05[hidden] { display: block !important; }
+      #workspace, .js-only { display: none !important; }
+    </style></noscript>
   </head>
   <body>
-    <a class="skip" href="#workspace">Skip to workspace</a>
+    <a class="skip" href="#case-D02">Skip to enquiry review</a>
     <header class="topbar">
       <div class="wrap mast">
         <a class="brand" href="#home" aria-label="Leafline home"
@@ -23,6 +29,7 @@
           ></a
         >
         <nav aria-label="Main navigation">
+          <a href="#case-D02">Cases</a>
           <a href="#workspace">Workspace</a>
           <a href="#methods">Methods</a>
           <a href="#fieldnotes">Field notes</a>
@@ -46,14 +53,14 @@
             </h1>
             <p class="intro">
               In the sample, opening D02 is marked FD30S on the schedule and
-              FD60S in the specification. Follow the discrepancy into the
-              estimator’s budget.
+              FD60S in the specification. Review the customer’s reply, recalculate
+              the budget and download the handover.
             </p>
             <div class="actions">
-              <a class="button main" href="#opening-D02"
-                >Review D02 conflict <span aria-hidden="true">↘</span></a>
-              <a class="button secondary" href="#methods"
-                >Compare methods <span aria-hidden="true">→</span></a>
+              <a class="button main" href="#case-D02"
+                >Review D02 enquiry <span aria-hidden="true">→</span></a>
+              <a class="button secondary" href="#case-D05"
+                >Check D05 hardware <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <figure class="hero-image">
@@ -81,6 +88,7 @@
               Import pack <span>↑</span>
             </button>
           </div>
+          <a class="opening-shortcut" href="#opening-D02">Inspect D02 on the drawing →</a>
           <div class="tabs" role="group" aria-label="Workspace views">
             <button data-tab="review" aria-pressed="true">Drawing review</button
             ><button data-tab="budget" aria-pressed="false">Budget draft</button
@@ -89,6 +97,41 @@
           <div id="pack-status" class="pack-status" aria-live="polite"></div>
           <div id="content">
             <p class="loading" role="status">Opening the drawing pack…</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap" id="case-reviews" hidden>
+        <nav class="case-switch" aria-label="West Wing case navigation">
+          <a href="#case-D02">D02 · Customer clarification</a>
+          <a href="#case-D05">D05 · Hardware check</a>
+          <a class="js-only" href="#opening-D02">Drawing workspace ↗</a>
+        </nav>
+        <section id="case-D02" hidden>
+          <div id="quote-case">
+            <article class="case-summary">
+              <p class="eyebrow">West Wing · Consultation room · Revision B</p>
+              <h1>D02 budget review</h1>
+              <p>The schedule requests FD30S. The specification requests FD60S. Estimating needs the customer to confirm the requirement before pricing D02.</p>
+              <dl>
+                <div><dt>Door schedule</dt><dd><a href="sample/schedule.csv">Revision B, row 3 · FD30S</a></dd></div>
+                <div><dt>Specification</dt><dd><a href="sample/specification.txt">D02, line 2 · FD60S</a></dd></div>
+                <div><dt>Opening budget</dt><dd>£220.00 for D01 only. D02 is excluded. The worked budget covers these two openings.</dd></div>
+              </dl>
+              <a href="sample/v2/rfi-001.txt">Read the sample clarification request</a>
+              <noscript><p>Enable JavaScript to record the customer reply, reprice D02 and export your review.</p></noscript>
+            </article>
+          </div>
+        </section>
+        <section id="case-D05" hidden>
+          <div id="hardware-case">
+            <article class="case-summary">
+              <p class="eyebrow">West Wing · Hardware selection</p>
+              <h1>D05 closer check</h1>
+              <p>The sample proposes a 1,150 mm, 86 kg door leaf. The ZDC0024 product sheet lists up to 1,100 mm and 80 kg. Technical review is required.</p>
+              <a href="https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1">Read the product sheet, page 1 ↗</a>
+              <noscript><p>Enable JavaScript to check different dimensions or a missing leaf weight.</p></noscript>
+            </article>
           </div>
         </section>
       </div>
@@ -126,7 +169,7 @@
           </article>
           <article>
             <span class="kicker">Document review</span>
-            <h2>When a range page disagrees</h2>
+            <h2>Which evidence covers this doorset?</h2>
             <p>
               Decrobond’s DX+ overview describes up to FD60 and 35 dB. The
               specification on the same page also lists FD90, FD120 and up to 43
@@ -174,7 +217,7 @@
         <a class="brand" href="#home"
           ><img src="assets/mark.svg" width="26" height="26" alt="" />
           Leafline</a
-        ><span>Independent application project · v1.2.0</span
+        ><span>Independent application project · v2.0.0</span
         ><a href="https://github.com/rongsenzhang/leafline-doorset-studio"
           >Source on GitHub ↗</a
         >

@@ -1,0 +1,98 @@
+#quote-case {color: var(--ink); min-width: 0}
+.qc {padding: 20px 0 45px}
+.qc-header {padding: 12px 0 22px}
+.qc-header h1 {font-size: clamp(36px, 5.4vw, 76px); line-height: 1.03; font-weight: 440; overflow-wrap: anywhere}
+.qc-header h1 span {font-weight: 320}
+.qc-header > p:last-child {max-width: 70ch; margin-top: 12px; color: var(--muted)}
+.qc-progress {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; margin: 0 0 20px; padding: 0; border: 1px solid var(--rule); background: var(--card)}
+.qc-progress li {position: relative; padding: 12px 12px 11px; border-right: 1px solid var(--rule); font-size: 13px; color: var(--muted)}
+.qc-progress li:last-child {border-right: 0}
+.qc-progress [aria-current] {box-shadow: inset 0 -3px var(--accent); color: var(--ink); font-weight: 680}
+.qc-progress .qc-done {box-shadow: inset 0 -2px var(--green)}
+.qc-grid {display: grid; grid-template-columns: minmax(0,1.22fr) minmax(0,1fr); align-items: start; gap: 18px}
+.qc-panel {min-width: 0; border: 1px solid var(--rule); background: var(--card); padding: clamp(15px,2.1vw,30px)}
+.qc-panel-head {display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap}
+.qc h2 {font-size: clamp(23px,2.25vw,34px); font-weight: 510; line-height: 1.12; letter-spacing: -.045em}
+.qc h3, .qc h4 {font-size: 15px; font-weight: 670; line-height: 1.35}
+.qc-intro {max-width: 72ch; margin: 9px 0 16px; color: var(--muted); line-height: 1.5; font-size: 14px}
+.qc-overline, .qc-ref {color: var(--muted); font: 600 11px/1.5 var(--mono); letter-spacing: .045em}
+.qc-overline {text-transform: uppercase}
+.qc-toggle {display: inline-flex; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 2px}
+.qc-toggle button {border: 0; border-radius: 0; padding: 8px 12px; min-height: 40px; font-weight: 600; font-size: 13px}
+.qc-toggle button[aria-pressed="true"] {background: var(--ink); color: white}
+.qc-sources {display: grid; gap: 10px}
+.qc-source {padding: 13px; background: var(--paper); border-left: 3px solid #b0b3b1; min-width: 0}
+.qc-source .qc-ref {margin-top: 3px; font-weight: 400}
+.qc-source blockquote {margin: 8px 0 0; font: 13px/1.55 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap}
+.qc-source mark {background: #f5ded5; color: #742a23; padding: 1px 3px; font-weight: 700}
+.qc-source a, .qc-source-links a {display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 600}
+.qc-source-links {display: flex; flex-wrap: wrap; gap: 0 15px}
+.qc-note {color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 8px}
+.qc-details {border-top: 1px solid var(--rule); margin-top: 15px}
+.qc-details summary {padding: 10px 0; cursor: pointer; font-size: 14px; font-weight: 630}
+.qc-details summary:focus-visible {outline: 3px solid #257083; outline-offset: 2px}
+.qc-details ul, .qc-details ol {padding-left: 1.4em; margin: 5px 0 12px}
+.qc-details li {line-height: 1.5; font-size: 14px; margin: 5px 0}
+.qc-detail-content {margin-bottom: 5px}
+.qc-decision {border-top: 3px solid var(--accent)}
+.qc-decision > .qc-overline {margin-bottom: 6px}
+.qc-states {border-top: 1px solid var(--rule)}
+.qc-states > div {display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 14px}
+.qc-states > div > span {color: var(--muted)}
+.qc-states strong {font-weight: 620; text-align: right}
+.qc-warn {color: #84312a}
+.qc-ok {color: var(--green)}
+.qc-rfi {margin-top: 17px; padding: 13px; background: var(--paper); overflow-wrap: anywhere}
+.qc-rfi > p:not([class]), .qc-answer p {font-size: 14px; margin-top: 5px}
+.qc-answer {padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--rule)}
+.qc-answer strong {font-size: 13px; color: var(--green)}
+.qc-advance {margin-top: 16px}
+.qc-money {display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 12px; padding: 13px 15px; background: var(--paper); margin: 4px 0 12px}
+.qc-money span, .qc-amount span {display: block; color: var(--muted); font-size: 12px}
+.qc-money strong {display: block; font: 620 clamp(24px,2.8vw,40px)/1.2 var(--sans); letter-spacing: -.05em; overflow-wrap: anywhere}
+.qc-money > div + div strong {font-size: clamp(19px,2.1vw,29px); font-weight: 490; padding-top: 3px}
+.qc-lines article {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; border-bottom: 1px solid var(--rule); padding: 11px 0}
+.qc-lines h3 span {font-weight: 450}
+.qc-lines p {margin-top: 4px; font-size: 13px; color: var(--muted)}
+.qc-amount {text-align: right}
+.qc-amount strong {font: 620 14px/1.45 var(--mono)}
+.qc-trace {display: grid; grid-template-columns: 1fr auto; margin: 0 0 8px; gap: 0 14px}
+.qc-trace dt, .qc-trace dd {padding: 4px 0; margin: 0; font-size: 13px}
+.qc-trace dd {font-family: var(--mono); text-align: right}
+.qc-exports {display: grid; gap: 7px}
+.qc-exports button {display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; text-align: left; min-height: 49px}
+.qc-exports button:hover, .qc-toggle button:not(:disabled):not([aria-pressed="true"]):hover {background: var(--paper)}
+.qc-exports strong {font-size: 14px}
+.qc-exports small, .qc-history li span {display: block; color: var(--muted); font-size: 12px}
+.qc-history li strong {font-weight: 600}
+.qc-replay {border-top: 1px solid var(--rule); padding-top: 10px}
+.qc-replay p {font-size: 14px; margin-bottom: 7px}
+.qc-replay .button {margin: 3px 6px 0 0}
+.qc-text-button {font-size: 13px; font-weight: 600; text-align: left; background: transparent; padding: 5px 0; border: 0; text-decoration: underline; text-underline-offset: 3px}
+.qc-next {margin-top: 22px; font-size: 14px; font-weight: 640}
+.qc-status {font-size: 14px; color: var(--muted); margin: 7px 0}
+.qc-status:empty {margin: 0}
+@media(max-width:850px) {
+  .qc-grid {grid-template-columns: minmax(0,1fr) minmax(0,.95fr); gap: 12px}
+}
+@media(max-width:700px) {
+  .qc-grid {grid-template-columns: minmax(0,1fr)}
+  .qc-progress li {padding: 8px; font-size: 12px; line-height: 1.35}
+  .qc-decision {grid-row: 2}
+}
+@media(max-width:420px) {
+  .qc {padding-top: 8px}
+  .qc-header h1 {font-size: clamp(32px,9vw,39px)}
+  .qc-progress {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .qc-progress li:nth-child(2) {border-right: 0}
+  .qc-progress li:nth-child(-n+2) {border-bottom: 1px solid var(--rule)}
+  .qc-states > div {grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr)}
+  .qc-money {padding: 10px}
+  .qc-advance {width: 100%}
+}
+.qc-change {display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 10px; margin: 6px 0 12px; padding: 9px 12px; background: var(--greenbg); font-size: 13px}
+.qc-change strong {margin-right: auto}
+.qc-change ins {color: var(--green); font-weight: 700; text-decoration: none}
+.qc-plan {margin: 1px 0 5px}
+.qc-plan svg {display: block; width: 100%; height: auto; background: var(--paper); border: 1px solid var(--rule)}
+.qc-plan figcaption {margin-top: 5px; color: var(--muted); font: 11px/1.55 var(--mono)}

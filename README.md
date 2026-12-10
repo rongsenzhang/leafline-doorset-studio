@@ -1,6 +1,6 @@
 # Leafline · Doorset review studio
 
-[Open the live studio](https://rongsenzhang.github.io/leafline-doorset-studio/) · [Review the D02 conflict](https://rongsenzhang.github.io/leafline-doorset-studio/#opening-D02) · [Explore public floor geometry](https://rongsenzhang.github.io/leafline-doorset-studio/evidence.html) · [Inspect the methods](https://rongsenzhang.github.io/leafline-doorset-studio/#methods)
+[Open the live studio](https://rongsenzhang.github.io/leafline-doorset-studio/) · [Walk the D02 enquiry](https://rongsenzhang.github.io/leafline-doorset-studio/#case-D02) · [Check D05 hardware](https://rongsenzhang.github.io/leafline-doorset-studio/#case-D05) · [Explore public floor geometry](https://rongsenzhang.github.io/leafline-doorset-studio/evidence.html) · [Inspect the methods](https://rongsenzhang.github.io/leafline-doorset-studio/#methods)
 
 Leafline follows a bespoke timber doorset from a floor-plan mark to an internal budget line. It is an independent, AI-assisted application project for the University of Leeds / Decrobond Knowledge Transfer Partnership, vacancy CSRIS1410. A reviewer can use it on a phone or computer without signing in.
 
@@ -22,10 +22,12 @@ The commercial walkthrough starts at the specific D02 discrepancy and leads to i
 
 ## A three-minute review
 
-1. Open **Drawing review** and choose **D02 · Consultation room**. Compare the drawing mark, CSV line 3 (FD30S) and specification line 2 (FD60S). Add a note asking Compliance which revision governs. The question remains open until the source changes.
-2. Open **Budget draft**. Select **D01 · Meeting room** and enter six estimates of your own. Inspect materials, labour, markup and the included subtotal. Entering rates on D02 still leaves that line outside the budget. The CSV includes held and unpriced lines with their status.
-3. Open **Handover** and export the clarifications or the full JSON review record. The Python importer preserves the text, drawing fingerprint, positions, draft, decisions and review history in SQLite.
-4. Open **Methods** to inspect all five vision cases, compare routing against a baseline, and try a held-out message the classifier misroutes. **Field notes** connects the exercise to the published company context.
+1. Open **Review D02 enquiry**. Compare the Rev B door schedule (FD30S) and specification (FD60S). The worked budget covers two of the four openings shown on drawing W-101. D01 contributes £220.00 and D02 is held.
+2. Select **Raise clarification RFI**, then **Record reply and apply Rev C**. Inspect the fictional customer reply and switch between the two source revisions. The change resolves the requested rating. D02 stays outside the subtotal until the estimator applies the dated sample rate.
+3. Select **Recalculate provisional budget**. D01 retains £220.00, D02 adds £343.75 and the provisional subtotal becomes £563.75. Technical assembly review remains open. Download the RFI and budget CSVs or the JSON handover with all four snapshots, source locators and exclusions. The case saves its step in this browser. Use **Restart this case** to replay it.
+4. Open **D05 · Hardware check**. The authored leaf dimensions of 1,150 mm and 86 kg exceed the ZDC0024 catalogue maxima by 50 mm and 6 kg. Try 1,100 mm and 80 kg, clear the weight, or change the width basis to structural opening. Each outcome links to the [manufacturer’s sheet, page 1](https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1).
+
+Both cases run in the browser without an API request. The [case source pack](site/sample/v2) includes a searchable vector drawing, a two-revision Excel schedule, a customer reply, the budget policy and dated training rates. The worked D02 JSON uses `leafline.worked-quote.v2`. **Workspace** remains available for visitor-supplied packs and exports the `leafline.handover.v1` record consumed by the SQLite importer.
 
 For a revision exercise, use **Revise source text** and record the reason for a change to the fictional specification. The prior texts and rates remain in the handover and the revised openings require pricing again. For a new pack, download the sample files from **Import pack**. A visitor drawing starts with unlabelled candidates. The reviewer can link, exclude or manually add a mark. The optional English input mode recognises the example sentence patterns.
 
@@ -52,7 +54,7 @@ For a revision exercise, use **Revise source text** and record the reason for a 
 
 The West Wing project, identifiers, rates entered for testing and labelled evaluation data are exercise material. The architectural hero is an original AI-generated material study. Public company projects, product pages and certification documents are separately cited in the field research. Leafline checks data consistency. Approval of fire/acoustic performance or a buildable design needs the applicable configuration-specific evidence and a competent decision. The public demo contains no Decrobond price book, partner enquiry or measured company ROI. The core workspace runs locally. The optional sample review uses a server-side OpenAI integration.
 
-Work in the tab is temporary. The browser reads visitor files locally. The eight public sample-review tasks share validated answers across visitors. Enquiry excerpts are a separate opt-in operation and their answers are never shared or cached by the app. Export a handover to retain your review and keep the original drawing alongside it. The JSON describes the drawing and its marks. The original image is a separate file. Role selections are exercise labels.
+Visitor-supplied workspace data lasts for the browser tab. The browser reads visitor files locally. The eight public sample-review tasks share validated answers across visitors. Enquiry excerpts are a separate opt-in operation and their answers are never shared or cached by the app. Export a handover to retain your review and keep the original drawing alongside it. The JSON describes the drawing and its marks. The original image is a separate file. Role selections are exercise labels.
 
 ## Run and reproduce
 
@@ -76,11 +78,12 @@ The browser smoke test launches a local static server, exercises desktop and mob
 
 ```sh
 node tests/browser-smoke.mjs
+QA_BASE_URL=http://localhost:8000/ node tests/v2-browser.mjs
 python3 research/handover.py import leafline-handover.json --db leafline.sqlite
 python3 research/handover.py issues --db leafline.sqlite
 ```
 
-The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v1.2.0) live in this repository.
+The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.0.0) live in this repository.
 
 ## Research and implementation notes
 

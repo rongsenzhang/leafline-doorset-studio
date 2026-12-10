@@ -2,6 +2,15 @@
 
 [在线演示](https://rongsenzhang.github.io/leafline-doorset-studio/) · [英文项目首页与逐项职责对照](../README.md) · [技术路线](technical-route.md)
 
+## v2.0 招聘团队体验路线
+
+1. 打开 [D02 客户澄清](https://rongsenzhang.github.io/leafline-doorset-studio/#case-D02)，对照 Rev B 门表、规格原文和图纸上的门号。D01 的 £220 已计入预算，D02 因 FD30S 与 FD60S 冲突而暂挂。
+2. 依次点击 **Raise clarification RFI** 和 **Record reply and apply Rev C**，比较客户回复前后的门表。此时 D02 的估价要求已经明确，费用等待估算员重算。
+3. 点击 **Recalculate provisional budget**，D02 的演示价为 £343.75，两樘门的内部暂估小计为 £563.75。下载预算 CSV、RFI CSV 和含四步决策记录的交接 JSON。拟选门组仍需技术审核。
+4. 打开 [D05 五金校验](https://rongsenzhang.github.io/leafline-doorset-studio/#case-D05)，先看初始门扇为何超限，再将宽度和重量改为 1,100 mm 和 80 kg。清空重量或把宽度类型切换到结构洞口，观察系统向谁索取什么资料。
+
+两条演示流程都在浏览器本地运行，D02 可用 **Restart this case** 从头体验。费率、询价和客户回复均为自编样例。D05 标出真实目录中的部件边界。
+
 ## v1.2 的三个入口
 
 - [全量楼层目录](https://rongsenzhang.github.io/leafline-doorset-studio/swiss-catalogue.html)收录几何表的 13,905 个楼层组合键，共 454,855 条门洞记录。按楼层点击查看门洞图形和原始行号。三个带墙体与空间的教学楼层保留在原来的公开数据页。
