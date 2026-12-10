@@ -1,0 +1,30 @@
+#catalogue-geometry {margin:24px 0 0; padding:clamp(14px,3vw,28px); border:1px solid var(--rule); background:var(--card)}
+#catalogue-geometry h3 {margin:0 0 8px}
+#catalogue-geometry > p {max-width:80ch}
+#catalogue-geometry button {min-height:44px; padding:8px 14px}
+.opening-status, .opening-hint, .opening-legend, .opening-reading {font-size:14px; line-height:1.5}
+.opening-status:empty {display:none}
+.opening-controls, .opening-legend {display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px}
+.opening-controls {margin:14px 0}
+.opening-controls label {font-size:14px; font-weight:600; min-width:0}
+.opening-controls select {display:block; margin-top:4px; max-width:100%; min-height:44px}
+.opening-controls .opening-zoom {display:flex; align-items:center; gap:6px; min-height:44px}
+.opening-zoom input {accent-color:var(--accent); width:16px; height:16px}
+.opening-map {display:block; width:100%; height:clamp(250px,45vw,500px); background:#f5f4ef; border:1px solid var(--rule)}
+.opening-map path {stroke-width:1.3; vector-effect:non-scaling-stroke; cursor:pointer}
+.opening-map .ordinary {fill:#405263; stroke:#334658}
+.opening-map .entrance {fill:#fff; stroke:#276452; stroke-width:2}
+.opening-map .selected {fill:#ce4537; stroke:#982d23; stroke-width:2.5}
+.opening-legend {margin:10px 0; color:var(--muted); gap:6px 16px}
+.opening-legend span::before {display:inline-block; content:""; width:12px; height:9px; margin-right:6px; background:#405263}
+.opening-legend .entrance::before {background:white; border:2px solid #276452}
+.opening-legend .selected::before {background:#ce4537; border:1px solid #982d23}
+.opening-reading {overflow-wrap:anywhere}
+.opening-coordinates summary {cursor:pointer; font-weight:600}
+.opening-coordinates p {margin-bottom:4px}
+.opening-coordinates ol {font-size:13px; font-family:var(--mono); padding-left:2.4em}
+@media (max-width:450px) {
+ .opening-controls {display:block}
+ .opening-controls label:first-child {display:block}
+ .opening-map {height:280px}
+}

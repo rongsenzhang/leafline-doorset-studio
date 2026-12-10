@@ -144,6 +144,39 @@ async function publicData(page) {
   assert.equal(await page.locator("#swiss-licence").getAttribute("href"), "https://creativecommons.org/licenses/by/4.0/");
   await checkWidth(page, "Public geometry and coordinates");
   await cadWorkshop(page);
+  await page.goto(new URL("swiss-catalogue.html", base).href);
+  await page.locator("#catalogue").waitFor({state:"visible"});
+  assert.match(await page.locator("#coverage").innerText(), /3,255,905/);
+  assert.match(await page.locator("#search-status").innerText(), /13,905 floors/);
+  const firstFloor = await page.locator("#floor-rows a").first().innerText();
+  await page.locator("#next").click();
+  assert.notEqual(await page.locator("#floor-rows a").first().innerText(), firstFloor);
+  await page.locator("#prev").click();
+  assert.equal(await page.locator("#floor-rows a").first().innerText(), firstFloor);
+  await page.getByLabel("Exact source ID").fill("1588");
+  await page.getByRole("link", {name:"Show floor 1588"}).click();
+  assert.equal(new URL(page.url()).searchParams.get("planId"), "1054");
+  await page.reload();
+  await page.getByRole("heading", {name:"Floor 1588", exact:true}).waitFor();
+  const floor = await definitionList(page.locator("#floor-content"));
+  assert.equal(floor["All geometry rows"], "140");
+  assert.equal(floor["Ordinary door rows"], "14");
+  assert.equal(floor["Entrance door rows"], "5");
+  assert.equal(floor["First geometries.csv line"], "2");
+  await page.getByText("Export this floor’s original WKT", {exact:true}).click();
+  assert.match(await page.locator("#floor-content code").innerText(), /210 399 1054 1588 --output/);
+  const shardReads = () => page.evaluate(() => performance.getEntriesByType("resource")
+    .filter(entry => entry.name.includes("/data/swiss-openings/")).length);
+  assert.equal(await shardReads(), 0, "Choosing a floor must not preload the door shards");
+  await page.getByRole("button", {name:"View door geometry"}).click();
+  await page.getByText("19 source rows loaded.", {exact:true}).waitFor();
+  assert.equal(await page.locator("#catalogue-geometry .opening-map path").count(), 19);
+  assert.equal(await shardReads(), 1, "One shard delivers the selected floor");
+  await checkWidth(page, "Full floor catalogue and local geometry export");
+  await page.getByLabel("Exact source ID").fill("999999999");
+  assert.match(await page.locator("#search-status").innerText(), /No floors match/);
+  await page.getByRole("button", {name:"Show all floors"}).click();
+  assert.match(await page.locator("#search-status").innerText(), /13,905 floors/);
   await page.goto(base.href, {waitUntil:"networkidle"});
 }
 

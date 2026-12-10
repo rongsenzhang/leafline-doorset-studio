@@ -42,6 +42,11 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/leafline-qa" --no-audit --no-fund playwright@1.55.0
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" node tests/browser-smoke.mjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" node tests/assistant-browser.mjs
+          python3 -m http.server 8087 --directory site --bind 127.0.0.1 > "$RUNNER_TEMP/leafline-static.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:8087/
+          PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/swiss-opening-browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

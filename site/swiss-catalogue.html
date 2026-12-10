@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202121">
+  <meta name="description" content="Search all floors in the Swiss Dwellings v3 geometry release and inspect traceable door and window counts.">
+  <title>Swiss Dwellings floor catalogue · Leafline</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="swiss-catalogue.css">
+  <link rel="stylesheet" href="swiss-openings.css">
+</head>
+<body class="evidence-page">
+  <a class="skip" href="#lookup">Skip to floor lookup</a>
+  <header class="topbar"><div class="wrap mast">
+    <a class="brand" href="index.html" aria-label="Leafline home"><img src="assets/mark.svg" alt="" width="34" height="34"><span>Leafline</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#workspace">Workspace</a><a href="index.html#methods">Methods</a>
+      <a href="index.html#fieldnotes">Field notes</a><a href="evidence.html">Public data</a>
+    </nav>
+    <a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a>
+  </div></header>
+  <main class="wrap evidence-main">
+    <header class="evidence-header">
+      <p class="eyebrow"><i></i>Swiss Dwellings v3.0.0</p>
+      <h1>Floor catalogue.</h1>
+      <p>Find a floor, check the counts and inspect its ordinary and entrance door polygons from the original geometry table.</p>
+    </header>
+    <p class="catalogue-intro-link"><a href="evidence.html#swiss-dwellings">View polygon diagrams for three sample floors ↗</a></p>
+    <p id="catalogue-status" role="status">Loading the floor catalogue…</p>
+    <noscript><p>Enable JavaScript to search or <a href="data/swiss-catalogue.json" download>download the complete floor index</a>.</p></noscript>
+    <div id="catalogue" hidden>
+      <div id="coverage" class="catalogue-stats" aria-label="Geometry table coverage"></div>
+      <section class="source-section" id="lookup" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Find a floor</h2>
+        <div class="catalogue-filters">
+          <label>Identifier<select id="id-field"><option value="floorId">Floor ID</option><option value="planId">Plan ID</option><option value="buildingId">Building ID</option><option value="siteId">Site ID</option></select></label>
+          <label>Exact source ID<input id="id-value" type="search" inputmode="numeric" autocomplete="off" placeholder="e.g. 1588"></label>
+          <button type="button" id="reset-search">Show all floors</button>
+        </div>
+        <p id="search-status" role="status"></p>
+        <div class="catalogue-layout">
+          <div id="catalogue-results">
+            <table class="catalogue-table"><caption class="visually-hidden">Matching source floors</caption>
+              <thead><tr><th scope="col">Floor</th><th scope="col">Site / Building / Plan</th><th scope="col">All doors</th></tr></thead>
+              <tbody id="floor-rows"></tbody>
+            </table>
+            <div class="catalogue-pager"><button type="button" id="prev">Previous</button><span id="page-label"></span><button type="button" id="next">Next</button></div>
+          </div>
+          <section id="floor-detail" class="record-card" aria-labelledby="floor-title">
+            <h3 id="floor-title">Floor record</h3><div id="floor-content" aria-live="polite"></div>
+          </section>
+        </div>
+        <div id="catalogue-geometry"></div>
+      </section>
+      <section class="source-section catalogue-scope" aria-labelledby="scope-title">
+        <h2 id="scope-title">Coverage and source</h2>
+        <p id="scope-counts"></p>
+        <p>Each source row contributes once to its site, building, plan and floor key. Several floors can share a plan. The authors separately report 45,176 apartments in v3. Floor totals include areas used for circulation, services and commercial space.</p>
+        <p>The searchable index counts records in <code>geometries.csv</code>. The full archive also contains simulations, locations and location ratings. Per-floor counts give no evidence of door certification, leaf configuration, hardware or price.</p>
+        <p>The full source keeps WKT geometry in local metric coordinates. To export every original geometry for one floor, use the command in its floor record with a local copy of the archive. You can also <a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/main/research/swiss_dwellings/full-database.md">query all four original tables in SQLite</a>.</p>
+        <p>Matthias Standfest, Michael Franzen, Yvonne Schröder, Luis Gonzalez Medina, Yarilo Villanueva Hernandez, Jan Hendrik Buck, Yen-Ling Tan, Milena Niedzwiecka and Rachele Colmegna (Archilyse AG) published <i>Swiss Dwellings</i> v3.0.0. Leafline grouped the original records into floor counts and adapted door polygons for display. The three sample plans also show walls, areas and windows.</p>
+        <p class="source-links"><a href="https://zenodo.org/records/7788422">Versioned dataset and original ZIP ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><a href="data/swiss-catalogue.json" download>Download floor catalogue ↓</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/releases/download/v1.2.0/swiss-dwellings-v3-sqlite.zip">Full SQLite database · 1.03 GB ZIP ↓</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/main/research/swiss_dwellings">Extraction and verification ↗</a></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="swiss-catalogue.mjs"></script>
+</body></html>

@@ -7,9 +7,7 @@ const errorMessages = {
   invalid_request:
     "The service could not accept this excerpt. Use 20–600 characters of plain text.",
   extract_daily_limit:
-    "The shared allowance of six extracts for this UTC day has been used. The recorded D07 extraction is available above.",
-  extract_lifetime_limit:
-    "The shared allowance of 24 extracts for this pilot has been used. The recorded D07 extraction is available above.",
+    "All 30 shared attempts for this UTC day have been used. The allowance resets at 00:00 UTC. You can still view the recorded D07 extraction above.",
   upstream_unavailable: "The AI provider is temporarily unavailable.",
   storage_unavailable: "The service cannot access its usage ledger.",
   unverified_output:
@@ -71,7 +69,7 @@ export function mountExtractor(container, { endpoint } = {}) {
   status.setAttribute("role", "status");
   const allowance = element(
     "p",
-    "The pilot shares 6 submissions per UTC day and 24 in total.",
+    "All visitors share 30 live extraction attempts per day. The allowance resets at 00:00 UTC.",
     "assistant-version",
   );
   const result = element("div", "", "assistant-result excerpt-result");
@@ -131,14 +129,25 @@ export function mountExtractor(container, { endpoint } = {}) {
       const body = await response.json().catch(() => null);
       if (!response.ok) {
         const reason = body?.error;
-        if (reason === "extract_lifetime_limit") cappedUntil = Infinity;
         if (reason === "extract_daily_limit") {
           const now = new Date();
-          cappedUntil = Date.UTC(
+          const resetAt = Date.UTC(
             now.getUTCFullYear(),
             now.getUTCMonth(),
             now.getUTCDate() + 1,
           );
+          const retrySeconds = Number(response.headers.get("Retry-After"));
+          const wait = retrySeconds > 0 && retrySeconds <= 86400
+            ? retrySeconds * 1000 : resetAt - now.getTime();
+          const unlockAt = now.getTime() + wait;
+          cappedUntil = unlockAt;
+          setTimeout(() => {
+            if (cappedUntil !== unlockAt) return;
+            cappedUntil = 0;
+            if (status.textContent === errorMessages.extract_daily_limit)
+              status.textContent = "The daily allowance has reset.";
+            update();
+          }, wait);
         }
         status.textContent = Object.hasOwn(errorMessages, reason)
           ? errorMessages[reason]
@@ -175,8 +184,8 @@ export function mountExtractor(container, { endpoint } = {}) {
   update();
   if (!base)
     status.textContent = "The hosted extraction endpoint is unconfigured.";
-  form.append(label, count, consentLabel, send);
-  panel.append(title, intro, saved, form, allowance, status, result);
+  form.append(label, count, allowance, consentLabel, send);
+  panel.append(title, intro, saved, form, status, result);
   container.replaceChildren(panel);
 }
 

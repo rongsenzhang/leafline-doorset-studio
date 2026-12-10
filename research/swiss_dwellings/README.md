@@ -46,3 +46,36 @@ python3 -m unittest discover -s research/swiss_dwellings -v
 ```
 
 To regenerate the file, run the same extraction command without `--check`. The downloadable ZIP can be kept outside the repository. The diagram's labels are directly sourced except for the displayed sequence of floors and the human-readable opening type names.
+
+## All-floor catalogue
+
+The [floor catalogue](../../site/swiss-catalogue.html) groups all 3,255,905 source records in `geometries.csv`. Every row contributes once to a four-part key consisting of site, building, plan and floor. The catalogue contains 13,905 floors, 8,941 plans within buildings, 3,184 buildings within sites and 1,466 sites. Multiple floors may refer to one plan.
+
+| Source geometry | Records |
+| --- | ---: |
+| Area | 522,183 |
+| Separator, including 1,519,546 walls | 1,700,813 |
+| Fixed feature | 317,973 |
+| Opening | 714,936 |
+| All geometry rows | 3,255,905 |
+
+The opening total comprises 346,079 `DOOR` records, 108,776 `ENTRANCE_DOOR` records and 260,081 `WINDOW` records. There are 454,855 ordinary and entrance door records combined. The authors report 45,176 apartments for v3.0.0. A source area can describe a circulation space or a kitchen, and the archive includes public, residential, janitor and commercial unit usages. Aggregating rows does not establish the number of manufactured doorsets, leaves or items to price. The source location, location rating and simulation tables represent different kinds of evidence. These tables are outside the geometry catalogue. [Release changelog and data dictionary](https://zenodo.org/records/7788422)
+
+The [compact catalogue](../../site/data/swiss-catalogue.json) includes every floor key, its first geometry CSV line, its entity counts and the breakdown of doors, entrance doors and windows. The JSON `columns` field defines the order of the numbers in each floor record. Global counts for every original entity/subtype pair appear in `sourceSubtypes`. First source lines are locators for the first appearance, with the CSV header counted as line 1. Rows for a given floor may appear later in the file. The catalogue contains 804,816 bytes with SHA-256 `8a0d9a8ccad6a4ae80ec56bb97d8d63de69b9dc03f80b96f43b518d481c7b050`.
+
+The catalogue page loads the selected floor's door polygons when the visitor chooses **View door geometry**. The separate display files cover all 454,855 ordinary and entrance door records, preserve their original CSV line references and use coordinates rounded to one millimetre. The three sample diagrams add walls, windows and areas for context. The [full database workflow](full-database.md) makes all four original CSV tables queryable locally.
+
+Rebuild the catalogue, or pass `--check` to compare its complete bytes with the published file. Python 3.9+ and the versioned source archive are required.
+
+```sh
+python3 research/swiss_dwellings/catalogue.py /path/to/swiss-dwellings-v3.0.0.zip --check
+python3 -m unittest discover -s research/swiss_dwellings -v
+```
+
+To recover every original WKT on any given floor, obtain the four identifiers from the catalogue, then run the floor export. For example, the command below exports all 140 original geometry rows for floor 1588, including its 34 openings. The CSV retains the original WKT, elevation and height strings, source line numbers and spatial identifiers for each geometry, including entities omitted from the three-floor exhibit. Apartment IDs are omitted. Retain the attribution above when sharing derived CSVs.
+
+```sh
+python3 research/swiss_dwellings/export_floor.py /path/to/swiss-dwellings-v3.0.0.zip 210 399 1054 1588 --output floor-1588.csv
+```
+
+The build verifies the publisher's ZIP checksum and streams the complete geometry member to EOF. Checks compare every floor's partitioned row counts with independent aggregated source-label totals and cross-check all three geometry exhibits. During release verification, a separate AWK aggregation also compared all 14 values for every one of the 13,905 floor keys against the generated catalogue.

@@ -1,15 +1,16 @@
 import { sourceDigest, sources } from './sources.mjs';
 import { validSnippet, requestExtraction } from './extract.mjs';
 
-export const revision = 'west-wing.r1.' + sourceDigest;
-export const model = 'gpt-5-mini';
+import { model, matchesRequestedModel } from './model.mjs';
+export { model };
+export const revision = 'west-wing.r2.' + model + '.' + sourceDigest;
 const publishedOrigin = 'https://rongsenzhang.github.io';
 const attemptsLimit = 2;
 const leaseMs = 90000;
 const reservationName = 'leafline-shared-review-ledger';
 const extractionRevision = 'extract-v1.1';
-const extractionDailyLimit = 6;
-const extractionLifetimeLimit = 24;
+const extractionDailyLimit = 30;
+const customEnquiryAllowance = { daily: extractionDailyLimit, reset: '00:00 UTC', lifetime: null };
 const supportedDoors = Object.keys(sources);
 const intents = ['clarify', 'handover'];
 
@@ -42,7 +43,7 @@ export class ReviewLedger {
     const path = new URL(request.url).pathname;
     if (path === '/health') {
       const pause=activePause(this.sql);
-      return reply(200, {configured:hasKey(this.env),model,revision,...(pause ? {providerStatus:pause.code}: {})});
+      return reply(200, {configured:hasKey(this.env),model,revision,customEnquiryAllowance,...(pause ? {providerStatus:pause.code}: {})});
     }
     if (!['/review','/extract'].includes(path) || request.method !== 'POST') return fail(404,'not_found');
     const input = await request.json();
@@ -130,7 +131,7 @@ export default {
         method:request.method, ...(input ? {body:JSON.stringify(input)} : {})
       }));
     } catch {
-      return finish(health ? reply(200,{configured:false,model,revision}) : fail(503,'storage_unavailable'));
+      return finish(health ? reply(200,{configured:false,model,revision,customEnquiryAllowance}) : fail(503,'storage_unavailable'));
     }
   }
 };
@@ -165,13 +166,13 @@ function promptFor(door,intent) {
   const schema = {
     type:'object',additionalProperties:false,required:['citationIds','support','question'],
     properties:{
-      citationIds:{type:'array',items:{type:'string',enum:['S1','S2']}},
+      citationIds:{type:'array',minItems:2,maxItems:2,items:{type:'string',enum:['S1','S2']}},
       support:{type:'string',enum:['none', ...Object.keys(context.common)]},
-      question:{type:'string'}
+      question:{type:'string',pattern:'^(Who|What|Which|Where|How|Can|Could|Would|Will)( (' + [...questionVocabulary].join('|') + '))+\\?$'}
     }
   };
   return {
-    model,store:false,reasoning:{effort:'minimal'},max_output_tokens:450,
+    model,store:false,reasoning:{effort:'low'},max_output_tokens:1024,
     instructions:'Draft a short review question for an independent demonstration using only the two supplied source lines. Choose none or one relevant supporting observation and cite both originals exactly once. Write one original concise open question asking for information. Use ordinary professional English. Avoid introducing any facts, approval, prices, units, codes, digits, recommendations, people, company names or real-world events. Use only the review vocabulary supplied. The example illustrates the safe scope. Return only the requested schema.',
     input:JSON.stringify({
       intent, audience:intent==='clarify'?'A customer receiving a clarification request':'The next colleague in a handover',
@@ -229,7 +230,7 @@ async function infer(env,input,transport) {
   const payload=await response.json();
   const content=payload.output?.filter(part=>part.type==='message' && part.role==='assistant')
     .flatMap(part=>part.content ?? []);
-  if (payload.status!=='completed' || content?.length!==1 || content[0].type!=='output_text')
+  if (!matchesRequestedModel(payload.model,model) || payload.status!=='completed' || content?.length!==1 || content[0].type!=='output_text')
     return {error:'unverified_output'};
   let value;
   try { value=JSON.parse(content[0].text); } catch { return {error:'unverified_output'}; }
@@ -305,12 +306,13 @@ async function handleExtraction(storage,env,text,transport) {
   const pause=activePause(sql);
   if (pause) return fail(503,pause.code,retryHeaders(pause.until_ms));
   const now=Date.now(), day=new Date(now).toISOString().slice(0,10);
-  const count=sql.exec(`SELECT COUNT(*) AS lifetime, SUM(utc_day=?) AS daily,
-    MAX(lease_until) AS busy_until FROM extract_attempts WHERE version=?`,day,extractionRevision).toArray()[0];
-  if (count.lifetime >= extractionLifetimeLimit) return fail(429,'extract_lifetime_limit');
+  // Preserve earlier releases' reservations for today and any live lease crossing midnight.
+  sql.exec('DELETE FROM extract_attempts WHERE utc_day < ? AND lease_until <= ?',day,now);
+  const count=sql.exec(`SELECT COUNT(CASE WHEN utc_day=? THEN 1 END) AS daily,
+    MAX(lease_until) AS busy_until FROM extract_attempts`,day).toArray()[0];
+  if (count.busy_until > now) return fail(409,'busy',retryHeaders(count.busy_until));
   if (count.daily >= extractionDailyLimit) return fail(429,'extract_daily_limit',
     retryHeaders(Date.parse(day+'T00:00:00.000Z')+86400000));
-  if (count.busy_until > now) return fail(409,'busy',retryHeaders(count.busy_until));
   const ticket=crypto.randomUUID();
   // The SQLite-backed DO executes the count and reservation in this synchronous turn.
   // Neither the snippet nor any derivative of its contents is stored in the ledger.

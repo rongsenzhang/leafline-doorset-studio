@@ -5,7 +5,7 @@ import {requestExtraction, validSnippet, ExtractionError} from '../worker/extrac
 const sample = 'The earlier schedule listed FD30S for door D07. Please price D07 to FD60S; the acoustic target is still awaiting confirmation.';
 const entry = (field, quote, context = 'requested') => ({field, quote, context});
 const completed = data => ({
-  status: 'completed',
+  model: 'test-model', status: 'completed',
   output: [{type: 'message', role: 'assistant', content: [{type: 'output_text', text: JSON.stringify(data)}]}],
 });
 const mock = (value, inspect = () => {}) => async (url, request) => {
@@ -118,6 +118,8 @@ test('uses structured Responses with no stored conversation, tools, or logged/pe
       const body = JSON.parse(req.body);
       assert.equal(body.store,false);
       assert.equal(body.model,'test-model');
+      assert.deepEqual(body.reasoning,{effort:'low'});
+      assert.equal(body.max_output_tokens,2048);
       assert.equal(body.text.format.type,'json_schema');
       assert.equal(body.text.format.strict,true);
       for (const key of ['tools','conversation','previous_response_id']) assert.equal(Object.hasOwn(body,key),false);

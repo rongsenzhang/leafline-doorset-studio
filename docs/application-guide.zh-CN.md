@@ -2,7 +2,14 @@
 
 [在线演示](https://rongsenzhang.github.io/leafline-doorset-studio/) · [英文项目首页与逐项职责对照](../README.md) · [技术路线](technical-route.md)
 
-## v1.1 可以怎样看
+## v1.2 的三个入口
+
+- [全量楼层目录](https://rongsenzhang.github.io/leafline-doorset-studio/swiss-catalogue.html)收录几何表的 13,905 个楼层组合键，共 454,855 条门洞记录。按楼层点击查看门洞图形和原始行号。三个带墙体与空间的教学楼层保留在原来的公开数据页。
+- [完整 SQLite 数据库](https://github.com/rongsenzhang/leafline-doorset-studio/releases/download/v1.2.0/swiss-dwellings-v3-sqlite.zip)包含几何、模拟、位置和位置评级四张原始表的所有字段。下载约 1.03 GB，解压后约 3.04 GB。[来源、校验与查询示例](../research/swiss_dwellings/full-database.md)
+- [FloorPlanCAD 全量核对](../research/floorplancad.md)覆盖更新版三个归档的全部 15,663 个图块，按图块内实例 ID 统计得到 41,165 个门标注实例。仓库公开汇总和复现程序；商业模型训练或生产系统需另行核清非商业标注及底图权利。
+- [自定义询价](https://rongsenzhang.github.io/leafline-doorset-studio/#enquiry)与 D02 复核均使用 GPT-6.2 Sol。所有访客每天共享 30 次自定义询价生成机会，于 UTC 00:00 重置；跨日和跨版本可持续使用。公开样例的缓存与自定义询价分开计算。
+
+## 岗位演示
 
 从 [D02 商业复核](https://rongsenzhang.github.io/leafline-doorset-studio/#opening-D02) 进入，先比较两份来源，再查看报价为什么暂缓。原始 West Wing 案例提供可选的 OpenAI 复核，帮访客起草澄清问题或交接问题，并显示源文件行号。浏览器只发送对应的公开样例门号和任务类型。上传的图纸、报价和笔记保留在本地。访客能区分现场生成和之前生成的缓存回复。
 

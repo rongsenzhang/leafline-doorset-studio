@@ -3,7 +3,7 @@
   "capturedOn": "2026-12-10",
   "response": {
     "mode": "live",
-    "model": "gpt-5-mini",
+    "model": "gpt-6.2-sol",
     "revision": "extract-v1.1",
     "fields": [
       {
@@ -32,8 +32,8 @@
       },
       {
         "field": "acoustic",
-        "quote": "acoustic target is still awaiting confirmation",
-        "start": 79,
+        "quote": "the acoustic target is still awaiting confirmation",
+        "start": 75,
         "end": 125,
         "context": "uncertain",
         "method": "model-verified"

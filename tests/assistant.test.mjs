@@ -16,8 +16,8 @@ const questions={
 function draft(door='D02') {
   return {citationIds:['S1','S2'],support:'geometry',question:questions[door]};
 }
-function generated(value) {
-  return Response.json({status:'completed',output:[{type:'reasoning'},{
+function generated(value,reportedModel=model) {
+  return Response.json({model:reportedModel,status:'completed',output:[{type:'reasoning'},{
     type:'message',role:'assistant',content:[{type:'output_text',text:JSON.stringify(value)}]}]});
 }
 function fixture(transport=async()=>generated(draft()),present=true) {
@@ -69,9 +69,12 @@ test('only original source data reaches Responses; validated response survives a
   const app=fixture(async(url,init)=>{
     calls++;assert.equal(url,'https://api.openai.com/v1/responses');assert.equal(init.method,'POST');
     const body=JSON.parse(init.body), input=JSON.parse(body.input);
-    assert.equal(body.model,model);assert.equal(body.store,false);assert.equal(body.max_output_tokens,450);
+    assert.equal(body.model,model);assert.equal(body.store,false);assert.equal(body.max_output_tokens,1024);
+    assert.equal(body.model,'gpt-6.2-sol');assert.equal(body.reasoning.effort,'low');
     assert.equal(body.text.format.type,'json_schema');assert.equal(body.text.format.strict,true);
     assert.deepEqual(input.sources,sources.D02);assert.equal('tools' in body,false);
+    const questionForm=new RegExp(body.text.format.schema.properties.question.pattern);
+    assert(questionForm.test(questions.D02));assert(!questionForm.test('Can you approve this?'));
     return generated(draft());
   });
   const res=await app.review();assert.equal(res.status,200);assert.equal(res.headers.get('Access-Control-Allow-Origin'),origin);
@@ -79,7 +82,7 @@ test('only original source data reaches Responses; validated response survives a
   assert.match(live.summary,/FD30S.*FD60S/);assert.equal(live.nextStep,questions.D02);
   app.restart();
   const cached=await (await app.review()).json();assert.deepEqual(cached,{...live,mode:'cached'});assert.equal(calls,1);
-  assert.deepEqual(await (await app.health()).json(),{configured:true,model,revision});app.db.close();
+  assert.deepEqual(await (await app.health()).json(),{configured:true,model,revision,customEnquiryAllowance:{daily:30,reset:'00:00 UTC',lifetime:null}});app.db.close();
 });
 test('invalid origins, fields, content types and excessive bodies consume no attempts',async()=>{
   const app=fixture();const input={door:'D02',intent:'clarify'};
@@ -168,12 +171,20 @@ test('numeric inventions, approvals, foreign citations, unsupported scope and ex
     {...draft(),support:'hardware'},{...draft(),note:'A new price'},{...draft(),support:['geometry']},
   ]) assert.equal(verify('D02','clarify',value),null);
 });
-test('extract requests share daily and lifetime counters across clients and restarts without storing snippets',async()=>{
+test('extract grants 30 shared attempts per UTC day, preserving current-day legacy calls across restarts',async(t)=>{
+  let now=Date.parse('2026-12-30T12:34:00Z');
+  t.mock.method(Date,'now',()=>now);
   let calls=0;
   const input={text:'Please confirm the finish for meeting room Cedar.'};
   const app=fixture(async()=>{calls++;return generated({fields:[]});});
-  for (let day=0;day<4;day++) {
-    for(let i=0;i<6;i++){
+  t.after(()=>app.db.close());
+  const legacy=app.db.prepare('INSERT INTO extract_attempts VALUES (?,?,?,0)');
+  for(let i=0;i<6;i++) legacy.run('old-release','legacy-'+i,'2026-12-30');
+  for(let i=0;i<24;i++) legacy.run('old-release','old-'+i,'2026-12-29');
+  app.db.prepare('UPDATE extract_attempts SET lease_until=? WHERE ticket=?').run(now-1000,'old-23');
+  for (const available of [24,30,30]) {
+    for(let i=0;i<available;i++){
+      if(i===12) app.restart();
       const response=await app.extract(input);
       assert.equal(response.status,200);
       const body=await response.json();
@@ -182,13 +193,81 @@ test('extract requests share daily and lifetime counters across clients and rest
     app.restart();
     const limited=await app.extract(input);
     assert.equal(limited.status,429);
-    assert.equal((await limited.json()).error,day===3?'extract_lifetime_limit':'extract_daily_limit');
-    app.db.prepare("UPDATE extract_attempts SET utc_day='2000-01-01'").run();
+    assert.equal((await limited.json()).error,'extract_daily_limit');
+    assert.equal(limited.headers.get('Retry-After'),String(11*3600+26*60));
+    const records=app.db.prepare('SELECT * FROM extract_attempts').all();
+    assert.equal(records.length,30);
+    assert.ok(records.every(r=>r.utc_day===new Date(now).toISOString().slice(0,10) && !r.lease_until));
+    assert.deepEqual(Object.keys(records[0]).sort(),['lease_until','ticket','utc_day','version']);
+    assert.ok(!JSON.stringify(records).includes('Cedar'));
+    now+=86400000;
   }
-  const records=app.db.prepare('SELECT * FROM extract_attempts').all();
-  assert.equal(records.length,24);assert.equal(calls,24);
-  assert.deepEqual(Object.keys(records[0]).sort(),['lease_until','ticket','utc_day','version']);
-  assert.ok(!JSON.stringify(records).includes('Cedar'));app.db.close();
+  assert.equal(calls,84);
+});
+test('a live extraction lease crosses UTC midnight and cannot spend the new day’s allowance',async(t)=>{
+  let now=Date.parse('2026-12-31T23:59:59Z');
+  t.mock.method(Date,'now',()=>now);
+  let started,finish,calls=0;
+  const running=new Promise(resolve=>{started=resolve;});
+  const app=fixture(async()=>{
+    calls++;
+    if(calls===1){started();return new Promise(resolve=>{finish=resolve;});}
+    return generated({fields:[]});
+  });
+  t.after(()=>app.db.close());
+  const first=app.extract();await running;
+  now+=2000;
+  app.restart();
+  const busy=await app.extract();
+  assert.equal(busy.status,409);
+  assert.equal((await busy.json()).error,'busy');
+  assert.equal(calls,1);
+  finish(generated({fields:[]}));
+  assert.equal((await first).status,200);
+  assert.equal((await app.extract()).status,200);
+  const records=app.db.prepare('SELECT utc_day FROM extract_attempts').all();
+  assert.deepEqual(records.map(r=>r.utc_day),['2027-01-01']);
+  assert.equal(calls,2);
+});
+test('ambiguous extraction outages consume at most 30 attempts and a new UTC day reopens submissions',async(t)=>{
+  let now=Date.parse('2026-12-31T23:59:00Z'), calls=0;
+  t.mock.method(Date,'now',()=>now);
+  const app=fixture(async()=>{calls++;throw new Error('unavailable');});
+  t.after(()=>app.db.close());
+  for(let i=0;i<30;i++){
+    const failed=await app.extract();
+    assert.equal(failed.status,502);
+    assert.equal((await failed.json()).error,'upstream_unavailable');
+  }
+  assert.equal((await app.extract()).status,429);
+  assert.equal(calls,30);
+  now+=60000;
+  app.restart();
+  assert.equal((await app.extract()).status,502);
+  assert.equal(calls,31);
+});
+test('simultaneous clients competing for the final extraction are told busy while a refund is still possible',async(t)=>{
+  let now=Date.parse('2026-12-10T10:00:00Z'), calls=0, started,finish;
+  t.mock.method(Date,'now',()=>now);
+  const running=new Promise(resolve=>{started=resolve;});
+  const app=fixture(async()=>{
+    if(++calls===1){started();return new Promise(resolve=>{finish=resolve;});}
+    return generated({fields:[]});
+  });
+  t.after(()=>app.db.close());
+  const counted=app.db.prepare('INSERT INTO extract_attempts VALUES (?,?,?,0)');
+  for(let i=0;i<29;i++) counted.run('old-release','ticket-'+i,'2026-12-10');
+  const first=app.extract();await running;
+  const others=await Promise.all([app.extract(),app.extract(),app.extract()]);
+  assert.deepEqual(others.map(r=>r.status),[409,409,409]);
+  finish(Response.json({error:{code:'auth'}},{status:401}));
+  assert.equal((await first).status,503);
+  assert.equal(calls,1);
+  now+=61000;
+  app.restart();
+  assert.equal((await app.extract()).status,200);
+  assert.equal((await app.extract()).status,429);
+  assert.equal(calls,2);
 });
 test('custom processing rejects extra fields, duplicates, disallowed origins and oversized snippets before reserving',async()=>{
   let calls=0;
@@ -216,4 +295,18 @@ test('duplicate paid extraction is prevented while running; credential failure r
   assert.deepEqual(await failed.json(),{error:'provider_quota'});
   assert.equal(app.db.prepare('SELECT count(*) n FROM extract_attempts').get().n,0);
   assert.equal((await (await app.review()).json()).error,'provider_quota');app.db.close();
+});
+
+test('both live paths reject a response from a different model; the legacy cache cannot satisfy a Sol request',async()=>{
+  const app=fixture(async()=>generated(draft(),'gpt-5-mini'));
+  app.db.prepare('INSERT INTO reviews(revision,door,intent,attempts,result) VALUES(?,?,?,?,?)')
+    .run('west-wing.r1.'+revision.split('.').at(-1),'D02','clarify',1,JSON.stringify(draft()));
+  const rejected=await app.review();
+  assert.equal(rejected.status,502);
+  assert.equal((await rejected.json()).error,'unverified_output');
+  const other=fixture(async()=>generated({fields:[]},'gpt-5-mini'));
+  assert.equal((await other.extract()).status,502);
+  const snapshot=fixture(async()=>generated(draft(),model+'-2026-12-01'));
+  assert.equal((await snapshot.review()).status,200);
+  app.db.close(); other.db.close(); snapshot.db.close();
 });

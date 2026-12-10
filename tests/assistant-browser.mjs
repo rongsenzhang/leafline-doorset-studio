@@ -161,6 +161,9 @@ async function test(browser, base) {
     await at("#enquiry");
     await send.waitFor({ state: "visible" });
     assert(await send.isDisabled());
+    const allowance = page.locator("#enquiry form").getByText(/All visitors share 30 live extraction attempts per day.*00:00 UTC/);
+    assert(await allowance.isVisible());
+    assert(await allowance.evaluate(el=>el.nextElementSibling?.matches("label.excerpt-consent")));
     assert.equal(await text.inputValue(), savedFixture.text);
     await text.fill(example);
     await savedToggle.click();
@@ -242,13 +245,10 @@ async function test(browser, base) {
       ["model_unavailable", 503, /model is unavailable/],
       ["provider_access_denied", 503, /denied access/],
       ["upstream_request_rejected", 503, /rejected/],
-      ["extract_daily_limit", 429, /UTC day/],
-      ["extract_lifetime_limit", 429, /24 extracts/],
+      ["extract_daily_limit", 429, /30 shared attempts.*00:00 UTC/],
     ]) {
-      if (reason === "extract_lifetime_limit") {
-        await page.reload();
-        await text.fill(example);
-      }
+      if (reason === "extract_daily_limit")
+        await page.clock.install({ time: new Date("2026-12-31T23:58:00Z") });
       mocked = { status, body: { error: reason } };
       await submit();
       await returnsStatus(outcome, expected);
@@ -261,6 +261,13 @@ async function test(browser, base) {
     assert.equal(await text.inputValue(),example);
     assert.equal(calls.length,beforeSaved);
     assert(await send.isDisabled());
+    await page.clock.fastForward(120001);
+    await returnsStatus(outcome,/daily allowance has reset/);
+    assert(await check.isEnabled());
+    assert(!(await check.isChecked()));
+    assert(await send.isDisabled());
+    assert.equal(await text.inputValue(),example);
+    assert.equal(calls.length,beforeSaved);
     await context.setOffline(false);
     simulateWrongExample=true;
     await page.reload();
