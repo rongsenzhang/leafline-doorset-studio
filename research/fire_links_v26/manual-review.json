@@ -1,0 +1,35 @@
+[
+  {
+    "mark": "101A",
+    "level": "1ST FLOOR",
+    "judgement": "different-project-fire-areas",
+    "rooms": ["101", "103.N"],
+    "scheduleFireCell": "1HR",
+    "wallTag": "W6P1D",
+    "typeDescriptionMentions": "METAL LEAF",
+    "doorMaterialCell": "WD",
+    "sourceIds": ["A411-C", "A020", "A021", "A800", "A700", "SPEC"],
+    "openQuestions": ["Resolve the leaf description and material-cell discrepancy.", "Obtain the coordinated assembly and applicable listing."],
+    "productionReleased": false
+  },
+  {
+    "mark": "113.A",
+    "level": "1ST FLOOR",
+    "judgement": "same-project-fire-area",
+    "rooms": ["113", "101"],
+    "scheduleFireCell": null,
+    "sourceIds": ["A411-C", "A020", "A021", "A700"],
+    "openQuestions": ["The schedule leaves the rating blank. Confirm the supply requirement."],
+    "productionReleased": false
+  },
+  {
+    "mark": "101B",
+    "level": "1ST FLOOR",
+    "judgement": "overlap-with-one-scheduled-mark",
+    "rooms": null,
+    "scheduleFireCell": "1HR",
+    "sourceIds": ["A411-A", "A411-C", "A700"],
+    "openQuestions": ["Repeated tags and the scheduled rating cannot establish a boundary between designated fire areas."],
+    "productionReleased": false
+  }
+]

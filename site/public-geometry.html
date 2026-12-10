@@ -12,7 +12,7 @@
 <main class="wrap dossier geometry">
 <header class="dossier-head"><p class="eyebrow"><i></i> Public benchmark</p><h1>Can geometry identify a door?</h1>
 <p>On 3,283 held-out CAD crops, a fitted vector model found 8,391 of 14,607 annotated doors with the correct type. Compare its misses and false alarms with a quarter-arc rule and a convolutional detector trained on whole-crop pixels. A separate Swiss experiment starts with known opening polygons.</p>
-<nav class="subnav" aria-label="Benchmark sections"><a href="#cad">CAD door detection</a><a href="#raster">Raster detector</a><a href="#swiss">Opening classification</a><a href="#sources">Sources and reuse</a></nav></header>
+<nav class="subnav" aria-label="Benchmark sections"><a href="door-recall.html">v2.6 sliding-door comparison →</a><a href="#cad">CAD door detection</a><a href="#raster">Raster detector</a><a href="#swiss">Opening classification</a><a href="#sources">Sources and reuse</a></nav></header>
 <section id="cad"><p class="eyebrow">FloorPlanCAD · vector drawings</p><h2>Find the symbol and identify its type.</h2>
 <p>The detector sees lines and arcs with the drawing’s labels hidden. A prediction counts once if its type matches and its bounding box overlaps the annotated box by at least 50% intersection over union.</p>
 <div class="split"><div>

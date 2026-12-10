@@ -1,0 +1,38 @@
+{
+  "project": "The Current / Cannery Trail Residences",
+  "publisher": "OpeningDesign and the entire project team",
+  "commit": "8bd6f2a27715c863ff729457a2dc433de75b5005",
+  "repository": "https://github.com/OpeningDesign/CTR",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sources": {
+    "A020": {
+      "path": "Most Current Set/Full size sheets/A020 - LIFE SAFETY.pdf",
+      "sha256": "5190dd4cdf7f92d4c12eea5b6e38dbec5857cebc75bd1f7db329be640a67d91e"
+    },
+    "A021": {
+      "path": "Most Current Set/Full size sheets/A021 - LIFE SAFETY.pdf",
+      "sha256": "5473dca383c76dda000c7fb423ce1e9ec63b1330f23070323d68fc9b156fc2ee"
+    },
+    "A411-A": {
+      "path": "Most Current Set/Full size sheets/A411-A - ENLARGED PLAN 1ST - AREA A (NORTHEAST).pdf",
+      "sha256": "14060b61f5d88abc2753beb87d983852fe272f0d5c3ec04c0f6a47015bbb213d"
+    },
+    "A411-C": {
+      "path": "Most Current Set/Full size sheets/A411-C - ENLARGED PLAN 1ST - AREA C (NORTHCENTER).pdf",
+      "sha256": "6ceceb0fcd79de42d3ae1424d05757915207e624dc16a7e68e978276fd0f56f6"
+    },
+    "A700": {
+      "path": "Most Current Set/Full size sheets/A700 - SCHEDULES.pdf",
+      "sha256": "7844425d1ce81869d94f71f325d4ae2211d6f91e74563e3f251db3d19de90cee"
+    },
+    "A800": {
+      "path": "Most Current Set/Full size sheets/A800 - PARTITION DETAILS.pdf",
+      "sha256": "326e071bf7c92a81ede7b5affb4749cc2ddcd6e5efcefb5378dcb5c26205500b"
+    },
+    "SPEC": {
+      "path": "Most Current Set/letter size/ARCH and STRUCT SPECIFICATIONS.pdf",
+      "sha256": "758b0b24f5195e35b63561c71a55ccecd523f3e6598c56ac1856895ca7c091e1"
+    }
+  }
+}

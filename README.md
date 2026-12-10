@@ -6,6 +6,8 @@ Leafline follows a bespoke timber doorset from a floor-plan mark to an internal 
 
 ## Verify the architecture on public records
 
+The [v2.6 drawing review](https://rongsenzhang.github.io/leafline-doorset-studio/door-recall.html) compares missed doors and false positives on a frozen holdout, opens a detector receipt and traces fire evidence on public drawings and IFC controls. [中文验证记录](docs/v2.6-validation.zh-CN.md)
+
 The [v2.5 evidence audit](https://rongsenzhang.github.io/leafline-doorset-studio/audit.html) distinguishes usable v2.4 features, sample-only validation and missing capabilities. Try the [door detection holdouts](https://rongsenzhang.github.io/leafline-doorset-studio/public-geometry.html), [205-door IFC/BCF handover](https://rongsenzhang.github.io/leafline-doorset-studio/public-bim.html), [real drawing revisions and site tasks](https://rongsenzhang.github.io/leafline-doorset-studio/field-evidence.html), [the official UK school specification](https://rongsenzhang.github.io/leafline-doorset-studio/public-spec.html) and [supplier rates](https://rongsenzhang.github.io/leafline-doorset-studio/public-rates.html). The [Chinese itemised audit](docs/v2.5-audit.zh-CN.md) lists what each partner team must supply before industrial acceptance.
 
 ## Read an enquiry pack
@@ -105,7 +107,7 @@ python3 research/handover.py import leafline-handover.json --db leafline.sqlite
 python3 research/handover.py issues --db leafline.sqlite
 ```
 
-The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.5.0) live in this repository.
+The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.6.0) live in this repository.
 
 ## Research and implementation notes
 

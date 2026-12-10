@@ -1,0 +1,14 @@
+.rate-head>.fire-return{margin:0 0 14px;font-size:15px}
+.fire-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:start;margin:20px 0}
+.fire-grid figure{margin:0 0 14px}.source-plan{position:relative;width:100%;background:white}.source-plan img{width:100%;display:block;height:auto}
+.fire-grid figcaption{color:var(--muted);font-size:13px;margin:5px 0 0}
+.legend-figure img{display:block;width:150px;max-width:100%;height:auto}
+.fire-reader{background:var(--card);border:1px solid var(--rule);padding:clamp(12px,2.3vw,23px);min-width:0}
+.fire-reader label{display:grid;gap:4px;font-weight:650;margin-bottom:12px;max-width:100%}
+.fire-reader select{max-width:100%;width:100%;min-width:0;white-space:normal}
+.fire-reader p{line-height:1.5}.fire-reader ul{padding-left:20px}
+.fire-grid button.hotspot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent}
+.fire-grid button.hotspot::after{content:"";position:absolute;inset:7px;border:2px solid #6c3433;border-radius:50%}
+.fire-grid button.hotspot[aria-pressed=true]::after{outline:2px solid white;border-color:#a22a22;box-shadow:0 0 0 4px #a22a22}
+.fire-grid button.hotspot:focus-visible{outline:3px solid #0639c6;outline-offset:1px}
+@media(max-width:740px){.fire-grid{grid-template-columns:minmax(0,1fr)}}

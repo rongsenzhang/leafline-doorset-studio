@@ -1,0 +1,61 @@
+{
+  "schema": "leafline.authored-plan-intent.v26",
+  "source": {
+    "sha256": "82dbf21e9d6c74db692d47a100e379c02bd00a96a61d216972e96f2dd2cbbbde",
+    "viewBox": [
+      0,
+      0,
+      140,
+      94
+    ]
+  },
+  "coordinateSpace": "source-viewBox",
+  "purpose": "Author-defined test openings on an original schematic; dimensions are drawing units.",
+  "openings": [
+    {
+      "id": "S-01",
+      "type": "single",
+      "box": [
+        47,
+        26,
+        55,
+        34
+      ],
+      "location": "West dividing wall"
+    },
+    {
+      "id": "D-01",
+      "type": "double",
+      "box": [
+        70,
+        50.5,
+        85,
+        58
+      ],
+      "location": "South interior partition"
+    },
+    {
+      "id": "SL-01",
+      "type": "sliding",
+      "box": [
+        83.4,
+        41.62,
+        100.2,
+        42.42
+      ],
+      "location": "North interior partition"
+    }
+  ],
+  "negatives": [
+    {
+      "type": "window",
+      "box": [
+        20,
+        85.8,
+        36,
+        87
+      ],
+      "location": "South exterior wall"
+    }
+  ]
+}

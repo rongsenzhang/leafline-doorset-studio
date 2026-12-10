@@ -1,0 +1,284 @@
+{
+  "revision": "cf818cb3a5cd3f21a5f2a4c782ddc130914586a6",
+  "sourceSha256": {
+    "input/use_case_correct.ifc": "3c16710fbcc3d25d6ec10cc1b5cbef1998fbefd8135559a18ec09fc19ac316f3",
+    "input/use_case_incorrect.ifc": "5099fe0c4bbe167bc2e0013f9a1432647b049666dcf291f4916570cd0c0c8fb0",
+    "output/compliance_report_correct.ttl": "4a53a3befd9bcdb7273ef3d6e47a83be519927771faee49ef0d2a44ee23be2be",
+    "output/compliance_report_incorrect.ttl": "c702559d4ece9dbd91ea018a7a5763b939d569ebeef4a271abdf95bb531917e7",
+    "output/shapes.ttl": "282a7c6976bc7202fca056a6c2bc5d0e489d30db2e3c8e830a65c7ada31ca174"
+  },
+  "reactionClasses": [
+    "D",
+    "C",
+    "B",
+    "A2",
+    "A1"
+  ],
+  "models": {
+    "correct": {
+      "doors": [
+        {
+          "door": "314953",
+          "doorGuid": "2c4$I91vzFsw5wOAZWfoet",
+          "doorStep": 9127,
+          "wall": "313645",
+          "wallGuid": "2c4$I91vzFsw5wOAZWforJ",
+          "fillsStep": 57162,
+          "voidsStep": 57161,
+          "openingStep": 57160,
+          "sides": [
+            {
+              "room": "2",
+              "boundaryStep": 56984,
+              "roomStep": 327,
+              "area": "1.1.2",
+              "areaStep": 1121
+            },
+            {
+              "room": "3",
+              "boundaryStep": 56989,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1040
+            }
+          ],
+          "relation": "different assigned areas",
+          "reactionClass": "D",
+          "modelledDoorResistanceMinutes": 30.0,
+          "modelledWallResistanceMinutes": 60.0,
+          "matchesResearchClassList": true
+        },
+        {
+          "door": "321074",
+          "doorGuid": "0qHga8jsjBTh7GN7PDHLYk",
+          "doorStep": 18246,
+          "wall": "313645",
+          "wallGuid": "2c4$I91vzFsw5wOAZWforJ",
+          "fillsStep": 57177,
+          "voidsStep": 57176,
+          "openingStep": 57175,
+          "sides": [
+            {
+              "room": "1",
+              "boundaryStep": 56971,
+              "roomStep": 145,
+              "area": "1.1.1",
+              "areaStep": 1093
+            },
+            {
+              "room": "3",
+              "boundaryStep": 56987,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1040
+            }
+          ],
+          "relation": "different assigned areas",
+          "reactionClass": "D",
+          "modelledDoorResistanceMinutes": 30.0,
+          "modelledWallResistanceMinutes": 60.0,
+          "matchesResearchClassList": true
+        },
+        {
+          "door": "323482",
+          "doorGuid": "0qHga8jsjBTh7GN7PDHL46",
+          "doorStep": 25587,
+          "wall": "313981",
+          "wallGuid": "2c4$I91vzFsw5wOAZWfou3",
+          "fillsStep": 57192,
+          "voidsStep": 57191,
+          "openingStep": 57190,
+          "sides": [
+            {
+              "room": "3",
+              "boundaryStep": 57000,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1040
+            },
+            {
+              "room": "4",
+              "boundaryStep": 57008,
+              "roomStep": 781,
+              "area": "1.2",
+              "areaStep": 1040
+            }
+          ],
+          "relation": "same assigned area",
+          "reactionClass": "D",
+          "modelledDoorResistanceMinutes": 30.0,
+          "modelledWallResistanceMinutes": 90.0,
+          "matchesResearchClassList": true
+        },
+        {
+          "door": "367672",
+          "doorGuid": "1bn$ZuUtPBVenskxO0q4W3",
+          "doorStep": 39685,
+          "wall": "313981",
+          "wallGuid": "2c4$I91vzFsw5wOAZWfou3",
+          "fillsStep": 57207,
+          "voidsStep": 57206,
+          "openingStep": 57205,
+          "sides": [
+            {
+              "room": "3",
+              "boundaryStep": 57003,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1040
+            },
+            {
+              "room": "5",
+              "boundaryStep": 57014,
+              "roomStep": 903,
+              "area": "1.2",
+              "areaStep": 1040
+            }
+          ],
+          "relation": "same assigned area",
+          "reactionClass": "D",
+          "modelledDoorResistanceMinutes": 30.0,
+          "modelledWallResistanceMinutes": 90.0,
+          "matchesResearchClassList": true
+        }
+      ],
+      "issueFocusNodes": []
+    },
+    "incorrect": {
+      "doors": [
+        {
+          "door": "314953",
+          "doorGuid": "2c4$I91vzFsw5wOAZWfoet",
+          "doorStep": 9144,
+          "wall": "313645",
+          "wallGuid": "2c4$I91vzFsw5wOAZWforJ",
+          "fillsStep": 57179,
+          "voidsStep": 57178,
+          "openingStep": 57177,
+          "sides": [
+            {
+              "room": "2",
+              "boundaryStep": 57001,
+              "roomStep": 327,
+              "area": "1.1.2",
+              "areaStep": 1138
+            },
+            {
+              "room": "3",
+              "boundaryStep": 57006,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1057
+            }
+          ],
+          "relation": "different assigned areas",
+          "reactionClass": "E",
+          "modelledDoorResistanceMinutes": 15.0,
+          "modelledWallResistanceMinutes": 60.0,
+          "matchesResearchClassList": false
+        },
+        {
+          "door": "321074",
+          "doorGuid": "0qHga8jsjBTh7GN7PDHLYk",
+          "doorStep": 18263,
+          "wall": "313645",
+          "wallGuid": "2c4$I91vzFsw5wOAZWforJ",
+          "fillsStep": 57194,
+          "voidsStep": 57193,
+          "openingStep": 57192,
+          "sides": [
+            {
+              "room": "1",
+              "boundaryStep": 56988,
+              "roomStep": 145,
+              "area": "1.1.1",
+              "areaStep": 1110
+            },
+            {
+              "room": "3",
+              "boundaryStep": 57004,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1057
+            }
+          ],
+          "relation": "different assigned areas",
+          "reactionClass": "E",
+          "modelledDoorResistanceMinutes": 15.0,
+          "modelledWallResistanceMinutes": 60.0,
+          "matchesResearchClassList": false
+        },
+        {
+          "door": "323482",
+          "doorGuid": "0qHga8jsjBTh7GN7PDHL46",
+          "doorStep": 25604,
+          "wall": "313981",
+          "wallGuid": "2c4$I91vzFsw5wOAZWfou3",
+          "fillsStep": 57209,
+          "voidsStep": 57208,
+          "openingStep": 57207,
+          "sides": [
+            {
+              "room": "3",
+              "boundaryStep": 57017,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1057
+            },
+            {
+              "room": "4",
+              "boundaryStep": 57025,
+              "roomStep": 781,
+              "area": null,
+              "areaStep": null
+            }
+          ],
+          "relation": "unresolved",
+          "reactionClass": "E",
+          "modelledDoorResistanceMinutes": 15.0,
+          "modelledWallResistanceMinutes": 90.0,
+          "matchesResearchClassList": false
+        },
+        {
+          "door": "367672",
+          "doorGuid": "1bn$ZuUtPBVenskxO0q4W3",
+          "doorStep": 39702,
+          "wall": "313981",
+          "wallGuid": "2c4$I91vzFsw5wOAZWfou3",
+          "fillsStep": 57224,
+          "voidsStep": 57223,
+          "openingStep": 57222,
+          "sides": [
+            {
+              "room": "3",
+              "boundaryStep": 57020,
+              "roomStep": 506,
+              "area": "1.2",
+              "areaStep": 1057
+            },
+            {
+              "room": "5",
+              "boundaryStep": 57031,
+              "roomStep": 902,
+              "area": null,
+              "areaStep": null
+            }
+          ],
+          "relation": "unresolved",
+          "reactionClass": "E",
+          "modelledDoorResistanceMinutes": 15.0,
+          "modelledWallResistanceMinutes": 90.0,
+          "matchesResearchClassList": false
+        }
+      ],
+      "issueFocusNodes": [
+        "Door_18263",
+        "Door_25604",
+        "Door_39702",
+        "Door_9144",
+        "Space_781",
+        "Space_902"
+      ]
+    }
+  }
+}

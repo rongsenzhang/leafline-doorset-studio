@@ -1,0 +1,216 @@
+{
+  "schema": "leafline.fire-reference.v1",
+  "source": {
+    "title": "Approved Document B, Volume 2 – Buildings other than dwellings",
+    "edition": "2019 edition incorporating the 2020, 2022, 2025 and 2026 amendments, collated with the 2029 amendments",
+    "jurisdiction": "England",
+    "checkedOn": "2026-12-10",
+    "listingUpdated": "2026-09-16",
+    "listing": "https://www.gov.uk/government/publications/fire-safety-approved-document-b",
+    "pdf": "https://assets.publishing.service.gov.uk/media/6aa3bb7492e72b8ac437f145/AD_B2_2026.pdf",
+    "sha256": "106cfbd5d5cafdae8f38f12b93fc6f43ff08ef74533d9159f4981375b55ef927",
+    "bytes": 2546306,
+    "pageCount": 224,
+    "licencePage": 224,
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "figure": {
+    "id": "3.1",
+    "pdfPage": 42,
+    "printedPage": 30,
+    "pageSizePt": [
+      595.276,
+      841.89
+    ],
+    "planCropPt": [
+      77,
+      112,
+      325,
+      314
+    ],
+    "legendCropPt": [
+      341,
+      210,
+      425,
+      233
+    ],
+    "wallLegendText": "Compartment wall",
+    "noteBoxPt": [
+      340,
+      266,
+      514,
+      316
+    ],
+    "noteTextSha256": "8d3100f83be58fb2da66ebe54cceb80e6d0c70ace95436e836bef6a9cf7300ba",
+    "noteMeaning": "The figure calls for both illustrated doorsets in the partition, so access to the other remains possible if fire blocks one.",
+    "coordinateSystem": "PDF points from top left, [left, top, right, bottom]",
+    "areas": [
+      {
+        "text": "Compartment",
+        "boxPt": [
+          121.7,
+          119.19,
+          167.64,
+          127.19
+        ]
+      },
+      {
+        "text": "A",
+        "boxPt": [
+          169.44,
+          119.19,
+          174.4,
+          127.19
+        ]
+      },
+      {
+        "text": "Compartment",
+        "boxPt": [
+          227.12,
+          119.19,
+          272.98,
+          127.19
+        ]
+      },
+      {
+        "text": "B",
+        "boxPt": [
+          274.86,
+          119.19,
+          279.03,
+          127.19
+        ]
+      }
+    ],
+    "openings": [
+      {
+        "id": "upper",
+        "symbol": "Fd",
+        "pdfPage": 42,
+        "boxPt": [
+          196.53,
+          141.54,
+          204.22,
+          149.54
+        ],
+        "gapPt": [
+          138.73,
+          161.4
+        ],
+        "projectDoorMark": null
+      },
+      {
+        "id": "lower",
+        "symbol": "Fd",
+        "pdfPage": 42,
+        "boxPt": [
+          196.53,
+          266.44,
+          204.22,
+          274.44
+        ],
+        "gapPt": [
+          263.63,
+          286.3
+        ],
+        "projectDoorMark": null
+      }
+    ],
+    "wallSegmentBoxesPt": [
+      [
+        199.66,
+        113.83,
+        201.07,
+        138.73
+      ],
+      [
+        199.66,
+        161.4,
+        201.07,
+        263.63
+      ],
+      [
+        199.66,
+        286.3,
+        201.07,
+        311.21
+      ]
+    ],
+    "legendFdBoxPt": [
+      342.34,
+      224.01,
+      350.03,
+      232.01
+    ]
+  },
+  "references": {
+    "refuge": {
+      "key": "§3.5(a)",
+      "pdfPage": 41,
+      "printedPage": 29
+    },
+    "diagram": {
+      "key": "Diagram 3.1",
+      "pdfPage": 42,
+      "printedPage": 30
+    },
+    "shared": {
+      "key": "§8.30(a–b)",
+      "pdfPage": 84,
+      "printedPage": 72
+    },
+    "other": {
+      "key": "§8.31(a–e)",
+      "pdfPage": 84,
+      "printedPage": 72
+    },
+    "positions": {
+      "key": "Appendix C, Table C1 positions",
+      "pdfPage": 179,
+      "printedPage": 167
+    },
+    "table": {
+      "key": "Table C1, row 1",
+      "pdfPage": 179,
+      "printedPage": 167,
+      "currentThrough": "2029-09-01",
+      "position": "compartment wall separating buildings",
+      "minimumIntegrityMinutes": 60,
+      "rowBoxesPt": {
+        "position": [
+          35,
+          351,
+          291,
+          388
+        ],
+        "european": [
+          293,
+          351,
+          435,
+          388
+        ],
+        "national": [
+          435,
+          351,
+          569,
+          388
+        ]
+      }
+    },
+    "later": {
+      "key": "Future Table C1",
+      "pdfPage": 183,
+      "printedPage": 171,
+      "effectiveFrom": "2029-09-02"
+    }
+  },
+  "normalizedPageTextSHA256": {
+    "1": "e3a06808bbf7ca9237654c2e84312c28234fab57ac2060a796bf8f80364a6b28",
+    "41": "924bf70bc40cb08f317938acf9e6c45734d7c50f4a5045aaebfa277f3ef8b6ab",
+    "42": "cb937a81f69371f92ab86fc151121fe1d2eb355746b002901a3d61e5cedae7e3",
+    "84": "0e40e1c690ca030f5c0a150e1e5b530f7b20f0152eeae3107d2a39826cb85c3a",
+    "179": "ecc25b00139ad486cf3fc36ab237817a17bfe801e1d224c5e3a7df697dfcced2",
+    "183": "59f9cb1c89857cb52a1f17da4317668aaca5607eebd6d059dbd9b08fa6dd24d8",
+    "224": "4eb092c137de3533e4f2a7e9c6eea15cd1cc4a8ca3ed390b066aa7133449503e"
+  }
+}

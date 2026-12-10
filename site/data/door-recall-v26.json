@@ -1,0 +1,427 @@
+{
+  "schema": "leafline.door-recall-benchmark.v26",
+  "split": {
+    "fit": 784,
+    "calibration": 134,
+    "test": 3283,
+    "sha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698"
+  },
+  "protocol": "Identical v2.5 filename-group split. Exact-type, greedy one-to-one box IoU \u2265 0.50. Frozen v2.5 single/double proposals plus independent geometry-scored sliding boxes.",
+  "privateModelSha256": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2",
+  "frozenSlidingCutoff": 0.9,
+  "fitted": {
+    "sourceSliding": 603,
+    "withCandidate": 495,
+    "examples": 123540,
+    "positiveExamples": 697,
+    "seed": 2601,
+    "trees": 72,
+    "features": [
+      "panel_count",
+      "span",
+      "depth_ratio",
+      "side1_length",
+      "side2_length",
+      "side1_width",
+      "side2_width",
+      "balance",
+      "gap_ratio",
+      "offset_ratio",
+      "cap_fraction",
+      "minimum_caps",
+      "rail_present",
+      "rail_extent_error",
+      "rail_offset",
+      "rail_length_ratio",
+      "slope_count",
+      "slope_max_ratio",
+      "short_parallel",
+      "excess_parallel",
+      "centre_clutter"
+    ]
+  },
+  "calibration": {
+    "selectedThreshold": 0.9,
+    "rule": "Maximise sliding-door F1 on calibration among thresholds with precision at least 0.80. Ties favour precision, then higher threshold. If none qualify, maximise precision, then F1.",
+    "points": [
+      {
+        "threshold": 0.1,
+        "tp": 72,
+        "fp": 131,
+        "fn": 33,
+        "precision": 0.35468,
+        "recall": 0.68571,
+        "f1": 0.46753
+      },
+      {
+        "threshold": 0.15,
+        "tp": 71,
+        "fp": 105,
+        "fn": 34,
+        "precision": 0.40341,
+        "recall": 0.67619,
+        "f1": 0.50534
+      },
+      {
+        "threshold": 0.2,
+        "tp": 71,
+        "fp": 95,
+        "fn": 34,
+        "precision": 0.42771,
+        "recall": 0.67619,
+        "f1": 0.52399
+      },
+      {
+        "threshold": 0.25,
+        "tp": 71,
+        "fp": 84,
+        "fn": 34,
+        "precision": 0.45806,
+        "recall": 0.67619,
+        "f1": 0.54615
+      },
+      {
+        "threshold": 0.3,
+        "tp": 71,
+        "fp": 54,
+        "fn": 34,
+        "precision": 0.568,
+        "recall": 0.67619,
+        "f1": 0.61739
+      },
+      {
+        "threshold": 0.35,
+        "tp": 70,
+        "fp": 44,
+        "fn": 35,
+        "precision": 0.61404,
+        "recall": 0.66667,
+        "f1": 0.63927
+      },
+      {
+        "threshold": 0.4,
+        "tp": 69,
+        "fp": 43,
+        "fn": 36,
+        "precision": 0.61607,
+        "recall": 0.65714,
+        "f1": 0.63594
+      },
+      {
+        "threshold": 0.45,
+        "tp": 69,
+        "fp": 32,
+        "fn": 36,
+        "precision": 0.68317,
+        "recall": 0.65714,
+        "f1": 0.6699
+      },
+      {
+        "threshold": 0.5,
+        "tp": 69,
+        "fp": 29,
+        "fn": 36,
+        "precision": 0.70408,
+        "recall": 0.65714,
+        "f1": 0.6798
+      },
+      {
+        "threshold": 0.55,
+        "tp": 67,
+        "fp": 25,
+        "fn": 38,
+        "precision": 0.72826,
+        "recall": 0.6381,
+        "f1": 0.6802
+      },
+      {
+        "threshold": 0.6,
+        "tp": 67,
+        "fp": 23,
+        "fn": 38,
+        "precision": 0.74444,
+        "recall": 0.6381,
+        "f1": 0.68718
+      },
+      {
+        "threshold": 0.65,
+        "tp": 63,
+        "fp": 21,
+        "fn": 42,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.66667
+      },
+      {
+        "threshold": 0.7,
+        "tp": 62,
+        "fp": 18,
+        "fn": 43,
+        "precision": 0.775,
+        "recall": 0.59048,
+        "f1": 0.67027
+      },
+      {
+        "threshold": 0.75,
+        "tp": 62,
+        "fp": 18,
+        "fn": 43,
+        "precision": 0.775,
+        "recall": 0.59048,
+        "f1": 0.67027
+      },
+      {
+        "threshold": 0.8,
+        "tp": 58,
+        "fp": 17,
+        "fn": 47,
+        "precision": 0.77333,
+        "recall": 0.55238,
+        "f1": 0.64444
+      },
+      {
+        "threshold": 0.85,
+        "tp": 57,
+        "fp": 16,
+        "fn": 48,
+        "precision": 0.78082,
+        "recall": 0.54286,
+        "f1": 0.64045
+      },
+      {
+        "threshold": 0.9,
+        "tp": 53,
+        "fp": 11,
+        "fn": 52,
+        "precision": 0.82812,
+        "recall": 0.50476,
+        "f1": 0.62722
+      },
+      {
+        "threshold": 0.95,
+        "tp": 47,
+        "fp": 8,
+        "fn": 58,
+        "precision": 0.85455,
+        "recall": 0.44762,
+        "f1": 0.5875
+      }
+    ],
+    "sourceSliding": 105,
+    "withCandidate": 76,
+    "selected": {
+      "threshold": 0.9,
+      "tp": 53,
+      "fp": 11,
+      "fn": 52,
+      "precision": 0.82812,
+      "recall": 0.50476,
+      "f1": 0.62722
+    }
+  },
+  "baseline": {
+    "micro": {
+      "tp": 8391,
+      "fp": 2009,
+      "fn": 6216,
+      "precision": 0.80683,
+      "recall": 0.57445,
+      "f1": 0.67109
+    },
+    "perClass": {
+      "single": {
+        "tp": 5487,
+        "fp": 1819,
+        "fn": 2311,
+        "precision": 0.75103,
+        "recall": 0.70364,
+        "f1": 0.72656
+      },
+      "double": {
+        "tp": 2904,
+        "fp": 190,
+        "fn": 1871,
+        "precision": 0.93859,
+        "recall": 0.60817,
+        "f1": 0.73809
+      },
+      "sliding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1990,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "folding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 42,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "revolving": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rolling": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "negativeCrops": {
+      "crops": 1034,
+      "withFalseAlarm": 34,
+      "falseAlarmCandidates": 134
+    }
+  },
+  "enhanced": {
+    "micro": {
+      "tp": 9438,
+      "fp": 2044,
+      "fn": 5169,
+      "precision": 0.82198,
+      "recall": 0.64613,
+      "f1": 0.72352
+    },
+    "perClass": {
+      "single": {
+        "tp": 5487,
+        "fp": 1819,
+        "fn": 2311,
+        "precision": 0.75103,
+        "recall": 0.70364,
+        "f1": 0.72656
+      },
+      "double": {
+        "tp": 2904,
+        "fp": 190,
+        "fn": 1871,
+        "precision": 0.93859,
+        "recall": 0.60817,
+        "f1": 0.73809
+      },
+      "sliding": {
+        "tp": 1047,
+        "fp": 35,
+        "fn": 943,
+        "precision": 0.96765,
+        "recall": 0.52613,
+        "f1": 0.68164
+      },
+      "folding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 42,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "revolving": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rolling": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "negativeCrops": {
+      "crops": 1034,
+      "withFalseAlarm": 34,
+      "falseAlarmCandidates": 134
+    }
+  },
+  "paired": {
+    "gained": 1047,
+    "lost": 0,
+    "retained": 8391,
+    "stillMissed": 5169,
+    "byClass": {
+      "single": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 5487,
+        "stillMissed": 2311
+      },
+      "double": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 2904,
+        "stillMissed": 1871
+      },
+      "sliding": {
+        "gained": 1047,
+        "lost": 0,
+        "retained": 0,
+        "stillMissed": 943
+      },
+      "folding": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "stillMissed": 42
+      },
+      "revolving": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "stillMissed": 1
+      },
+      "rolling": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "stillMissed": 1
+      }
+    },
+    "extraFalsePredictions": 35,
+    "newlyAlarmedNegativeCrops": 0,
+    "additionalFalseOnNegativeCrops": 0,
+    "cropsWithMoreMatches": 469,
+    "cropsWithSameMatches": 2814,
+    "cropsWithFewerMatches": 0,
+    "cropsWithAddedProposals": 480,
+    "maxAddedProposalsPerCrop": 9,
+    "maxAddedFalseOnNegativeCrop": 0,
+    "countNegativeCropsWithAtLeastFiveExtra": 0,
+    "groupBootstrapMicroF1Delta95": [
+      0.04503,
+      0.06084
+    ]
+  },
+  "source": "https://github.com/VITA-Group/CADTransformer",
+  "sourceTerms": "https://floorplancad.github.io/#license",
+  "archiveSha256": {
+    "train": "d940e6838d4e1678b8ace431b5877ab117d6cb3a2ccbe9002448b66106be23a6",
+    "test": "852913e44689de75c277d90cf28684a68aa967cceb30ebe566fe12bdcc18310f"
+  },
+  "limits": "Filename prefixes proxy drawings. No UK field validation. Folding, revolving and rolling doors remain unsupported. Weights and source drawings are held locally under the original dataset terms.",
+  "proposalAudit": {
+    "splitSha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+    "sourceSliding": 1990,
+    "positiveCrops": 760,
+    "withCandidate": 1714,
+    "withoutCandidate": 276,
+    "definition": "Source sliding instances with at least one unscored proposal at box IoU \u2265 0.50. A raw proposal can overlap multiple annotations; this is an upper bound before one-to-one matching.",
+    "matchedAfterScoring": 1047,
+    "coveredButUnmatched": 667
+  }
+}

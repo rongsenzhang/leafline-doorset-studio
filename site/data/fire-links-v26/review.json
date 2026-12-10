@@ -1,0 +1,158 @@
+{
+  "schema": "leafline.fire-links.v1",
+  "commit": "8bd6f2a27715c863ff729457a2dc433de75b5005",
+  "manualCases": 3,
+  "cases": [
+    {
+      "mark": "101A",
+      "level": "1ST FLOOR",
+      "judgement": "different-project-fire-areas",
+      "rooms": [
+        "101",
+        "103.N"
+      ],
+      "scheduleFireCell": "1HR",
+      "wallTag": "W6P1D",
+      "typeDescriptionMentions": "METAL LEAF",
+      "doorMaterialCell": "WD",
+      "sourceIds": [
+        "A411-C",
+        "A020",
+        "A021",
+        "A800",
+        "A700",
+        "SPEC"
+      ],
+      "openQuestions": [
+        "Resolve the leaf description and material-cell discrepancy.",
+        "Obtain the coordinated assembly and applicable listing."
+      ],
+      "productionReleased": false
+    },
+    {
+      "mark": "113.A",
+      "level": "1ST FLOOR",
+      "judgement": "same-project-fire-area",
+      "rooms": [
+        "113",
+        "101"
+      ],
+      "scheduleFireCell": null,
+      "sourceIds": [
+        "A411-C",
+        "A020",
+        "A021",
+        "A700"
+      ],
+      "openQuestions": [
+        "The schedule leaves the rating blank. Confirm the supply requirement."
+      ],
+      "productionReleased": false
+    },
+    {
+      "mark": "101B",
+      "level": "1ST FLOOR",
+      "judgement": "overlap-with-one-scheduled-mark",
+      "rooms": null,
+      "scheduleFireCell": "1HR",
+      "sourceIds": [
+        "A411-A",
+        "A411-C",
+        "A700"
+      ],
+      "openQuestions": [
+        "Repeated tags and the scheduled rating cannot establish a boundary between designated fire areas."
+      ],
+      "productionReleased": false
+    }
+  ],
+  "swingVectorSegments": {
+    "A020": 8,
+    "A411-C": 17
+  },
+  "attribution": "OpeningDesign and the entire team associated with The Current / Cannery Trail Residences.",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "areas": {
+    "101": [
+      "A-2(1)",
+      "101",
+      "1ST FLOOR",
+      "LOBBY",
+      "A-2"
+    ],
+    "103.N": [
+      "R-2(1)",
+      "103.N",
+      "1ST FLOOR",
+      "CORRIDOR - NORTH",
+      "R-2"
+    ],
+    "113": [
+      "A-2(1)",
+      "113",
+      "1ST FLOOR",
+      "FITNESS",
+      "A-2"
+    ]
+  },
+  "rating101A": "1HR",
+  "rating113A": null,
+  "controls": [
+    "113.A",
+    "115.A"
+  ],
+  "scale": 0.25,
+  "heldOutPointErrorPt": 1.282,
+  "redColumnCoverage": {
+    "leftJamb": 0.675,
+    "opening": 0.0,
+    "rightJamb": 0.979
+  },
+  "overlap101B": {
+    "A411-A": 1,
+    "A411-C": 1,
+    "A700": 1
+  },
+  "specification": {
+    "section": "087100",
+    "paragraph": "1.4.D",
+    "pdfPage": 157
+  },
+  "sources": [
+    {
+      "id": "A020",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/Full%20size%20sheets/A020%20-%20LIFE%20SAFETY.pdf",
+      "sha256": "5190dd4cdf7f92d4c12eea5b6e38dbec5857cebc75bd1f7db329be640a67d91e"
+    },
+    {
+      "id": "A021",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/Full%20size%20sheets/A021%20-%20LIFE%20SAFETY.pdf",
+      "sha256": "5473dca383c76dda000c7fb423ce1e9ec63b1330f23070323d68fc9b156fc2ee"
+    },
+    {
+      "id": "A411-A",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/Full%20size%20sheets/A411-A%20-%20ENLARGED%20PLAN%201ST%20-%20AREA%20A%20%28NORTHEAST%29.pdf",
+      "sha256": "14060b61f5d88abc2753beb87d983852fe272f0d5c3ec04c0f6a47015bbb213d"
+    },
+    {
+      "id": "A411-C",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/Full%20size%20sheets/A411-C%20-%20ENLARGED%20PLAN%201ST%20-%20AREA%20C%20%28NORTHCENTER%29.pdf",
+      "sha256": "6ceceb0fcd79de42d3ae1424d05757915207e624dc16a7e68e978276fd0f56f6"
+    },
+    {
+      "id": "A700",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/Full%20size%20sheets/A700%20-%20SCHEDULES.pdf",
+      "sha256": "7844425d1ce81869d94f71f325d4ae2211d6f91e74563e3f251db3d19de90cee"
+    },
+    {
+      "id": "A800",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/Full%20size%20sheets/A800%20-%20PARTITION%20DETAILS.pdf",
+      "sha256": "326e071bf7c92a81ede7b5affb4749cc2ddcd6e5efcefb5378dcb5c26205500b"
+    },
+    {
+      "id": "SPEC",
+      "url": "https://github.com/OpeningDesign/CTR/blob/8bd6f2a27715c863ff729457a2dc433de75b5005/Most%20Current%20Set/letter%20size/ARCH%20and%20STRUCT%20SPECIFICATIONS.pdf",
+      "sha256": "758b0b24f5195e35b63561c71a55ccecd523f3e6598c56ac1856895ca7c091e1"
+    }
+  ]
+}

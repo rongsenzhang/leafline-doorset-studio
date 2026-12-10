@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 94" role="img" aria-label="Original Leafline plan of a small office with three internal doors and an external window" fill="none" stroke="#292e2b" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke-width=".55">
+  <path d="M 7,7 L 132,7"/><path d="M 132,7 L 132,87"/><path d="M 132,87 L 36,87"/><path d="M 20,87 L 7,87"/><path d="M 7,87 L 7,7"/>
+  <path d="M 8.2,8.2 L 130.8,8.2"/><path d="M 130.8,8.2 L 130.8,85.8"/><path d="M 130.8,85.8 L 36,85.8"/><path d="M 20,85.8 L 8.2,85.8"/><path d="M 8.2,85.8 L 8.2,8.2"/>
+ </g>
+ <g stroke-width=".42">
+  <path d="M 47,8.2 L 47,26"/><path d="M 47,34 L 47,85.8"/>
+  <path d="M 47,58 L 70,58"/><path d="M 85,58 L 130.8,58"/>
+  <path d="M 47,42 L 83.4,42"/><path d="M 100.2,42 L 130.8,42"/>
+ </g>
+ <g stroke-width=".27" stroke="#5a564c">
+  <path d="M 47,34 A 8,8 0 0,0 55,26"/><path d="M 47,26 L 55,26"/>
+  <path d="M 70,50.5 A 7.5,7.5 0 0,1 77.5,58"/><path d="M 77.5,58 A 7.5,7.5 0 0,1 85,50.5"/>
+  <path d="M 70,58 L 70,50.5"/><path d="M 85,58 L 85,50.5"/>
+ </g>
+ <g stroke-width=".14" stroke="#474944">
+  <path d="M 83.4,42.1 L 91.3,42.1"/><path d="M 91.3,42.1 L 91.3,42.42"/>
+  <path d="M 91.3,42.42 L 83.4,42.42"/><path d="M 83.4,42.42 L 83.4,42.1"/>
+  <path d="M 92.3,42.1 L 100.2,42.1"/><path d="M 100.2,42.1 L 100.2,42.42"/>
+  <path d="M 100.2,42.42 L 92.3,42.42"/><path d="M 92.3,42.42 L 92.3,42.1"/>
+  <path d="M 83.9,41.62 L 99.7,41.62"/>
+ </g>
+ <g stroke-width=".16" stroke="#54665d">
+  <path d="M 20,85.8 L 20,87"/><path d="M 36,85.8 L 36,87"/>
+  <path d="M 20,86.1 L 36,86.1"/><path d="M 20,86.7 L 36,86.7"/><path d="M 27.3,86.1 L 27.3,86.7"/>
+ </g>
+</svg>

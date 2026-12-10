@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Missed doors · Leafline</title><link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="door-recall.css">
+</head>
+<body>
+<a class="skip" href="#comparison">Skip to comparison</a>
+<header class="topbar"><div class="wrap mast"><a class="brand" href="index.html"><img width="34" height="34" src="assets/mark.svg" alt="">Leafline</a>
+<nav aria-label="Main navigation"><a href="index.html">Studio</a><a href="audit.html">Architecture audit</a></nav></div></header>
+<main class="wrap dossier recall">
+<header class="dossier-head"><p class="eyebrow"><i></i> Drawing review · v2.6</p>
+<h1>Find the missed doors.</h1>
+<p>Sliding doors can appear as parallel tracks with no swing arc. Compare two detectors on the same 3,283 held-out drawing crops, then inspect the boxes an estimator would receive.</p>
+<nav class="subnav"><a href="#comparison">Compare the results</a><a href="#review">Review a drawing</a><a href="#fire">Trace fire evidence</a></nav></header>
+<section id="comparison"><p class="eyebrow">FloorPlanCAD · paired holdout</p><h2>What did the extra detections cost?</h2>
+<label for="kind">Door type</label><select id="kind" disabled>
+<option value="sliding">Sliding doors</option><option value="all">All six door types</option><option value="single">Single swing</option><option value="double">Double swing</option><option value="folding">Folding</option><option value="revolving">Revolving</option><option value="rolling">Rolling</option></select>
+<div aria-live="polite" aria-atomic="true"><p id="paired" class="finding">1,047 newly matched · 0 previously matched doors lost · 943 missed by both.</p>
+<table class="bench"><caption id="caption">Sliding · 1,990 labelled doors</caption><thead><tr><th scope="col">Measure</th><th scope="col">v2.5</th><th scope="col">v2.6</th></tr></thead><tbody id="scores">
+<tr><th scope="row">Recall</th><td>0.0%</td><td>52.6%</td></tr>
+<tr><th scope="row">False predictions</th><td>0</td><td>35</td></tr>
+<tr><th scope="row">Matched doors</th><td>0</td><td>1,047</td></tr>
+<tr><th scope="row">Missed doors</th><td>1,990</td><td>943</td></tr>
+<tr><th scope="row">Precision</th><td>—</td><td>96.8%</td></tr>
+<tr><th scope="row">F1</th><td>0.0%</td><td>68.2%</td></tr>
+</tbody></table>
+<p id="negatives"></p><p id="remaining" class="source-note"></p></div>
+<details><summary>How the comparison was scored</summary>
+<p>Both versions receive the same vector crops. The scorer matches each prediction to at most one labelled door of the same type at box intersection over union ≥ 0.50. An unmatched prediction is a false positive, including extra boxes on a drawing that also contains true doors. Recall divides matches by labelled doors. Precision divides matches by predictions.</p>
+<p id="protocol"></p><label for="threshold">Explore the sliding-door calibration scores</label><select id="threshold" disabled></select><p id="calibration-detail" role="status"></p>
+<p id="uncertainty"></p><p>FloorPlanCAD is distributed for non-commercial research under the publisher’s terms. The published benchmark contains aggregate measurements. Related crops can share drawing conventions. Generalisation to UK enquiry packs needs another project-held-out test.</p>
+<div class="subnav"><a href="data/door-recall-v26.json">Download benchmark JSON</a><a href="public-geometry.html">Earlier vector and raster models</a><a href="https://floorplancad.github.io/#license">Dataset and licence</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/v2.6.0/research/door_recall_v26">Detector and reproduction steps</a></div></details></section>
+<section id="review"><p class="eyebrow">Estimator’s review</p><h2>Check a detector receipt.</h2>
+<p>The example uses an original drawing and the detector’s recorded output. Select a proposal to inspect it, or record a door that the detector missed. Download the review to keep it before opening another receipt. <a href="sample/v26/reviewer-plan.intent.json">See the author’s opening key.</a></p>
+<div class="split"><div>
+  <figure class="sheet"><svg id="sheet" viewBox="0 0 140 140" role="img" aria-label="Drawing and numbered detector proposals"></svg><figcaption id="drawing-label">Loading original drawing…</figcaption></figure>
+  <button type="button" id="zoom" class="button lite" aria-pressed="false" disabled>Zoom to selected door</button>
+  <details><summary>Open a local detector receipt</summary><p>Run the linked Python detector on a vector crop, then select its JSON receipt. Attach the matching SVG to see the original linework. Files stay in this browser tab.</p>
+  <label for="receipt">Observation receipt (.json)</label><input id="receipt" type="file" accept=".json,application/json">
+  <label for="drawing">Matching source drawing (.svg)</label><input id="drawing" disabled type="file" accept=".svg,image/svg+xml">
+  <button type="button" id="example" class="button lite">Restore example</button></details>
+</div><div class="paper">
+  <label for="proposal">Detected proposal</label><select id="proposal" disabled></select>
+  <p id="proposal-detail"></p>
+  <label for="verdict">Review decision</label><select id="verdict" disabled><option value="pending">Awaiting review</option><option value="appears-door">Appears to be a door</option><option value="false-alarm">False alarm</option><option value="clarify">Needs clarification</option></select>
+  <details id="missed-form"><summary>Record a missed door</summary>
+  <p>Tap its centre on the drawing or enter coordinates from its SVG viewBox.</p>
+  <label for="miss-kind">Missing door type</label><select id="miss-kind"><option>sliding</option><option>single</option><option>double</option><option>folding</option><option>revolving</option><option>rolling</option><option>unknown</option></select>
+  <div class="pair"><div><label for="miss-x">Centre X</label><input type="number" id="miss-x" step="any"></div><div><label for="miss-y">Centre Y</label><input type="number" id="miss-y" step="any"></div></div>
+  <button class="button lite" id="add-miss" type="button" disabled>Record missed door</button><ul id="manual-list"></ul></details>
+  <button type="button" class="button main" id="download" disabled>Download review JSON</button>
+  <p class="source-note">Every exported opening remains subject to technical review.</p>
+</div></div><p role="status" id="review-status"></p></section>
+<section id="fire"><p class="eyebrow">Door · wall · specification</p><h2>Follow the fire evidence.</h2>
+<p>A detected door box has no fire rating. Select a source to see which links can be traced and which require a project-specific decision.</p>
+<div class="audit-paths">
+<a href="fire-links.html"><strong>Trace an issued project drawing →</strong><span>Follow door references across a residential life-safety drawing, its schedules and project notes.</span></a>
+<a href="fire-reference.html"><strong>Inspect the England guidance diagram →</strong><span>Trace two illustrated openings to a compartment boundary and read the conditions on the cited clauses.</span></a>
+<a href="compartment-controls.html"><strong>Compare two IFC model controls →</strong><span>See which room-to-compartment links disappear when two source properties are removed.</span></a>
+</div></section></main>
+<noscript><p class="wrap">Open the <a href="data/door-recall-v26.json">measured results</a> or follow the source studies above. Interactive review needs JavaScript.</p></noscript><script type="module" src="door-recall.mjs"></script></body></html>

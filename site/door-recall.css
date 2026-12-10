@@ -1,0 +1,18 @@
+.recall .dossier-head { max-width: 53rem; }
+.recall h1 { max-width: 12ch; }
+.recall #kind, .recall #model, .recall #opening { max-width: 24rem; }
+.recall .finding { color: var(--green); font: clamp(1.3rem,3vw,1.9rem)/1.25 var(--serif); margin: 1rem 0; }
+.bench { border-collapse: collapse; width: 100%; max-width: 48rem; font-variant-numeric: tabular-nums; }
+.bench caption { text-align: left; padding: .6rem .4rem; font-weight: 650; }
+.bench td, .bench th { padding: .55rem .5rem; border-bottom: 1px solid var(--rule); text-align: right; }
+.bench th:first-child { text-align: left; }
+.bench tbody th { font-weight: 450; }
+.bench thead { background: var(--greenbg); }
+.sheet { margin: 0; border: 1px solid var(--rule); background: white; }
+.sheet svg { display: block; width: 100%; max-height: 26rem; }
+.sheet figcaption { padding: .4rem .7rem; font-size: .86rem; border-top: 1px solid var(--rule); }
+.sheet rect { vector-effect: non-scaling-stroke; stroke-width: 2; }
+.sheet text { paint-order: stroke; stroke: white; stroke-width: .22em; stroke-linejoin: round; fill: #521e16; font-family: var(--sans); font-weight: 700; }
+.recall .button { margin: .55rem 0; min-height: 44px; }
+.recall .source-id { overflow-wrap: anywhere; font-size:.89rem; }
+#manual-list button { margin-left:.5rem; }
