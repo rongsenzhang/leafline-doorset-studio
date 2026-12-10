@@ -1,0 +1,31 @@
+.rate-page {padding-top:clamp(20px,5vw,62px);padding-bottom:75px}
+.rate-head {max-width:76ch;margin-bottom:28px}
+.rate-head h1 {font-size:clamp(46px,7vw,92px);line-height:1;letter-spacing:-.065em;margin:8px 0 14px}
+.rate-head>p:not(.eyebrow,.caption) {font-size:clamp(17px,2.1vw,21px);line-height:1.5;color:var(--muted)}
+.rate-page .caption,.rate-page small {color:var(--muted);font-size:13px}
+.rate-page h2 {margin:0 0 12px;font-size:clamp(24px,3vw,35px)}
+.rate-page h3 {margin:0 0 9px;font-size:21px}
+.rate-tabs,.rate-export,.rate-form {display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px}
+.rate-page button,.rate-page input,.rate-page select {min-height:42px}
+.rate-page button {padding:8px 14px}
+.rate-tabs {gap:0}.rate-tabs button[aria-pressed=true] {background:#252929;color:white;border-color:#252929}
+.rate-shell,.rate-evidence {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border:1px solid var(--rule);background:var(--card)}
+.rate-shell>div,.rate-evidence>article {padding:clamp(15px,2.2vw,27px)}
+.rate-shell>div+div,.rate-evidence>article+article {border-left:1px solid var(--rule)}
+.rate-form {margin:10px 0 0;align-items:end}
+.rate-form label {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:14px;font-weight:600;max-width:100%}
+.rate-form input {border:1px solid var(--rule);background:var(--paper);max-width:100%;width:100px;padding:7px}
+.rate-form input,.rate-form select {min-width:0}
+.rate-output {background:#f1f2ee}
+.rate-line {padding:9px 0;border-top:1px solid var(--rule)}
+.rate-line>strong,.rate-line>span,.rate-line>small {display:block}
+.rate-line>strong {font-size:clamp(23px,3vw,35px);letter-spacing:-.04em}
+.rate-export {margin:16px 0;align-items:center}
+.rate-evidence {margin-top:14px}
+.rate-evidence p,#case-note {color:var(--muted);font-size:14px;line-height:1.55}
+.rate-evidence ul {padding-left:17px}
+.rate-evidence li {margin-bottom:10px}
+.rate-evidence li small {display:block}
+.rate-page p,.rate-page a,.rate-page small,.rate-line {overflow-wrap:anywhere}
+@media(max-width:730px){.rate-shell,.rate-evidence {grid-template-columns:minmax(0,1fr)}.rate-shell>div+div,.rate-evidence>article+article {border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:420px){.rate-tabs {gap:4px}.rate-tabs button{padding:7px 6px;font-size:13px;flex:1}.rate-export {align-items:start;flex-direction:column}.rate-form label{min-width:0}.rate-form input{width:74px}}

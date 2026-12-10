@@ -2,6 +2,8 @@
 
 [在线演示](https://rongsenzhang.github.io/leafline-doorset-studio/) · [英文项目首页与逐项职责对照](../README.md) · [技术路线](technical-route.md)
 
+[查看 v2.4 逐项核对、v2.5 公开实测与企业数据清单](v2.5-audit.zh-CN.md)
+
 ## 从询价包走到跨团队交接
 
 | 步骤 | 在网页里操作 | 怎样验证 |

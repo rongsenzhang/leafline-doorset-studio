@@ -83,7 +83,12 @@ function displayLine() {
   $("qr-image").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(labelSVG(traceCode));
   $("qr-image").alt="Demonstration opening trace label "+traceCode;
   $("trace-link").href=locator(traceCode);
-  box.append(findings,evidence,element("p","Demonstration trace ID: "+traceCode,"help"));
+  const routes=element("details");routes.append(element("summary","Requested rating and evidence routes"));
+  const fire=typeof l.fire==="string" && l.fire.trim() ? l.fire : "Unspecified";
+  routes.append(element("p","Requirement as recorded: "+fire+". Confirm its test or classification basis against the cited project record."),
+    element("p","British evidence: identify the applicable assembly assessment and its current scope. European evidence: obtain a separate classification for the exact assembly and smoke requirement."));
+  const dated=element("a","Review certificate dates and the England transition");dated.href="register.html";routes.append(dated);
+  box.append(findings,routes,evidence,element("p","Demonstration trace ID: "+traceCode,"help"));
   decisionForm();
 }
 function draw(reset=false) {
@@ -155,7 +160,7 @@ async function example(value,step=3) {
   return openRecord({schema:"leafline.assembly-inputs.v2.3",opening:value,inputs:assembly.readAssemblyInputs(value)},dependencies);
 }
 function download(f) {
-  const url=URL.createObjectURL(new Blob([f.text],{type:f.type})),a=element("a");
+  const url=URL.createObjectURL(new Blob([f.bytes ?? f.text],{type:f.type})),a=element("a");
   a.href=url;a.download=f.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
 for(const role of roles) {
@@ -200,7 +205,15 @@ $("decision-form").addEventListener("submit",e=>{e.preventDefault();act(async()=
   message(store?"Decision saved. Source findings and release holds remain visible.":"Decision recorded in this tab. Export the traceability pack to keep it.");
 });});
 for(const button of document.querySelectorAll("button[data-export]")) button.addEventListener("click",()=>act(async()=>{
-  const output=exportReview(record,button.dataset.export);download(output);message("Prepared "+output.filename+".");
+  const kind=button.dataset.export;
+  const output=exportReview(record,kind==="bom-xlsx" ? "bom-json" : kind);
+  if(kind==="bom-xlsx") {
+    const {reviewWorkbook}=await import("./handover-workbook.mjs");
+    output.bytes=reviewWorkbook(JSON.parse(output.text));
+    output.filename=output.filename.replace(/\.json$/,".xlsx");
+    output.type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  }
+  download(output);message("Prepared "+output.filename+".");
 }));
 await act(async()=>{
   dependencies={quote:await loadQuoteCase(),assembly};

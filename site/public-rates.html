@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202121">
+  <title>Public rate checks · Leafline</title><meta name="description" content="Recalculate source-linked UK doorset and hardware catalogue prices against identifiable SKUs, supply units and VAT bases.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="public-rates.css">
+</head><body>
+  <a class="skip" href="#rate-lab">Skip to rate checks</a><header class="topbar"><div class="wrap mast">
+  <a class="brand" href="index.html" aria-label="Leafline home"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Leafline</span></a>
+  <nav aria-label="Main navigation"><a href="index.html#workspace">Workspace</a><a href="assembly.html">Assembly review</a><a href="evidence.html">Public data</a></nav>
+  <a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a></div></header>
+  <main class="wrap rate-page">
+    <header class="rate-head"><p class="eyebrow"><i></i> Estimating evidence</p><h1>Public rate checks.</h1>
+      <p>Compare the same door closer across two suppliers, price a prehung doorset by size, or match a pocket kit to its original price-list row.</p>
+      <p class="caption">UK supplier observations checked 10 December 2026 · GBP</p></header>
+    <section id="rate-lab" aria-labelledby="case-heading"><h2 id="case-heading">Check a published rate</h2>
+      <div class="rate-tabs" role="group" aria-label="Rate case">
+        <button type="button" data-mode="closer" aria-pressed="true">Door closer</button><button type="button" data-mode="doorset" aria-pressed="false">Prehung doorset</button><button type="button" data-mode="kit" aria-pressed="false">Pocket kit</button>
+      </div>
+      <div class="rate-shell">
+        <div class="rate-inputs"><h3 id="case-name">Briton 2003V.SES</h3><p id="case-note"></p>
+          <div class="rate-form">
+            <label>Quantity<input id="qty" type="number" min="1" max="1000" step="1" value="1"></label>
+            <label>Published VAT basis<select id="vat"><option value="inc">Including VAT</option><option value="ex">Excluding VAT</option></select></label>
+            <label id="set-controls" hidden>Door leaf size<select id="variant"><option value="set-686">1981 × 686 × 44 mm</option><option value="set-926" selected>2040 × 926 × 44 mm</option></select></label>
+          </div>
+          <div class="rate-form" id="kit-controls" hidden>
+            <label>Door width (mm)<input id="width" type="number" step="1" min="1" value="926"></label>
+            <label>Height (mm)<input id="height" type="number" step="1" min="1" value="2040"></label>
+            <label>Thickness (mm)<input id="thickness" type="number" step="1" min="1" value="44"></label>
+          </div>
+        </div>
+        <div class="rate-output" aria-live="polite"><h3>Published line values</h3><div id="rate-result">Loading checked observations…</div></div>
+      </div>
+      <div class="rate-evidence"><article><h3>Supply scope</h3><div id="rate-scope"></div></article><article><h3>Source evidence</h3><div id="rate-sources"></div></article></div>
+      <div id="suitability" hidden><button type="button" id="check-d02">Compare with the D02 Rev C requirement</button><p id="d02-result" role="status"></p></div>
+      <div class="rate-export"><button type="button" id="download" disabled>Download calculation</button><a href="data/public-rates.json" download>Download source observations</a>
+        <a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/main/research/public_rates">Reproduce the checks ↗</a></div>
+      <p class="caption">These observations cover listed goods. Decrobond purchase rates, freight, assembly assessment, labour, commercial terms and installation require their own evidence. Displayed unit prices are observations at the stated date.</p>
+    </section>
+    <noscript><p>For the Briton 2003V.SES, the observed prices were £61.19 and £146.13 per closer including VAT. For manual checks, <a href="data/public-rates.json">open the source observations</a>.</p></noscript>
+  </main><script type="module" src="public-rates-ui.mjs"></script>
+</body></html>

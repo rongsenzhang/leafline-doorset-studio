@@ -1,0 +1,13 @@
+.geometry h1 { max-width: 13ch; }
+.geometry .geo-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.geo-metrics dl { margin: .4rem 0; }
+.geo-metrics dt { color: var(--muted); font-size: .88rem; }
+.geo-metrics dd { margin: 0; font: 1.5rem var(--serif); font-variant-numeric: tabular-nums; }
+.geometry .paper { align-self: start; }
+.geometry #cad-hard:empty, .geometry #raster-hard:empty { display: none; }
+.geometry .result-bar { margin: .8rem 0; }
+.result-bar > div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.result-bar small { font-variant-numeric: tabular-nums; }
+.result-bar progress { width: 100%; height: .6rem; display: block; accent-color: var(--green); }
+.geometry details select { max-width: 27rem; }
+@media(max-width:380px) { .geo-metrics dd { font-size: 1.24rem; } .geo-metrics dt { font-size:.8rem; } }

@@ -1,5 +1,5 @@
 /** Review-only handovers. Source findings and budget authority are separate from reviewer workflow decisions. */
-import {doorMark,parseSpec,reconcile} from "./intake-model.mjs";
+import {doorMark,intakeMark,isIfcMark,parseSpec,reconcile} from "./intake-model.mjs";
 import {evaluateHardwareCase} from "./hardware-case.mjs";
 export const roles = ["Estimating","Technical","Commercial"];
 export const decisions = {pending:"Awaiting review",requested:"Clarification requested",reviewed:"Evidence reviewed",escalated:"Escalated"};
@@ -101,14 +101,14 @@ function intakeView(input) {
   const sources=[], byId=new Map();
   for(const s of input.sources) {
     msg(obj(s) && str(s.id,256) && !s.id.startsWith("row-") && !byId.has(s.id) && str(s.name,1024) &&
-      ["drawing","schedule","baseline","specification"].includes(s.kind) && hash(s.sha256),"Invalid intake source identity or SHA-256.");
+      ["drawing","schedule","baseline","specification","coordination"].includes(s.kind) && hash(s.sha256),"Invalid intake source identity or SHA-256.");
     byId.set(s.id,s);
     sources.push({id:s.id,title:s.name,locator:s.kind+" · SHA-256 "+s.sha256,sha256:s.sha256});
   }
   const keys=new Set();
   const lines=input.records.map((r,i)=>{
     msg(obj(r) && obj(r.key) && [r.key.project,r.key.level,r.key.mark].every(v=>str(v,256)) &&
-      doorMark(r.key.mark)===r.key.mark && ["aligned","held"].includes(r.status) && array(r.issues,2000) &&
+      intakeMark(r.key.mark)===r.key.mark && ["aligned","held"].includes(r.status) && array(r.issues,2000) &&
       array(r.changes,1000),"Invalid intake record identity or status.");
     const key=JSON.stringify([r.key.project,r.key.level,r.key.mark]);
     msg(!keys.has(key),"Duplicate intake record identity.");keys.add(key);
@@ -118,7 +118,9 @@ function intakeView(input) {
       const priorSheetInCurrentBook=kind==="baseline" && doc?.kind==="schedule" && e.sheet===input.revision.baseline;
       msg(doc?.kind===kind || priorSheetInCurrentBook,"Intake evidence refers to an unknown or mismatched source.");
       const id="row-"+(i+1)+"-"+(ids.length+1);
-      sources.push({id,title:doc.name,locator:loc,documentId:doc.id,sha256:doc.sha256,quote});
+      const ref={id,title:doc.name,locator:loc,documentId:doc.id,sha256:doc.sha256,quote};
+      if(typeof doc.href==="string" && doc.href.startsWith("https://") && URL.canParse(doc.href)) ref.href=doc.href;
+      sources.push(ref);
       ids.push(id);
     }
     for(const [field,kind] of [["drawing","drawing"],["schedule","schedule"],["previousSchedule","baseline"],["specification","specification"]]) {
@@ -126,7 +128,9 @@ function intakeView(input) {
       for(const e of r[field]) {
         msg(obj(e),"Invalid intake evidence.");
         if(kind==="drawing") {
-          msg(str(e.text,8000) && doorMark(e.text)===r.key.mark,"Unmatched drawing opening identity.");
+          msg(str(e.text,8000) && intakeMark(e.text)===r.key.mark,"Unmatched drawing opening identity.");
+          if(isIfcMark(r.key.mark)) msg(e.method==="IFC" && e.entityId===r.key.mark.slice(4),
+            "The IFC key must match the source occurrence GlobalId.");
           const rectangle=[e.x,e.y,e.width,e.height,e.pageWidth,e.pageHeight];
           let loc=e.locator;
           if(rectangle.some(v=>v!==undefined)) {
@@ -138,6 +142,14 @@ function intakeView(input) {
             if(e.entityId) loc+=" · entity "+e.entityId;
           }
           ref(e,kind,loc,e.text);
+          if(e.coordination!==undefined) {
+            msg(isIfcMark(r.key.mark) && array(e.coordination,1000),"Invalid coordination evidence collection.");
+            for(const t of e.coordination) {
+              msg(obj(t) && t.globalId===e.entityId && [t.id,t.title,t.status,t.member].every(v=>str(v)),
+                "The coordination reference must name this IFC occurrence and its topic.");
+              ref(t,"coordination",t.member+" · topic "+t.id+" · selected IfcGuid "+t.globalId,t.status+" · "+t.title);
+            }
+          }
         } else if(kind==="specification") {
           msg(Number.isInteger(e.line) && e.line>0 && str(e.text,8000),"Invalid specification pointer.");
           const parsed=parseSpec(e.text,r.key,e.sourceId);

@@ -1,0 +1,28 @@
+.bim-page { max-width: 1100px; }
+.bim-page section { margin-block: clamp(24px,4vw,48px); }
+.bim-page h2 { margin: 0 0 12px; font-size: clamp(26px,4vw,42px); line-height: 1.12; }
+.bim-page p { max-width: 84ch; }
+.bim-brief { border-left: 3px solid var(--ink); background: var(--card); padding: clamp(16px,3vw,28px); }
+.bim-brief p:last-child { margin-bottom: 0; }
+.bim-controls,.bim-metrics { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 10px 14px; }
+.bim-metrics { margin:0 0 18px; }
+.bim-metrics div { border-top:2px solid var(--ink); padding-top:4px; }
+.bim-metrics dd { margin:0; font-size:24px; font-weight:650; }
+.bim-metrics dt { color:var(--muted); font-size:13px; }
+.bim-page label { display:grid; font-weight:650; gap:4px; }
+.bim-page input,.bim-page select { width:100%; min-width:0; font-size:16px; font-weight:normal; min-height:42px; background:var(--card); }
+.bim-detail { background:var(--card); border:1px solid var(--rule); padding:clamp(14px,3vw,30px); margin-block:16px; overflow-wrap:anywhere; }
+.bim-detail h3 { margin:0 0 8px; font-size:24px; }
+.bim-detail h4 { margin:16px 0 4px; }
+.bim-detail dl { display:grid; grid-template-columns:minmax(100px,.8fr) minmax(0,2fr); margin:0; }
+.bim-detail dt,.bim-detail dd { margin:0; padding:5px 0; border-bottom:1px solid var(--rule); }
+.bim-detail dt { font-weight:600; }
+.bim-detail ul { padding-left:20px; }
+.bim-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.bim-actions button,.bim-own button { min-height:44px; padding:8px 14px; }
+.bim-own { margin-top:24px; border-block:1px solid var(--rule); padding:12px 0; }
+.bim-own summary { font-weight:650; cursor:pointer; }
+.bim-own button { margin-top:8px; }
+.bim-chain { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:10px 0; }
+.bim-chain li { border:1px solid var(--rule); padding:4px 8px; background:var(--paper); font-size:14px; }
+.bim-chain li + li::before { content:"→ "; color:var(--muted); }

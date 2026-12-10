@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Public IFC review · Leafline</title>
+  <meta name="description" content="Review real IfcDoor occurrences and their linked BCF coordination issues in the Schependomlaan design model.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assembly.css"><link rel="stylesheet" href="public-bim.css">
+</head>
+<body>
+<a href="#review" class="skip">Skip to IFC review</a>
+<header class="topbar"><div class="wrap mast"><a class="brand" href="index.html" aria-label="Leafline home"><img src="assets/mark.svg" alt="" width="34" height="34">Leafline</a>
+<nav aria-label="Main navigation"><a href="intake.html">Document intake</a><a href="handover.html">Handover</a><a href="evidence.html">Public data</a></nav>
+<a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a></div></header>
+<main id="review" class="wrap assembly-page bim-page">
+<header class="ar-intro"><p class="eyebrow">Public building model</p><h1>Trace an IFC door.</h1>
+<p>Inspect the original occurrence, its storey and its recorded properties. Follow a coordination reviewer’s selected component into a handover.</p></header>
+<section class="bim-brief" aria-labelledby="case-title"><h2 id="case-title">Schependomlaan, Nijmegen</h2>
+<p>ROOT bv prepared this Archicad design model for Hendriks Bouw en Ontwikkeling. Its IFC export contains <strong>205 IfcDoor occurrences across four storeys</strong>. The names include opening frames and lift doors. A commercial estimator must establish which objects belong in the supply scope.</p>
+<p>The project’s separate BCF quality review has six topics. One open door/slab intersection topic selects six of the model’s door GlobalIds. This verifies a cross-file reference for those six. The other 199 have no selected-door match in this review. An independent door schedule, specification and installation record would be needed to verify the ordered product or the as-built outcome.</p>
+<p><a href="https://github.com/openBIMstandards/Archive-DataSetSchependomlaan/blob/e6971d897b60f04ea28b4e3f2acf80d05f269197/Design%20model%20IFC/IFC%20Schependomlaan.ifc">Original IFC ↗</a> · <a href="https://github.com/openBIMstandards/Archive-DataSetSchependomlaan/blob/e6971d897b60f04ea28b4e3f2acf80d05f269197/Design%20model%20IFC/ROOT-Compleet%20interne%20modelkwaliteit.bcfzip">Original BCF review ↗</a> · <a href="https://github.com/openBIMstandards/Archive-DataSetSchependomlaan/blob/e6971d897b60f04ea28b4e3f2acf80d05f269197/README-old.md">Project documentation ↗</a></p></section>
+<section id="host-brief" aria-labelledby="host-title"><h2 id="host-title">Door openings and their hosts</h2>
+<p>In the source IFC, 34 of 205 doors have a complete door → opening → host path. Twenty-four connect to walls and ten to building-element proxies. The other 171 have no explicit fills relationship. The 22 distinct linked walls have no declared FireRating in Pset_WallCommon on the occurrence or its type. A host link establishes a model relationship. Fire compartment boundaries require separate design evidence.</p>
+<div class="bim-actions" id="host-examples" hidden><button type="button" data-host-step="73073">Inspect a wall host</button><button type="button" data-host-step="264611">Inspect a proxy host</button><button type="button" data-host-step="63563">Inspect a missing host</button></div>
+<p><a href="data/public-bim/host-graph.json" download>Download the source-linked host graph (JSON)</a></p></section>
+<section aria-labelledby="explore-title"><h2 id="explore-title">Occurrence register</h2>
+<p id="status" role="status">Reading the public IFC receipt…</p>
+<noscript><p>Enable JavaScript to explore the individual occurrences. <a href="data/public-bim/schependomlaan.json">Download the public receipt (JSON)</a>.</p></noscript>
+<div id="browser" hidden>
+<p id="loaded-model"></p><dl class="bim-metrics" id="metrics"></dl>
+<div class="bim-controls"><label for="storey">Storey<select id="storey"></select></label>
+<label for="query">Name, tag, space or GlobalId<input type="search" id="query" placeholder="e.g. liftdeur"></label>
+<label for="topic">Coordination review<select id="topic"><option value="">All occurrences</option><option value="selected">Selected in a BCF topic</option></select></label></div>
+<p id="matches" aria-live="polite"></p><label for="occurrence">Occurrence<select id="occurrence"></select></label>
+<article id="detail" class="bim-detail" aria-label="Selected IFC occurrence"></article>
+<details class="bim-own"><summary>Cross-check the original IFC file</summary>
+<p>Compare the source SHA-256 and each line-leading IfcDoor STEP number / GlobalId with the receipt. The public example is 49.3 MB. A local file is read on this device.</p>
+<button type="button" id="verify-public">Fetch and verify original IFC (49.3 MB)</button>
+<label for="verify-file">Or choose the original IFC<input type="file" id="verify-file" accept=".ifc"></label>
+<p id="verified" role="status"></p></details>
+<div class="bim-actions"><button type="button" id="one" class="button main">Open this occurrence in handover →</button><button type="button" id="all" class="button secondary">Open complete model in handover →</button><button type="button" id="download">Download complete intake JSON</button></div>
+<p id="transfer-status" role="status"></p></div>
+<details class="bim-own"><summary>Review a local IFC receipt</summary>
+<p>Run the local extractor on an IFC and optionally a BCF 2.0 archive using the reproduction guide. Load its JSON here to inspect the original identities. Files stay in this browser. The public model button restores Schependomlaan.</p>
+<label for="local-receipt">IFC occurrence receipt (JSON)<input id="local-receipt" type="file" accept=".json,application/json"></label><button type="button" id="restore">Restore public model</button>
+<p><a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/main/research/public_bim.md">Extractor and reproduction guide ↗</a></p></details></section>
+<section id="sources"><h2>Sources and limits</h2><p>© original owners. Stijn van Schaijk collected the project dataset at TU Eindhoven with the project partners. This register is a derived selection of occurrence, property, spatial and BCF fields from the pinned source files. Both source file fingerprints are included in the JSON. The displayed record counts cover the design export; they do not measure detection accuracy or establish installed quantities. <a href="https://github.com/openBIMstandards/Archive-DataSetSchependomlaan/blob/e6971d897b60f04ea28b4e3f2acf80d05f269197/LICENSE.MD">Source licence ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></p>
+<p><a href="data/public-bim/schependomlaan.json" download>Download the derived public receipt (JSON)</a></p></section>
+</main><footer><div class="wrap footer-inner"><a class="brand" href="index.html"><img src="assets/mark.svg" width="26" height="26" alt="">Leafline</a><span>Independent application project</span><a href="intake.html">Go to document intake →</a></div></footer>
+<script type="module" src="public-bim.mjs"></script></body></html>

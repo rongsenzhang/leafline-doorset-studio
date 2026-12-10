@@ -1,0 +1,4 @@
+torch==2.8.0
+numpy==2.2.6
+Pillow==11.3.0
+resvg-py==0.2.6

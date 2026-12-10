@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "dataset": "FloorPlanCAD · CADTransformer author-provided vectors",
+  "source": "https://github.com/VITA-Group/CADTransformer",
+  "sourceTerms": "https://floorplancad.github.io/#license",
+  "task": "Instance detection of door candidates at box IoU ≥ 0.50, geometry only",
+  "split": {
+    "archiveDrawingCounts": {
+      "train": 6965,
+      "test": 3827
+    },
+    "priorSpotCheckPrefixesExcluded": [
+      "0000",
+      "0001"
+    ],
+    "developmentCropsDisjointFromTestPrefixes": 935,
+    "overlappingFitTestPrefixes": 0,
+    "fit": {
+      "inputCrops": 796,
+      "scoredCrops": 784,
+      "prefixGroups": 203,
+      "excluded": {
+        "conflictingCopies": 4,
+        "exactGeometryCopies": 7,
+        "noSuppliedLabels": 1
+      },
+      "annotatedDoors": 4204
+    },
+    "calibration": {
+      "inputCrops": 139,
+      "scoredCrops": 134,
+      "prefixGroups": 43,
+      "excluded": {
+        "exactGeometryCopies": 0,
+        "geometrySeenInDevelopment": 5
+      },
+      "annotatedDoors": 837
+    },
+    "test": {
+      "inputCrops": 3819,
+      "scoredCrops": 3283,
+      "prefixGroups": 902,
+      "excluded": {
+        "conflictingCopies": 225,
+        "exactGeometryCopies": 198,
+        "geometrySeenInDevelopment": 112,
+        "noSuppliedLabels": 1
+      },
+      "annotatedDoors": 14607
+    }
+  },
+  "trainedOn": {
+    "name": "Supervised CAD candidate scorer",
+    "method": "Laplace-smoothed per-class histogram likelihood ratios for arc size, angle, leaf alignment, support and paired-arc geometry",
+    "features": "Only numerical geometry reaches the predictor. Layer, colour, stroke, semantic/instance IDs and filename are unavailable to inference.",
+    "candidateLabelsInFit": {
+      "single": {
+        "positive": 1979,
+        "negative": 6373
+      },
+      "double": {
+        "positive": 614,
+        "negative": 501
+      }
+    },
+    "calibration": {
+      "threshold": -2,
+      "typedF1": 0.70604,
+      "thresholdGrid": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "groundTruthAudit": {
+    "method": "Independent Expat annotation-only recount on every scored test crop",
+    "verifiedCrops": 3283,
+    "verifiedNegativeCrops": 1034,
+    "classSupport": {
+      "single": 7798,
+      "double": 4775,
+      "sliding": 1990,
+      "folding": 42,
+      "revolving": 1,
+      "rolling": 1
+    }
+  },
+  "baselineType": "Door-scale quarter arc → single door, with overlap suppression",
+  "baseline": {
+    "micro": {
+      "tp": 5089,
+      "fp": 10188,
+      "fn": 9518,
+      "precision": 0.33312,
+      "recall": 0.34839,
+      "f1": 0.34058
+    },
+    "negativeCrops": {
+      "crops": 1034,
+      "withFalseAlarm": 117,
+      "falseAlarmCandidates": 467
+    },
+    "perClass": {
+      "single": {
+        "tp": 5089,
+        "fp": 10188,
+        "fn": 2709,
+        "precision": 0.33312,
+        "recall": 0.6526,
+        "f1": 0.44108
+      },
+      "double": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4775,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "sliding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1990,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "folding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 42,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "revolving": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rolling": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "groupBootstrapF1Interval95": [
+      0.31453,
+      0.36525
+    ]
+  },
+  "fitted": {
+    "micro": {
+      "tp": 8391,
+      "fp": 2009,
+      "fn": 6216,
+      "precision": 0.80683,
+      "recall": 0.57445,
+      "f1": 0.67109
+    },
+    "negativeCrops": {
+      "crops": 1034,
+      "withFalseAlarm": 34,
+      "falseAlarmCandidates": 134
+    },
+    "perClass": {
+      "single": {
+        "tp": 5487,
+        "fp": 1819,
+        "fn": 2311,
+        "precision": 0.75103,
+        "recall": 0.70364,
+        "f1": 0.72656
+      },
+      "double": {
+        "tp": 2904,
+        "fp": 190,
+        "fn": 1871,
+        "precision": 0.93859,
+        "recall": 0.60817,
+        "f1": 0.73809
+      },
+      "sliding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1990,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "folding": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 42,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "revolving": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rolling": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "groupBootstrapF1Interval95": [
+      0.65735,
+      0.68774
+    ]
+  },
+  "localization": {
+    "definition": "The same fitted boxes, ignoring class during matching.",
+    "micro": {
+      "tp": 8968,
+      "fp": 1432,
+      "fn": 5639,
+      "precision": 0.86231,
+      "recall": 0.61395,
+      "f1": 0.71724
+    }
+  },
+  "limits": "Only single and double candidates can be emitted. Sliding, folding, revolving and rolling annotations remain in the recall denominator. Filename prefixes are proxies, not verified building IDs. Wall and fire compartment recognition, UK enquiry performance and certification were not evaluated.",
+  "archiveSha256": {
+    "train": "d940e6838d4e1678b8ace431b5877ab117d6cb3a2ccbe9002448b66106be23a6",
+    "test": "852913e44689de75c277d90cf28684a68aa967cceb30ebe566fe12bdcc18310f"
+  }
+}

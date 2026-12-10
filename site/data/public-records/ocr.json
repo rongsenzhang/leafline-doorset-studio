@@ -1,0 +1,161 @@
+{
+  "mode": "Recognition in manually located number-label crops",
+  "rows": [
+    {
+      "issue": "permit",
+      "sourceKind": "door",
+      "expected": "102",
+      "read": "102",
+      "equal": true,
+      "crop": [
+        602,
+        1044,
+        623,
+        1059
+      ]
+    },
+    {
+      "issue": "permit",
+      "sourceKind": "door",
+      "expected": "103",
+      "read": "103",
+      "equal": true,
+      "crop": [
+        527,
+        709,
+        548,
+        724
+      ]
+    },
+    {
+      "issue": "permit",
+      "sourceKind": "door",
+      "expected": "104",
+      "read": "104",
+      "equal": true,
+      "crop": [
+        341,
+        631,
+        362,
+        646
+      ]
+    },
+    {
+      "issue": "permit",
+      "sourceKind": "room",
+      "expected": "101",
+      "read": "101",
+      "equal": true,
+      "crop": [
+        436,
+        1024,
+        464,
+        1043
+      ]
+    },
+    {
+      "issue": "permit",
+      "sourceKind": "room",
+      "expected": "102",
+      "read": "102",
+      "equal": true,
+      "crop": [
+        855,
+        822,
+        882,
+        840
+      ]
+    },
+    {
+      "issue": "permit",
+      "sourceKind": "room",
+      "expected": "103",
+      "read": "103",
+      "equal": true,
+      "crop": [
+        573,
+        730,
+        600,
+        748
+      ]
+    },
+    {
+      "issue": "construction",
+      "sourceKind": "door",
+      "expected": "102",
+      "read": "102",
+      "equal": true,
+      "crop": [
+        602,
+        1044,
+        623,
+        1059
+      ]
+    },
+    {
+      "issue": "construction",
+      "sourceKind": "door",
+      "expected": "103",
+      "read": "103",
+      "equal": true,
+      "crop": [
+        527,
+        709,
+        548,
+        724
+      ]
+    },
+    {
+      "issue": "construction",
+      "sourceKind": "door",
+      "expected": "104",
+      "read": "104",
+      "equal": true,
+      "crop": [
+        341,
+        631,
+        362,
+        646
+      ]
+    },
+    {
+      "issue": "construction",
+      "sourceKind": "room",
+      "expected": "101",
+      "read": "101",
+      "equal": true,
+      "crop": [
+        436,
+        1024,
+        464,
+        1043
+      ]
+    },
+    {
+      "issue": "construction",
+      "sourceKind": "room",
+      "expected": "102",
+      "read": "102",
+      "equal": true,
+      "crop": [
+        855,
+        822,
+        882,
+        840
+      ]
+    },
+    {
+      "issue": "construction",
+      "sourceKind": "room",
+      "expected": "103",
+      "read": "103",
+      "equal": true,
+      "crop": [
+        573,
+        730,
+        600,
+        748
+      ]
+    }
+  ]
+}

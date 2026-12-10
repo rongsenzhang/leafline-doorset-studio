@@ -1,0 +1,235 @@
+{
+  "schema": "leafline.public-rates.v1",
+  "observedOn": "2026-12-10",
+  "currency": "GBP",
+  "sources": [
+    {
+      "id": "allegion",
+      "publisher": "Allegion / Briton",
+      "title": "Briton 2003V manufacturer leaflet",
+      "url": "https://www.allegion.co.uk/content/dam/allegionuk/Downloads/Briton%202003V%20Door%20Closer%20leaflet.pdf",
+      "locator": "PDF pp. 2–3 · door mass, width and finish",
+      "localName": "briton",
+      "sha256": "83935ffe0813efd04e2e9a5eb134d8feca562fb1014f9c616a2a9aea6b4deeb6",
+      "bytes": 2080495,
+      "immutableEdition": true,
+      "edition": "PDF metadata dated November 2017"
+    },
+    {
+      "id": "dho",
+      "publisher": "Door Hardware Online",
+      "title": "Briton 2003V.SES retail listing",
+      "url": "https://www.doorhardware-online.co.uk/briton-hardware-2003v-ses-door-hardware-online",
+      "locator": "Item 2003V.SES · unit prices beside the order quantity",
+      "localName": "dho-item",
+      "sha256": "333c396c209edbd8c199af126d72f315a349270350a8f376997bac2427aaa839",
+      "bytes": 86865,
+      "immutableEdition": false
+    },
+    {
+      "id": "wme",
+      "publisher": "WME",
+      "title": "Briton 2003V.SES retail listing",
+      "url": "https://wmestore.co.uk/products/briton-adjustable-door-closer-2003v-ses",
+      "locator": "Item 2003V.SES · Price including VAT",
+      "localName": "wmeproduct",
+      "sha256": "77d4633a6d3ce08b7bedebd55106a0d989dc51b5b1a30549e6250b3f48f10cc5",
+      "bytes": 914564,
+      "immutableEdition": false
+    },
+    {
+      "id": "wme-data",
+      "publisher": "WME",
+      "title": "Machine-readable retail variant",
+      "url": "https://wmestore.co.uk/products/briton-adjustable-door-closer-2003v-ses.js",
+      "locator": "Variant 57604016111989 · SKU and price in pence",
+      "localName": "wmestore",
+      "sha256": "098406611c6c88e6b3d65c2c1a88f48eaaecf7e43f6be91abd7d4fdd22d2b7f3",
+      "bytes": 2514,
+      "immutableEdition": false
+    },
+    {
+      "id": "dso",
+      "publisher": "Door Supplies Online",
+      "title": "Pre-assembled glazed FD30 doorset listing",
+      "url": "https://www.doorsuppliesonline.co.uk/products/pre-assembled-primed-white-flush-1g-glazed-fire-door",
+      "locator": "Size selector, package contents, options and Price (Inc VAT) label"
+    },
+    {
+      "id": "dso-data",
+      "publisher": "Door Supplies Online",
+      "title": "Machine-readable doorset variants",
+      "url": "https://www.doorsuppliesonline.co.uk/products/pre-assembled-primed-white-flush-1g-glazed-fire-door.js",
+      "locator": "Two selected variant IDs · SKU, size labels and price in pence",
+      "localName": "doorsupplies",
+      "sha256": "cff658d4c07f371ce0ec6731d972846b6860fcf285b507b5f693ad6c4cb191ed",
+      "bytes": 20556,
+      "immutableEdition": false
+    },
+    {
+      "id": "portman",
+      "publisher": "Portman / Royde & Tucker",
+      "title": "Portman pocket-door price list",
+      "url": "https://portman-pocketdoors.co.uk/sites/default/files/2026-06/portman_price_list_april_2025.pdf",
+      "locator": "PDF p. 2 VAT and carriage terms · p. 5 PFD30 SD and PFD30 ID",
+      "localName": "portman",
+      "sha256": "c96fdc847591f62a6ac478d61ec11f18e78cbd85ccecba73fabee7820d06b39b",
+      "bytes": 413427,
+      "immutableEdition": true,
+      "edition": "April 2025 price list"
+    }
+  ],
+  "offers": [
+    {
+      "id": "dho-closer",
+      "case": "closer",
+      "sku": "2003V.SES",
+      "label": "Door Hardware Online",
+      "unit": "closer",
+      "quantityBasis": "one silver closer",
+      "inc": 6119,
+      "ex": 5099,
+      "ref": [
+        "dho",
+        "allegion"
+      ]
+    },
+    {
+      "id": "wme-closer",
+      "case": "closer",
+      "sku": "2003V.SES",
+      "label": "WME",
+      "unit": "closer",
+      "quantityBasis": "one silver closer",
+      "inc": 14613,
+      "ex": null,
+      "variant": "57604016111989",
+      "ref": [
+        "wme",
+        "wme-data",
+        "allegion"
+      ]
+    },
+    {
+      "id": "set-686",
+      "case": "doorset",
+      "sku": "WPFD1G27-Fire-Set",
+      "label": "686 mm leaf",
+      "unit": "prehung set",
+      "quantityBasis": "one listing variant, before configurable extras",
+      "inc": 53200,
+      "ex": null,
+      "variant": "57152069402999",
+      "dimensions": {
+        "leafWidth": 686,
+        "leafHeight": 1981,
+        "leafThickness": 44,
+        "setWidth": 756,
+        "setHeight": 2016
+      },
+      "ref": [
+        "dso",
+        "dso-data"
+      ],
+      "merchantFireDesignation": "FD30",
+      "acousticEvidenceDb": null
+    },
+    {
+      "id": "set-926",
+      "case": "doorset",
+      "sku": "WPFD1G926-Fire-Set",
+      "label": "926 mm leaf",
+      "unit": "prehung set",
+      "quantityBasis": "one listing variant, before configurable extras",
+      "inc": 54100,
+      "ex": null,
+      "variant": "57152069599607",
+      "dimensions": {
+        "leafWidth": 926,
+        "leafHeight": 2040,
+        "leafThickness": 44,
+        "setWidth": 996,
+        "setHeight": 2075
+      },
+      "ref": [
+        "dso",
+        "dso-data"
+      ],
+      "merchantFireDesignation": "FD30",
+      "acousticEvidenceDb": null
+    },
+    {
+      "id": "kit-standard",
+      "case": "kit",
+      "sku": "PFD30 SD",
+      "label": "Standard pocket kit",
+      "unit": "pocket kit",
+      "quantityBasis": "one standard-height pocket kit",
+      "inc": null,
+      "ex": 60800,
+      "constraints": {
+        "minWidth": 626,
+        "maxWidth": 926,
+        "maxHeight": 2100,
+        "thickness": 44
+      },
+      "ref": [
+        "portman"
+      ]
+    },
+    {
+      "id": "kit-intermediate",
+      "case": "kit",
+      "sku": "PFD30 ID",
+      "label": "Intermediate pocket kit",
+      "unit": "pocket kit",
+      "quantityBasis": "one standard-height pocket kit",
+      "inc": null,
+      "ex": 80400,
+      "constraints": {
+        "minWidth": 927,
+        "maxWidth": 1250,
+        "maxHeight": 2100,
+        "thickness": 44
+      },
+      "ref": [
+        "portman"
+      ]
+    }
+  ],
+  "manufacturer": {
+    "model": "2003V",
+    "finishCode": "SES",
+    "maximumLeafWidthMm": 1100,
+    "maximumLeafMassKg": 80,
+    "source": "allegion"
+  },
+  "companyCost": null,
+  "assemblyApproval": null,
+  "caseScope": {
+    "closer": {
+      "basis": "Retail observation per closer, without account discounts. Both channels identify Briton 2003V.SES.",
+      "openItems": [
+        "Project-specific arm and installation scope",
+        "Delivery and trade terms",
+        "Assembly evidence and company cost"
+      ]
+    },
+    "doorset": {
+      "basis": "Door Supplies Online product variant, prehung glazed FD30 leaf and frame. Reported price before configured options and checkout.",
+      "openItems": [
+        "Agreed hardware, architraves and delivery",
+        "Customer acoustic and smoke requirements",
+        "Complete assembly evidence and negotiated price"
+      ]
+    },
+    "kit": {
+      "basis": "Selected standard-height single pocket kit under the April 2025 Portman list. The historical unit rate excludes VAT.",
+      "openItems": [
+        "Current quotation and carriage",
+        "Door leaf and final supply scope",
+        "Assembly evidence and installation"
+      ]
+    }
+  }
+}

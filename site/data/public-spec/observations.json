@@ -1,0 +1,286 @@
+{
+  "schema": "leafline.public-spec.v1",
+  "title": "Technical Manual",
+  "edition": "January 2026 · C01",
+  "publisher": "Department for Education",
+  "publishedOn": "2026-02-11",
+  "observedOn": "2026-12-10",
+  "landing": "https://www.gov.uk/government/publications/design-standards-employers-requirements",
+  "pdf": "https://assets.publishing.service.gov.uk/media/6971f649d8adeaf266040501/ER-DFE-XX-XX-T-X-0201-Technical_Manual-A-C01.pdf",
+  "sha256": "f29a54e4ab630a5b5d95e6c8c1c0c52a730f8c7a2cfef3314924f83bf155ed21",
+  "bytes": 6706453,
+  "pageCount": 587,
+  "table": "6",
+  "section": "2.8",
+  "pageSizePt": [
+    841.92,
+    595.32
+  ],
+  "coordinateSystem": "PDF points from top-left, [left, top, right, bottom]",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "scope": "England · School buildings: construction framework 2025",
+  "rows": [
+    {
+      "typeCode": "D01",
+      "areaSummary": "Medical, sick and therapy rooms",
+      "effectiveClearWidthMm": 825,
+      "mechanicalDurabilityClass": 5,
+      "mechanicalStrengthClass": 3,
+      "visionPanelEntry": "No",
+      "ironmongerySetCode": "a",
+      "closerNote": "n/a",
+      "typeFootnote": 5,
+      "refs": {
+        "type": {
+          "page": 128,
+          "boxPt": [
+            72.27,
+            120.03,
+            115.56,
+            154.26
+          ],
+          "normalizedCellSHA256": "a84c4215f965e81d91a2706301d3d313eb6893b3e73cd543ae68c392567604cd"
+        },
+        "area": {
+          "page": 128,
+          "boxPt": [
+            115.56,
+            120.03,
+            293.32,
+            154.26
+          ],
+          "normalizedCellSHA256": "3f53a349e8f26c4992dc553722bcb8e2b990f3672ad7520fbb8aff8b761ff6dc"
+        },
+        "clearWidth": {
+          "page": 128,
+          "boxPt": [
+            293.32,
+            120.03,
+            364.19,
+            154.26
+          ],
+          "normalizedCellSHA256": "10e4e7caf8b078429bb1c80b1a10118ac6f963eff098fd25a66c78862ae5ebce"
+        },
+        "durability": {
+          "page": 128,
+          "boxPt": [
+            364.19,
+            120.03,
+            440.21,
+            154.26
+          ],
+          "normalizedCellSHA256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+        },
+        "strength": {
+          "page": 128,
+          "boxPt": [
+            440.21,
+            120.03,
+            514.68,
+            154.26
+          ],
+          "normalizedCellSHA256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        },
+        "vision": {
+          "page": 128,
+          "boxPt": [
+            514.68,
+            120.03,
+            582.29,
+            154.26
+          ],
+          "normalizedCellSHA256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+        },
+        "ironmongery": {
+          "page": 128,
+          "boxPt": [
+            582.29,
+            120.03,
+            673.13,
+            154.26
+          ],
+          "normalizedCellSHA256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        },
+        "closerNote": {
+          "page": 128,
+          "boxPt": [
+            673.13,
+            120.03,
+            769.64,
+            154.26
+          ],
+          "normalizedCellSHA256": "a683c5c5349f6f7fb903ba8a9e7e55d0ba1b8f03579f95be83f4954c33e81098"
+        }
+      },
+      "preview": "d01-values.png",
+      "previewBoxPt": [
+        292.32,
+        128.5,
+        674.13,
+        150.5
+      ]
+    },
+    {
+      "typeCode": "D02",
+      "areaSummary": "General teaching and other listed rooms",
+      "effectiveClearWidthMm": 825,
+      "mechanicalDurabilityClass": 5,
+      "mechanicalStrengthClass": 3,
+      "visionPanelEntry": "Yes",
+      "ironmongerySetCode": "a",
+      "closerNote": "Closer to be avoided on classroom doors unless required by the fire strategy",
+      "typeFootnote": 5,
+      "refs": {
+        "type": {
+          "page": 128,
+          "boxPt": [
+            72.27,
+            154.26,
+            115.56,
+            298.74
+          ],
+          "normalizedCellSHA256": "cb94a8189207a2d54d6ac57fca6fd4ef2d24e3011397fe783eed9fb1175d7784"
+        },
+        "area": {
+          "page": 128,
+          "boxPt": [
+            115.56,
+            154.26,
+            293.32,
+            298.74
+          ],
+          "normalizedCellSHA256": "d933cc702fc32a3266eec9c4ac1bc62683cb96a21688db80b99feeba561da2de"
+        },
+        "clearWidth": {
+          "page": 128,
+          "boxPt": [
+            293.32,
+            154.26,
+            364.19,
+            298.74
+          ],
+          "normalizedCellSHA256": "10e4e7caf8b078429bb1c80b1a10118ac6f963eff098fd25a66c78862ae5ebce"
+        },
+        "durability": {
+          "page": 128,
+          "boxPt": [
+            364.19,
+            154.26,
+            440.21,
+            298.74
+          ],
+          "normalizedCellSHA256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+        },
+        "strength": {
+          "page": 128,
+          "boxPt": [
+            440.21,
+            154.26,
+            514.68,
+            298.74
+          ],
+          "normalizedCellSHA256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        },
+        "vision": {
+          "page": 128,
+          "boxPt": [
+            514.68,
+            154.26,
+            582.29,
+            298.74
+          ],
+          "normalizedCellSHA256": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+        },
+        "ironmongery": {
+          "page": 128,
+          "boxPt": [
+            582.29,
+            154.26,
+            673.13,
+            298.74
+          ],
+          "normalizedCellSHA256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        },
+        "closerNote": {
+          "page": 128,
+          "boxPt": [
+            673.13,
+            154.26,
+            769.64,
+            298.74
+          ],
+          "normalizedCellSHA256": "453c6f1a55e4172e06ee7a88df9ae1f079ddaec6ca7c25607968e1d8e4cc2c7a"
+        }
+      },
+      "preview": "d02-values.png",
+      "previewBoxPt": [
+        292.32,
+        217.78,
+        674.13,
+        239.78
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": 1,
+      "meaning": "Width note allows an opening angle above 90°.",
+      "page": 134,
+      "boxPt": [
+        72.0,
+        74.28,
+        354.61,
+        87.18
+      ],
+      "normalizedCellSHA256": "133c4604fd4ab90d878dca3a3be17983e2b19d59562daf7e84fb899786fd8c17"
+    },
+    {
+      "id": 2,
+      "meaning": "Durability class refers to BS EN 12400.",
+      "page": 134,
+      "boxPt": [
+        72.0,
+        96.84,
+        353.89,
+        109.74
+      ],
+      "normalizedCellSHA256": "d1fc91675aa9a271854f6a00003cb2c0423873376541856a44010d722e0c62f6"
+    },
+    {
+      "id": 3,
+      "meaning": "Strength class refers to BS EN 1192.",
+      "page": 134,
+      "boxPt": [
+        72.0,
+        119.4,
+        342.56,
+        132.3
+      ],
+      "normalizedCellSHA256": "2787be4aff210252308d51bdcc166e5f629b27bc8eb8d7c7f82bc24d27b7a799"
+    },
+    {
+      "id": 4,
+      "meaning": "Check the requirements of Approved Documents B and M when applying the vision-panel entry.",
+      "page": 134,
+      "boxPt": [
+        72.0,
+        141.96,
+        345.22,
+        154.86
+      ],
+      "normalizedCellSHA256": "c0e4e249f13810222fac69c45ff6423a81a96036acc9dfda743d160d1d869923"
+    },
+    {
+      "id": 5,
+      "meaning": "Normal hygrothermal class. Follow the cross-reference to section 2.8.6.",
+      "page": 134,
+      "boxPt": [
+        72.0,
+        164.52,
+        363.91,
+        177.42
+      ],
+      "normalizedCellSHA256": "ea8d240ea21146e268fc9423f9c4ce62509d8297ea8afea950867ffa885782fa"
+    }
+  ]
+}

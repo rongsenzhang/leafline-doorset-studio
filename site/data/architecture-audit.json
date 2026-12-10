@@ -1,0 +1,189 @@
+[
+  {
+    "layer": 1,
+    "id": "native",
+    "title": "Vector PDF, workbook and text intake",
+    "v24Status": "usable",
+    "v24": "Visitors can read native PDF paths, coordinates, Excel revisions and controlled text on their device.",
+    "v25": "Two real A101 issue PDFs now have a replayable numeric-tag profile. A separate offices sheet checks quantities without inventing unique identities.",
+    "remaining": "A representative UK enquiry corpus is needed to measure field coverage. The general importer does not parse every schedule layout, free-form PDF specification or PDF layer.",
+    "demo": "field-evidence.html#drawings",
+    "v24Source": "site/intake-drawing.mjs"
+  },
+  {
+    "layer": 1,
+    "id": "cad",
+    "title": "CAD and BIM reading",
+    "v24Status": "sample",
+    "v24": "DXF and IFC converters were exercised on authored files. The browser can read their receipts.",
+    "v25": "The public BIM route reconciles 205 IfcDoor occurrences against STEP records and a separately issued BCF issue file. A public CAD benchmark independently evaluates cropped vectors.",
+    "remaining": "Supplier CAD conventions, project drawing layers, and changes between company revisions remain untested.",
+    "demo": "public-bim.html",
+    "v24Source": "research/drawing_sources.py"
+  },
+  {
+    "layer": 1,
+    "id": "scans",
+    "title": "Scan transcription and language extraction",
+    "v24Status": "sample",
+    "v24": "Tiled OCR and the structured text assistant worked on demonstration inputs. Visitor text needs consent for a live API call.",
+    "v25": "OCR transcribed 12 prelocated label crops across two A101 issues. The UK Department for Education specification check independently reads 14 literal table cells and five footnotes and withholds assignment where a type and project door share a name.",
+    "remaining": "Unseen full-sheet region detection, UK procurement prose and field-level AI extraction accuracy still need adjudicated cases. An NBS permission/licence may be required independently of Decrobond.",
+    "demo": "field-evidence.html#drawings",
+    "v24Source": "worker"
+  },
+  {
+    "layer": 2,
+    "id": "vision",
+    "title": "Door detection and subtype recognition",
+    "v24Status": "sample",
+    "v24": "The detector was scored on five authored sheets. The large public catalogues counted supplied labels.",
+    "v25": "On 3,283 held-out crops, exact-class box F1 was 0.341 for the arc baseline, 0.671 for the fitted vector method and 0.265 for a separate whole-crop convolutional detector trained from scratch. Swiss classification used 294 held-out sites.",
+    "remaining": "The CAD split uses filename groups, with unverified project independence. UK site accuracy, several uncommon door types and raw-image generalisation remain open.",
+    "demo": "public-geometry.html",
+    "v24Source": "vision/evaluate.mjs"
+  },
+  {
+    "layer": 2,
+    "id": "documents",
+    "title": "Cross-document identity and revisions",
+    "v24Status": "usable",
+    "v24": "Visitors can reconcile a project, floor and mark across drawing, schedule and controlled clauses. Duplicates remain distinct issues.",
+    "v25": "The IFC–BCF join tests separate files from one building. The A101 replay distinguishes door, room and existing reference in two revision files.",
+    "remaining": "Independent three-way drawing / spreadsheet / specification accuracy requires paired, adjudicated enquiries. Matching regions on one sheet is a different test.",
+    "demo": "public-bim.html",
+    "v24Source": "site/intake-model.mjs"
+  },
+  {
+    "layer": 2,
+    "id": "walls",
+    "title": "Learned walls, spatial graphs and grouped leaves",
+    "v24Status": "missing",
+    "v24": "Version 2.4 has no trained fire-compartment-wall detector or general graph that assigns nearby clauses to visual openings.",
+    "v25": "The source IFC contains 24 door–wall, 10 door–proxy and 171 missing host paths. Explicit rooms, host relationships and BCF selections are distinguished. A pixel-only detector learned door boxes on CAD crops.",
+    "remaining": "Unseen commercial raster plans, a field-validated fire-compartment-wall model, transfer learning and automatic clause-to-room assignment remain open. Fire-wall evaluation needs independently labelled fire strategies.",
+    "demo": "public-geometry.html",
+    "v24Source": "site/vision.mjs"
+  },
+  {
+    "layer": 3,
+    "id": "sources",
+    "title": "Dated rule evidence and product families",
+    "v24Status": "usable",
+    "v24": "The static register exposes the certificate and assessment references. Selected rules link to exact sources.",
+    "v25": "Type search terms below to retrieve cited public sources. Official DfE door type rows and their footnotes now expose real specification evidence.",
+    "remaining": "Retrieval covers an indexed public subset. Complete controlled assessment texts, revision ownership and live withdrawal feeds require the document owner.",
+    "demo": "register.html",
+    "v24Source": "site/register.html"
+  },
+  {
+    "layer": 3,
+    "id": "traps",
+    "title": "D02, D05, D08 and D11 cases",
+    "v24Status": "sample",
+    "v24": "Public catalogue limits and installation conditions are executable. Each named enquiry and customer reply is authored.",
+    "v25": "Additional published supplier products and the outer sizing convention can now be tested against their own sources.",
+    "remaining": "Correctness on actual configurations requires exact leaf, frame, hardware, substrate and installation details plus a responsible technical decision.",
+    "demo": "assembly.html#D08",
+    "v24Source": "site/assembly.mjs"
+  },
+  {
+    "layer": 3,
+    "id": "standards",
+    "title": "British and European evidence routes",
+    "v24Status": "usable",
+    "v24": "D11 checks jurisdiction, review date and transition inputs. The public register distinguishes printed validity and issuer status.",
+    "v25": "Every selected handover opening now shows its recorded request and two separate evidence routes. Dates link back to the register.",
+    "remaining": "Only an applicable independent classification and controlled assessment can substantiate an EN/BS project claim. A universal class conversion would be unsound.",
+    "demo": "handover.html#assembly-D11",
+    "v24Source": "site/assembly.mjs"
+  },
+  {
+    "layer": 4,
+    "id": "budget",
+    "title": "RFI, costing, markup and margin",
+    "v24Status": "sample",
+    "v24": "D02's sample reply and rate book give a reproducible internal budget and margin. Visitors can enter rates in the workspace.",
+    "v25": "Public rates now compare actual supplier offers with VAT, scope, unit and model. A matching dimension can still leave fire or acoustic evidence unresolved.",
+    "remaining": "Approved net prices, quantities, purchasing discounts, labour, overhead, margin policy and matched customer quotations are required for company price accuracy.",
+    "demo": "public-rates.html",
+    "v24Source": "site/quote-case.mjs"
+  },
+  {
+    "layer": 4,
+    "id": "manufacture",
+    "title": "Outer sizing, dispatch and CNC-ready geometry",
+    "v24Status": "missing",
+    "v24": "The review BOM preserves nominal dimensions. Component IDs and machining fields are unknown.",
+    "v25": "Public pages 5–6 are replayed for the structural-opening allowance, tolerance and single/pair dispatch. The calculated outer size stays outside machining fields.",
+    "remaining": "Finish, glazing, core, hardware, fabrication cuts and Biesse operations require a verified component map, tooling and production sign-off.",
+    "demo": "field-evidence.html#sizing",
+    "v24Source": "site/handover-domain.mjs"
+  },
+  {
+    "layer": 4,
+    "id": "capacity",
+    "title": "15/20-day capacity and queue behaviour",
+    "v24Status": "sample",
+    "v24": "A two-stage simulation schedules fictional batches under entered shift and capacity assumptions.",
+    "v25": "Three public site tasks are matched to a real XML programme by name and dates. The event log distinguishes 84 door–task observations from 66 physical door GUIDs.",
+    "remaining": "Commercial quote queues, factory station time, order mix, WIP, calendars and dispatch actuals are needed to test Decrobond's 15/20-day promise.",
+    "demo": "field-evidence.html#programme",
+    "v24Source": "site/review-trial.mjs"
+  },
+  {
+    "layer": 4,
+    "id": "impact",
+    "title": "Labour, waste and benefits",
+    "v24Status": "sample",
+    "v24": "Adjustable review time, rework cost and material impact are scenario inputs. A paired CSV accepts observations.",
+    "v25": "The external detector benchmark quantifies false and missed candidates. Source-observed task statuses are displayed separately from simulated queue results.",
+    "remaining": "Measure active time, elapsed time, board waste, rework, overhead and false clearances per matched pack. No measured partner benefit or carbon saving is available.",
+    "demo": "trial.html",
+    "v24Source": "site/review-trial.mjs"
+  },
+  {
+    "layer": 5,
+    "id": "roles",
+    "title": "Role views, decisions and exception review",
+    "v24Status": "usable",
+    "v24": "The estimator, technical and commercial views persist changes with reasons and prior decisions on the same device.",
+    "v25": "The real BIM/BCF handover preserves external issues under their opening IDs. Multiple source documents stay accessible after transfer.",
+    "remaining": "Company role permissions, observed handoffs, adoption, a shared server and authenticated audit ownership remain outstanding.",
+    "demo": "handover.html",
+    "v24Source": "site/handover-store.mjs"
+  },
+  {
+    "layer": 5,
+    "id": "exports",
+    "title": "RFI, review BOM and spreadsheet export",
+    "v24Status": "usable",
+    "v24": "Working JSON and CSV exports, QR label, trace file and idempotent SQLite staging are available. Excel export was absent.",
+    "v25": "The actual handover now creates a native Excel workbook. Separate tabs carry review rows, cited sources and outstanding findings. Unknown SKUs and machining fields stay blank.",
+    "remaining": "An ERP import contract, UAT, machining postprocessor and the authority to issue a customer quote or manufacturing order remain outstanding.",
+    "demo": "handover.html#worked-D02-3",
+    "v24Source": "research/bom_staging.py"
+  },
+  {
+    "layer": 5,
+    "id": "trace",
+    "title": "Installation records and Golden Thread",
+    "v24Status": "sample",
+    "v24": "A demo QR resolves one opening with its matching trace pack. Eight unassessed checks travel with the record.",
+    "v25": "The same trace mechanism now carries real external BIM evidence. The code and checklist remain demonstration records.",
+    "remaining": "A legally held record needs controlled serials, installer identity, actual inspections, identity/retention controls and the accountable organisation's review.",
+    "demo": "public-bim.html",
+    "v24Source": "site/handover-qr.mjs"
+  },
+  {
+    "layer": 5,
+    "id": "enterprise",
+    "title": "Production release, adoption and KTP governance",
+    "v24Status": "missing",
+    "v24": "The 90-day plan and six work packages are published. No company deployment or staff trial was carried out.",
+    "v25": "The public verification studies and the partner-data request below can be reused when agreeing the shadow pilot.",
+    "remaining": "Deployment, live integrations, LMC milestones, training, research outcomes and measured business value need a real partner pilot and named owners.",
+    "demo": "trial.html#transfer",
+    "v24Source": "docs/pilot-and-transfer.md"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "permit": {
+    "title": "A101 · permit · 14 October 2016",
+    "url": "https://raw.githubusercontent.com/OpeningDesign/6060_McKee-Rd/ab9fcdd1a4c344a4b6ece1e59f5588aed77949ea/Transfer/20161014%20-%20permit/20161014%20-%206060_McKee_Rd%20-%20Permit.pdf",
+    "sha256": "61853f89358dc31176e1399f23bff0cf43f5458826eac2e592005440aa7ce15c",
+    "attribution": "OpeningDesign and the 6060 McKee Rd project team",
+    "rights": "CC BY-SA 4.0"
+  },
+  "construction": {
+    "title": "A101 · issued for construction · 21 October 2016",
+    "url": "https://raw.githubusercontent.com/OpeningDesign/6060_McKee-Rd/ab9fcdd1a4c344a4b6ece1e59f5588aed77949ea/Transfer/20161021%20-%20IFC/20161021%20-%206060_McKee_Rd%20-%20IFC.pdf",
+    "sha256": "b6f353dd36917f10d6704dca609219438ade744ec5be3a000d5e8bc6466392ea",
+    "attribution": "OpeningDesign and the 6060 McKee Rd project team",
+    "rights": "CC BY-SA 4.0"
+  },
+  "offices": {
+    "title": "A-100 · offices permit · 15 September 2016",
+    "url": "https://raw.githubusercontent.com/OpeningDesign/3_Offices/050d75767abf8723ca5a0e9be37a7f107b241bff/Transfer/20160916%20-%20Permit/20160915%20-%20PBE%20Jobbers%20-%20Permit.pdf",
+    "sha256": "36e2c00f14084e53fb5b4a121ab36b029d00ab7f6de49e4f4a52ed4876b360c1",
+    "attribution": "OpeningDesign and the 3 Offices project team",
+    "rights": "CC BY-SA 4.0"
+  },
+  "events": {
+    "title": "Schependomlaan · published as-built event log",
+    "url": "https://raw.githubusercontent.com/openBIMstandards/Archive-DataSetSchependomlaan/e6971d897b60f04ea28b4e3f2acf80d05f269197/Event%20log/Eventlog%20with%20As%20Built%20information/Schependomlaan%20eventlog%20as%20planned%20data%20incl%20as%20built%20data.csv",
+    "sha256": "9fc92df9f4d936d26d29228fb00e1e97cd1ccbd0e26ceb71ae72e2400dfde386",
+    "attribution": "Stijn van Schaijk and the Schependomlaan contributors",
+    "rights": "CC BY 4.0"
+  },
+  "programme": {
+    "title": "Schependomlaan · 18 February 2015 programme",
+    "url": "https://raw.githubusercontent.com/openBIMstandards/Archive-DataSetSchependomlaan/e6971d897b60f04ea28b4e3f2acf80d05f269197/Planning/XML/Uitvoering%20Schependomlaan%2018-02-2015.xml",
+    "sha256": "8b65b4661b1399e1afa17cea444b51c85d8192c40e9ceb73a862a1bf2b2b5122",
+    "attribution": "Stijn van Schaijk and the Schependomlaan contributors",
+    "rights": "CC BY 4.0"
+  },
+  "fitting": {
+    "title": "Doorsets fitting instructions · pages 5–6",
+    "url": "https://decrobond.co.uk/wp-content/uploads/2023/04/Door-Fitting-Instructions.pdf",
+    "sha256": "563c1af61859ac4bae35ee4fdcc34e2e4990782ed3e254ae88fbc62c7e2d5ccf",
+    "attribution": "Decrobond",
+    "rights": "Publisher retains copyright; factual checks and link only"
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202121">
+  <title>School doorset specification · Leafline</title><meta name="description" content="Check two type rows from the Department for Education Technical Manual against the original PDF and distinguish them from project openings.">
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="public-rates.css"><link rel="stylesheet" href="public-spec.css">
+</head><body><a class="skip" href="#table-check">Skip to the specification</a><header class="topbar"><div class="wrap mast">
+  <a class="brand" href="index.html"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Leafline</span></a>
+  <nav aria-label="Main navigation"><a href="index.html#workspace">Workspace</a><a href="public-rates.html">Public rates</a><a href="evidence.html">Public data</a></nav>
+  <a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a></div></header>
+<main class="wrap rate-page spec-page">
+  <header class="rate-head"><p class="eyebrow"><i></i> Specification evidence</p><h1>School doorset types.</h1>
+    <p>Inspect two rows from the Department for Education’s <em>Technical Manual</em> for England’s school construction framework. Compare a type code with an opening in the West Wing project.</p>
+    <p class="caption">January 2026 edition · Table 6, section 2.8 · Published 11 February 2026</p></header>
+  <section id="table-check"><h2>Inspect the source row</h2><p>Each type describes a group of rooms. The effective clear width measures passage through the opening. A leaf size requires its own evidence.</p>
+    <label class="spec-picker">Department for Education door type<select id="types"><option value="D02">D02 · General teaching and other rooms</option><option value="D01">D01 · Medical, sick and therapy rooms</option></select></label>
+    <div class="spec-columns"><article><h3>Five specified fields</h3><dl id="fields"></dl><p id="condition" aria-live="polite"></p></article>
+      <article><h3>Printed cells on page 128</h3><figure id="preview"><img alt="" id="printed"><figcaption id="print-label"></figcaption></figure>
+        <p><a id="pdf-row">Open the original table on page 128 ↗</a></p><p><a id="pdf-notes">Read the table notes on page 134 ↗</a></p><small id="footnotes"></small></article></div>
+  </section>
+  <section><h2>Can this type be assigned to West Wing D02?</h2><p>The project has its own door schedule. Check the type code against the project opening and identify what evidence is missing.</p>
+    <button type="button" id="compare" disabled>Check the project link</button><p role="status" id="comparison"></p></section>
+  <section><h2>Recheck the original PDF</h2><p>Save the linked C01 PDF, then select it to verify its SHA-256 and read the two type codes, ten field values and two closer-note cells in your browser.</p>
+    <label class="spec-picker">Check a locally saved DfE manual<input id="local-pdf" type="file" accept=".pdf,application/pdf" disabled></label><p id="verification" role="status"></p>
+    <div class="rate-export"><a href="data/public-spec/observations.json" download>Download source observations</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/main/research/public_spec">Reproduce from the PDF ↗</a></div></section>
+  <p class="caption">Contains public sector information licensed under the Open Government Licence v3.0. Original table extracts © Crown copyright 2026. Department for Education, <em>Technical Manual</em>. <a href="https://www.gov.uk/government/publications/design-standards-employers-requirements">Publication record ↗</a> · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Licence ↗</a></p>
+  <noscript><p>The original Table 6 and its notes are in the <a href="https://assets.publishing.service.gov.uk/media/6971f649d8adeaf266040501/ER-DFE-XX-XX-T-X-0201-Technical_Manual-A-C01.pdf#page=128">DfE Technical Manual on page 128</a>.</p></noscript>
+</main><script type="module" src="public-spec-ui.mjs"></script></body></html>

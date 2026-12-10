@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "dataset": "Swiss Dwellings v3.0.0",
+  "source": "https://zenodo.org/records/7788422",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Matthias Standfest et al. (Archilyse AG), Swiss Dwellings v3.0.0. Leafline calculated aggregate subtype metrics from the opening polygons.",
+  "sourceArchiveMd5": "3b7915ecd5bf8e492a3e78c598b74123",
+  "denominatorAudit": "Independent SQL counts by site and subtype agree for all three classes in both folds.",
+  "task": "Subtype classification of supplied opening polygons",
+  "classOrder": [
+    "DOOR",
+    "ENTRANCE_DOOR",
+    "WINDOW"
+  ],
+  "split": {
+    "unit": "site_id",
+    "trainingSites": 1172,
+    "testSites": 294,
+    "sharedSites": 0,
+    "trainingOpenings": 570566,
+    "testOpenings": 144370,
+    "allOpenings": 714936,
+    "trainingSupport": {
+      "DOOR": 275991,
+      "ENTRANCE_DOOR": 86907,
+      "WINDOW": 207668
+    },
+    "rule": "first 8 SHA-256 bytes of leafline-swiss-site-v1/ + site_id, modulo 5; fold 0 held out"
+  },
+  "model": "Laplace-smoothed histogram naïve Bayes over polygon length, thickness and rectangular fill",
+  "baselineType": "Most frequent training subtype",
+  "baseline": {
+    "matrix": [
+      [
+        70088,
+        0,
+        0
+      ],
+      [
+        21869,
+        0,
+        0
+      ],
+      [
+        52413,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.48547,
+    "macroF1": 0.21788,
+    "perClass": {
+      "DOOR": {
+        "support": 70088,
+        "predicted": 144370,
+        "recall": 1.0,
+        "precision": 0.48547,
+        "f1": 0.65363
+      },
+      "ENTRANCE_DOOR": {
+        "support": 21869,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null,
+        "f1": 0.0
+      },
+      "WINDOW": {
+        "support": 52413,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null,
+        "f1": 0.0
+      }
+    }
+  },
+  "geometryModel": {
+    "matrix": [
+      [
+        55929,
+        5769,
+        8390
+      ],
+      [
+        7046,
+        11997,
+        2826
+      ],
+      [
+        7204,
+        1677,
+        43532
+      ]
+    ],
+    "accuracy": 0.77203,
+    "macroF1": 0.73024,
+    "perClass": {
+      "DOOR": {
+        "support": 70088,
+        "predicted": 70179,
+        "recall": 0.79798,
+        "precision": 0.79695,
+        "f1": 0.79746
+      },
+      "ENTRANCE_DOOR": {
+        "support": 21869,
+        "predicted": 19443,
+        "recall": 0.54858,
+        "precision": 0.61703,
+        "f1": 0.5808
+      },
+      "WINDOW": {
+        "support": 52413,
+        "predicted": 54748,
+        "recall": 0.83056,
+        "precision": 0.79513,
+        "f1": 0.81246
+      }
+    }
+  },
+  "limits": "Opening polygons are provided. This evaluates subtype recognition, not finding openings in a drawing or proving product performance."
+}

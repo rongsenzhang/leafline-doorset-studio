@@ -35,8 +35,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify published audit matches the source register
+        run: |
+          python3 research/public_records/build_audit.py
+          git diff --exit-code -- site/audit.html
       - name: Verify workflow rules
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs research/public_bim_test.mjs
       - name: Verify research and ledger
         run: |
           python3 -m unittest discover -s research -p 'test*.py'
@@ -66,6 +70,13 @@ jobs:
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/handover-browser.mjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/trial-browser.mjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/blueprint-browser.mjs
+          export PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/
+          node tests/audit-browser.mjs
+          node tests/public-geometry-browser.mjs
+          node research/public_bim_browser.mjs
+          node tests/public-records-browser.mjs
+          node tests/public-rates-browser.mjs
+          node tests/public-spec-browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

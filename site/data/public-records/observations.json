@@ -1,0 +1,166 @@
+{
+  "schema": "leafline.public-records.v2.5",
+  "permit": {
+    "page": 1,
+    "rotation": 90,
+    "marks": [
+      {
+        "mark": "102",
+        "xy": [
+          612.4,
+          1051.4
+        ]
+      },
+      {
+        "mark": "103",
+        "xy": [
+          537.4,
+          716.5
+        ]
+      },
+      {
+        "mark": "104",
+        "xy": [
+          351.4,
+          638.5
+        ]
+      }
+    ],
+    "scheduleIds": [
+      "102",
+      "103"
+    ],
+    "roomNumbersExcluded": [
+      "101",
+      "102",
+      "103",
+      "104"
+    ],
+    "referenceIds": [
+      "104"
+    ],
+    "planOnly": [
+      "104"
+    ],
+    "scheduleOnly": []
+  },
+  "construction": {
+    "page": 1,
+    "rotation": 0,
+    "marks": [
+      {
+        "mark": "102",
+        "xy": [
+          612.4,
+          1051.4
+        ]
+      },
+      {
+        "mark": "103",
+        "xy": [
+          537.4,
+          716.5
+        ]
+      },
+      {
+        "mark": "104",
+        "xy": [
+          351.4,
+          638.5
+        ]
+      }
+    ],
+    "scheduleIds": [
+      "102",
+      "103"
+    ],
+    "roomNumbersExcluded": [
+      "101",
+      "102",
+      "103",
+      "104"
+    ],
+    "referenceIds": [
+      "104"
+    ],
+    "planOnly": [
+      "104"
+    ],
+    "scheduleOnly": []
+  },
+  "offices": {
+    "plan": {
+      "inset": 2,
+      "sidelight": 1
+    },
+    "schedule": {
+      "inset": 2,
+      "sidelight": 1
+    },
+    "hasUniqueOpeningMarks": false
+  },
+  "operations": {
+    "nonemptyEvents": 3661,
+    "doorEvents": 84,
+    "distinctDoors": 66,
+    "doorsWithLateLabel": 7,
+    "batches": [
+      {
+        "task": "ST00970",
+        "name": "Plaatsen kozijnen",
+        "start": "2015-06-18",
+        "finish": "2015-06-24",
+        "records": 48,
+        "distinctDoors": 48,
+        "onTime": 43,
+        "late": 5,
+        "unknown": 0,
+        "programmeUIDs": [
+          "132"
+        ]
+      },
+      {
+        "task": "ST00950",
+        "name": "Stelwerk buitengevel",
+        "start": "2015-07-02",
+        "finish": "2015-07-08",
+        "records": 18,
+        "distinctDoors": 18,
+        "onTime": 16,
+        "late": 2,
+        "unknown": 0,
+        "programmeUIDs": [
+          "128"
+        ]
+      },
+      {
+        "task": "ST00980",
+        "name": "Plaatsen kozijnen",
+        "start": "2015-07-06",
+        "finish": "2015-07-10",
+        "records": 18,
+        "distinctDoors": 18,
+        "onTime": 16,
+        "late": 2,
+        "unknown": 0,
+        "programmeUIDs": [
+          "133"
+        ]
+      }
+    ]
+  },
+  "fitting": {
+    "part": "Doorset outer size",
+    "basis": "Specified structural opening",
+    "heightOffset": 7,
+    "widthOffset": 14,
+    "heightTolerance": 2,
+    "widthTolerance": 2,
+    "single": "Supplied assembled",
+    "pair": "Factory dry-fitted, supplied unassembled",
+    "pages": [
+      5,
+      6
+    ]
+  }
+}

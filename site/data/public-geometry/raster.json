@@ -1,0 +1,120 @@
+{
+  "micro": {
+    "tp": 2725,
+    "fp": 3243,
+    "fn": 11882,
+    "precision": 0.4566,
+    "recall": 0.18655,
+    "f1": 0.26488
+  },
+  "perClass": {
+    "single": {
+      "tp": 1754,
+      "fp": 1907,
+      "fn": 6044,
+      "precision": 0.4791,
+      "recall": 0.22493,
+      "f1": 0.30613
+    },
+    "double": {
+      "tp": 963,
+      "fp": 1091,
+      "fn": 3812,
+      "precision": 0.46884,
+      "recall": 0.20168,
+      "f1": 0.28203
+    },
+    "sliding": {
+      "tp": 8,
+      "fp": 245,
+      "fn": 1982,
+      "precision": 0.03162,
+      "recall": 0.00402,
+      "f1": 0.00713
+    },
+    "folding": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 42,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "revolving": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "rolling": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "negativeCrops": 1034,
+  "negativeCropsWithProposal": 223,
+  "seed": 2501,
+  "epochs": 10,
+  "imageSize": 144,
+  "parameters": 27046,
+  "protocol": "Whole-crop grayscale pixels, six class heatmaps, one regressed box per cell, IoU 0.50 with exact class",
+  "split": {
+    "fit": 784,
+    "calibration": 134,
+    "test": 3283
+  },
+  "calibration": [
+    {
+      "cutoff": 0.12,
+      "f1": 0.13742
+    },
+    {
+      "cutoff": 0.2,
+      "f1": 0.26595
+    },
+    {
+      "cutoff": 0.28,
+      "f1": 0.35446
+    },
+    {
+      "cutoff": 0.36,
+      "f1": 0.40648
+    },
+    {
+      "cutoff": 0.44,
+      "f1": 0.41116
+    },
+    {
+      "cutoff": 0.52,
+      "f1": 0.36622
+    },
+    {
+      "cutoff": 0.6,
+      "f1": 0.31528
+    }
+  ],
+  "selectedCutoff": 0.44,
+  "lossByEpoch": [
+    2.44566,
+    1.71323,
+    1.39347,
+    1.21914,
+    1.07389,
+    0.97966,
+    0.86187,
+    0.80739,
+    0.74924,
+    0.68171
+  ],
+  "splitDigest": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+  "sourceSHA256": {
+    "train": "d940e6838d4e1678b8ace431b5877ab117d6cb3a2ccbe9002448b66106be23a6",
+    "test": "852913e44689de75c277d90cf28684a68aa967cceb30ebe566fe12bdcc18310f"
+  }
+}

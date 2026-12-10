@@ -21,6 +21,7 @@ Leafline is an independent prototype for the Leeds–Decrobond KTP application. 
 | [v2.2.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.2.0) | Process the actual worked files with the same local readers as uploads. Compare cells and revisions, inspect typed spatial evidence and download a portable record. [Offline adapters](../research/drawing-sources.md) |
 | [v2.3.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.3.0) | Transfer one active decision to three role views. Import and verify an exported history. Rows whose SKU, machining size or approval is unknown retain those outstanding fields in the production review. A [SQLite staging import](../research/bom-staging.md) validates a review BOM and retains its snapshot. |
 | [v2.4.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.4.0) | Reproduce the first-pass workload on five labelled drawings and compare paired pilot measurements. The first 90 days and six overlapping work packages have explicit acceptance evidence. |
+| [v2.5.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.5.0) | [Audit the five layers](https://rongsenzhang.github.io/leafline-doorset-studio/audit.html), inspect real public holdouts and project records, compare supplier prices and export a native Excel review BOM. |
 
 ## Decision boundaries
 

@@ -4,6 +4,9 @@ export function doorMark(value) {
   const label = String(value ?? "").trim().toUpperCase();
   return markPattern.test(label) ? label : null;
 }
+// A compressed IFC GlobalId is case-sensitive. Authoring names can repeat within a floor.
+export const isIfcMark = value => typeof value === "string" && /^IFC:[0-3][0-9A-Za-z_$]{21}$/.test(value);
+export const intakeMark = value => isIfcMark(value) ? value : doorMark(value);
 export const checkedFields = ["fire", "acoustic", "width", "height", "finish", "evidence"];
 export const optionalFields = ["smoke","wallThickness","supplyScope","glazing","visionPanel","hardwareSet","handing","requestedDelivery"];
 export const fieldTitles = {mark:"Door mark",location:"Location",quantity:"Quantity",fire:"Fire rating",acoustic:"Acoustic rating",
@@ -107,6 +110,11 @@ export function reconcile({context,sources,drawing,current,previous,specificatio
     }
     if (row.previousSchedule.length > 1) flag("duplicate-baseline","Multiple baseline rows use this opening key.");
     if (row.drawing.some(item=>item.method==="OCR")) flag("unverified-ocr","OCR label needs human verification against the source scan.");
+    for (const evidence of row.drawing) {
+      for (const topic of evidence.coordination ?? []) {
+        flag("coordination-topic","BCF review (" + topic.status + "): " + topic.title + ". Check the selected component before specification.");
+      }
+    }
     const scheduled = row.schedule[0]?.values, specified = row.specification[0]?.values;
     if (row.schedule.length === 1) {
       for (const [field, cell] of Object.entries(scheduled)) {

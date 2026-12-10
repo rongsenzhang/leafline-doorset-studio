@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Door recognition benchmark · Leafline</title>
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="public-geometry.css">
+</head>
+<body>
+<a class="skip" href="#cad">Skip to CAD results</a>
+<header class="topbar"><div class="wrap mast"><a class="brand" href="index.html"><img width="34" height="34" src="assets/mark.svg" alt="">Leafline</a>
+<nav aria-label="Main navigation"><a href="audit.html">Architecture audit</a><a href="evidence.html">Drawing evidence</a></nav></div></header>
+<main class="wrap dossier geometry">
+<header class="dossier-head"><p class="eyebrow"><i></i> Public benchmark</p><h1>Can geometry identify a door?</h1>
+<p>On 3,283 held-out CAD crops, a fitted vector model found 8,391 of 14,607 annotated doors with the correct type. Compare its misses and false alarms with a quarter-arc rule and a convolutional detector trained on whole-crop pixels. A separate Swiss experiment starts with known opening polygons.</p>
+<nav class="subnav" aria-label="Benchmark sections"><a href="#cad">CAD door detection</a><a href="#raster">Raster detector</a><a href="#swiss">Opening classification</a><a href="#sources">Sources and reuse</a></nav></header>
+<section id="cad"><p class="eyebrow">FloorPlanCAD · vector drawings</p><h2>Find the symbol and identify its type.</h2>
+<p>The detector sees lines and arcs with the drawing’s labels hidden. A prediction counts once if its type matches and its bounding box overlaps the annotated box by at least 50% intersection over union.</p>
+<div class="split"><div>
+<label for="cad-method">Detection method</label><select id="cad-method" disabled><option value="fitted">Fitted geometry model</option><option value="baseline">Quarter-arc baseline</option></select>
+<label for="cad-class">Door type</label><select id="cad-class" disabled><option value="all">All six types</option><option value="single">Single</option><option value="double">Double</option><option value="sliding">Sliding</option><option value="folding">Folding</option><option value="revolving">Revolving</option><option value="rolling">Rolling</option></select>
+<p id="cad-method-note"></p></div>
+<div class="paper" aria-live="polite" aria-atomic="true"><h3 id="cad-heading">Held-out detection results</h3><div class="geo-metrics" id="cad-metrics"></div><p id="cad-counts"></p><p id="cad-hard"></p></div></div>
+<p class="source-note" id="cad-negative"></p>
+<details><summary>Inspect the split and exclusions</summary><label for="cad-split">Evaluation stage</label>
+<select id="cad-split" disabled><option value="test">Held-out test</option><option value="calibration">Threshold selection</option><option value="fit">Model fitting</option></select>
+<p id="cad-cohort" role="status"></p><p>Train and test archives share filename prefixes. The fitting and threshold-selection pools exclude every prefix that appears in the test archive. Sorted geometric signatures remove repeated copies, contradictory copies and test geometry already seen in development. Related or overlapping crops may survive these filters. A filename prefix is only a proxy for the source drawing.</p>
+<p id="cad-interval"></p></details></section>
+<section id="raster"><p class="eyebrow">FloorPlanCAD · raster images</p><h2>Detect doors from the pixels alone.</h2>
+<p>Each complete drawing crop is rendered as a 144 × 144 grayscale image after stripping colours, layer names, instance IDs and semantic labels. A small convolutional network starts from random weights. Six heatmaps predict door centres, with one bounding box per grid cell.</p>
+<div class="split"><div>
+<label for="raster-class">Raster door type</label><select id="raster-class" disabled><option value="all">All six types</option><option value="single">Single</option><option value="double">Double</option><option value="sliding">Sliding</option><option value="folding">Folding</option><option value="revolving">Revolving</option><option value="rolling">Rolling</option></select>
+<p id="raster-protocol"></p></div>
+<div class="paper" aria-live="polite" aria-atomic="true"><h3 id="raster-heading">Held-out raster results</h3><div class="geo-metrics" id="raster-metrics"></div><p id="raster-counts"></p><p id="raster-hard"></p></div></div>
+<p class="source-note" id="raster-negative"></p>
+<details><summary>Inspect calibration thresholds</summary>
+<p>The score threshold was chosen by micro F1 on the calibration crops, then frozen before testing. The controls below show the original calibration measurements.</p>
+<label for="raster-threshold">Calibration score threshold</label><select id="raster-threshold" disabled></select>
+<p id="raster-calibration" role="status"></p></details>
+<p>This run measures a small, randomly initialised detector on public CAD crops. A pretrained-model fine-tuning experiment and a validation on UK enquiry packs would each need their own evaluation.</p>
+<div class="subnav"><a href="data/public-geometry/raster.json">Raster results JSON</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/v2.5.0/research/public_raster">Reproduce the raster experiment</a></div>
+<p id="raster-status" role="status"></p></section>
+<section id="swiss"><p class="eyebrow">Swiss Dwellings v3 · opening polygons</p><h2>Classify an opening from its outline.</h2>
+<p>Here the opening is already located. Length, thickness and the fraction of its bounding rectangle filled by the polygon are used to predict its subtype. Every opening from one site belongs to the same split.</p>
+<div class="split"><div>
+<label for="swiss-method">Classification method</label><select id="swiss-method" disabled><option value="geometryModel">Fitted polygon model</option><option value="baseline">Training-set majority baseline</option></select>
+<label for="swiss-class">Source-labelled subtype</label><select id="swiss-class" disabled><option value="DOOR">Ordinary door</option><option value="ENTRANCE_DOOR">Entrance door</option><option value="WINDOW">Window</option></select>
+<p id="swiss-cohort"></p></div>
+<div class="paper" aria-live="polite" aria-atomic="true"><h3 id="swiss-heading">Subtype predictions</h3><div id="swiss-predictions"></div><p id="swiss-all"></p></div></div>
+<p>Swiss residential geometry and CAD crop scores cannot establish recognition on UK enquiry packs. Wall construction, fire-compartment boundaries, certified ratings and production suitability require further evidence.</p>
+</section>
+<section id="sources"><h2>Sources and reuse</h2>
+<p>Zhiwen Fan and colleagues publish FloorPlanCAD annotations under CC BY-NC 4.0. The original owners retain rights in their drawings. The benchmark uses locally obtained author-distributed CADTransformer vectors and publishes aggregate measurements. Commercial development needs rights appropriate to its intended use. <a href="https://floorplancad.github.io/#license">Publisher’s terms</a> · <a href="https://github.com/VITA-Group/CADTransformer/tree/4cf93756642244e4cea35d99912b2d09b20f7387">Author distribution</a></p>
+<p>Matthias Standfest and colleagues at Archilyse AG publish Swiss Dwellings v3 under CC BY 4.0. Leafline derived shape measurements, fitted a classifier and aggregated its results by subtype. <a href="https://zenodo.org/records/7788422">Dataset and credit</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Licence</a></p>
+<nav class="subnav" aria-label="Results and reproduction"><a href="data/public-geometry/cad.json">CAD results JSON</a><a href="data/public-geometry/swiss.json">Swiss results JSON</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/v2.5.0/research/public_geometry">Reproduce the vector and polygon tests</a><a href="swiss-catalogue.html">Browse all Swiss floors</a></nav></section>
+<p id="geo-status" role="status"></p><noscript><p>The linked JSON files contain the benchmark results.</p></noscript></main>
+<script type="module" src="public-geometry.mjs"></script></body></html>
