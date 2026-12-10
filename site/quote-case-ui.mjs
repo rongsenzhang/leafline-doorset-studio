@@ -140,6 +140,7 @@ function handoverPanel(state, resetPrompt) {
   return `<section class="qc-panel qc-handover" aria-labelledby="qc-handover-title">
     <h2 id="qc-handover-title" tabindex="-1">Handover and downloads</h2>
     <p class="qc-intro">Take the current case state with you. The budget is an internal estimate and technical approval is outstanding.</p>
+    <p><a class="opening-shortcut" href="handover.html#worked-D02-${state.step}">Open this revision in team handover →</a></p>
     <div class="qc-exports">${[
       ["rfi","Download RFI","CSV · Clarification and customer response"],
       ["budget","Download budget","CSV · Included and held lines"],

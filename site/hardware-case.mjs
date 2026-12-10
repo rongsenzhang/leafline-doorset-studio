@@ -1,6 +1,16 @@
 const source = "https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1";
 const maxima = { width: 1100, weight: 80 };
 const example = { widthBasis: "leaf", widthMm: 1150, weightKg: 86 };
+const hardwareKey = "leafline.d05.measurements.v1";
+export function readHardwareInputs() {
+  try {
+    const input = JSON.parse(sessionStorage.getItem(hardwareKey));
+    if (input && ["leaf","opening","frame","unknown"].includes(input.widthBasis) &&
+        [input.widthMm,input.weightKg].every(v => typeof v === "string" && v.length <= 48))
+      return {widthBasis:input.widthBasis,widthMm:input.widthMm,weightKg:input.weightKg};
+  } catch { /* Session storage can be unavailable in a private browser. */ }
+  return {...example};
+}
 const numberFormat = new Intl.NumberFormat("en-GB", { maximumSignificantDigits: 16 });
 
 function measurement(raw, limit) {
@@ -92,10 +102,10 @@ export function mountHardwareCase(root) {
           </label>
           <div class="hardware-measurements">
             <label class="hardware-field">Recorded width (mm)
-              <input type="text" inputmode="decimal" autocomplete="off" data-width-mm aria-describedby="hardware-width-note">
+          <input type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-width-mm aria-describedby="hardware-width-note">
             </label>
             <label class="hardware-field">Leaf weight (kg)
-              <input type="text" inputmode="decimal" autocomplete="off" data-weight-kg aria-describedby="hardware-weight-note">
+          <input type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-weight-kg aria-describedby="hardware-weight-note">
             </label>
           </div>
           <button type="button" class="button secondary" data-hardware-reset>Reset D05 example</button>
@@ -105,6 +115,8 @@ export function mountHardwareCase(root) {
           <h2 id="hardware-result-title"></h2>
           <dl class="hardware-readings"></dl>
           <p class="hardware-action"></p>
+          <a class="opening-shortcut" data-team-link href="handover.html#hardware-D05">Open these measurements in team handover →</a>
+          <small data-storage-note hidden>Allow tab storage to transfer these measurements.</small>
           <span class="hardware-announcement" role="status" aria-atomic="true"></span>
         </section>
       </div>
@@ -126,7 +138,13 @@ export function mountHardwareCase(root) {
   const announcement = root.querySelector(".hardware-announcement");
 
   function render() {
-    const result = evaluateHardwareCase({ widthBasis: basis.value, widthMm: width.value, weightKg: weight.value });
+    const inputs = { widthBasis: basis.value, widthMm: width.value, weightKg: weight.value };
+    const result = evaluateHardwareCase(inputs);
+    let saved = true;
+    try { sessionStorage.setItem(hardwareKey, JSON.stringify(inputs)); }
+    catch { saved = false; }
+    root.querySelector("[data-team-link]").hidden = !saved;
+    root.querySelector("[data-storage-note]").hidden = saved;
     const outcome = outcomes[result.status];
     panel.dataset.outcome = result.status;
     heading.textContent = outcome.title;
@@ -153,15 +171,15 @@ export function mountHardwareCase(root) {
     }
     announcement.textContent = summary.join(". ") + ".";
   }
-  function reset() {
-    basis.value = example.widthBasis;
-    width.value = String(example.widthMm);
-    weight.value = String(example.weightKg);
+  function setMeasurements(input) {
+    basis.value = input.widthBasis;
+    width.value = String(input.widthMm);
+    weight.value = String(input.weightKg);
     render();
   }
   basis.addEventListener("change", render);
   width.addEventListener("input", render);
   weight.addEventListener("input", render);
-  root.querySelector("[data-hardware-reset]").addEventListener("click", reset);
-  reset();
+  root.querySelector("[data-hardware-reset]").addEventListener("click", () => setMeasurements(example));
+  setMeasurements(readHardwareInputs());
 }

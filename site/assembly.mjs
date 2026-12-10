@@ -284,7 +284,9 @@ function editor(article, opening) {
   const announcement = el("span", undefined, "ar-sr");
   announcement.setAttribute("role", "status");
   announcement.setAttribute("aria-atomic", "true");
-  ledger.append(cap, heading, summary, items, announcement);
+  const handover = el("a", "Open " + opening + " handover →", "button secondary ar-handover");
+  handover.href = "handover.html#assembly-" + opening;
+  ledger.append(cap, heading, summary, items, handover, announcement);
   layout.append(form,ledger);
   target.replaceChildren(layout);
   article.querySelector(".ar-static").hidden = true;

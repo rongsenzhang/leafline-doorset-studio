@@ -91,7 +91,7 @@ export async function readPdf(bytes,context) {
         const style = content.styles[item.fontName] ?? {};
         const top = Number.isFinite(style.ascent) ? style.ascent : 0.85;
         const bottom = Number.isFinite(style.descent) ? style.descent : -0.2;
-        const w = item.width * viewport.scale;
+        const w = item.width * Math.hypot(viewport.transform[0],viewport.transform[1]);
         const corners = [top,bottom].flatMap(v=>[0,w].map(u=>[ox+c*v+a/advance*u,oy+d*v+b/advance*u]));
         const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
         const x=Math.min(...xs), y=Math.min(...ys);

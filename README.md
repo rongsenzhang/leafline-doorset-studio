@@ -12,6 +12,10 @@ Use [Intake](https://rongsenzhang.github.io/leafline-doorset-studio/intake.html)
 
 Open the [assembly reviews](https://rongsenzhang.github.io/leafline-doorset-studio/assembly.html) for D03 acoustics, D08 FD90 hardware and D11 installation scope. Each exercise links to its public sources and records the question that needs an accountable technical decision. The [dated source register](https://rongsenzhang.github.io/leafline-doorset-studio/register.html) distinguishes certificate listings, individual report references and controlled project evidence.
 
+## Cross-team handover
+
+Open [Team handover](https://rongsenzhang.github.io/leafline-doorset-studio/handover.html) from a worked D02 revision, a D05 check, an assembly finding or a reconciled intake. Choose Estimating, Technical or Commercial, save a decision and record why it changed. Download the estimator/RFI draft, a review-only BOM in JSON or CSV, or a traceability record with eight unassessed installation questions. A locally generated QR carries an anonymous opening locator. A second browser needs the matching traceability file to display that opening and its history.
+
 ## Public data and assisted review
 
 The [full Swiss floor catalogue](https://rongsenzhang.github.io/leafline-doorset-studio/swiss-catalogue.html) indexes all 13,905 floor keys in the v3 geometry table. It includes 346,079 ordinary-door and 108,776 entrance-door records. A [local SQLite importer](research/swiss_dwellings/full-database.md) also preserves every original field from all four published CSV tables, including simulations and location ratings.
@@ -91,7 +95,7 @@ python3 research/handover.py import leafline-handover.json --db leafline.sqlite
 python3 research/handover.py issues --db leafline.sqlite
 ```
 
-The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.2.0) live in this repository.
+The [vision study](vision/README.md) describes image limits, scale and matching. The [Python and SQL guide](research/README.md) explains model fitting, archived snapshots and queries. GitHub Pages serves the site directory. The optional API runs on Cloudflare Workers. Research files, originals and [the release](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.3.0) live in this repository.
 
 ## Research and implementation notes
 

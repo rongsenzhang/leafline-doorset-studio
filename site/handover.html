@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202121">
+  <title>Team handover · Leafline</title>
+  <meta name="description" content="Inspect a traceable internal estimating, technical and commercial handover.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="handover.css">
+</head><body>
+  <a class="skip" href="#review">Skip to team handover</a>
+  <header class="topbar"><div class="wrap mast"><a class="brand" href="index.html" aria-label="Leafline home"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Leafline</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#workspace">Workspace</a><a href="intake.html">Document intake</a><a href="assembly.html">Assembly review</a></nav>
+    <a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a></div></header>
+  <main class="wrap transfer">
+    <header class="transfer-intro"><p class="eyebrow"><i></i> Commercial operations</p><h1>Team handover.</h1>
+      <p>Trace an opening from source evidence to the estimator’s budget, technical questions and handover record.</p></header>
+    <section class="transfer-input" aria-labelledby="input-title">
+      <h2 id="input-title">Choose a handover</h2>
+      <div class="transfer-formline"><label>Example<select id="example"><option value="worked">West Wing · D02 repriced budget</option><option value="D03">D03 · acoustic evidence</option><option value="D05">D05 · closer limits</option><option value="D08">D08 · core and hardware</option><option value="D11">D11 · installation conditions</option></select></label>
+        <button type="button" id="load-example">Open example</button>
+        <label>Or choose a JSON export<input type="file" id="import-file" accept=".json,application/json"></label></div>
+      <p class="help">Accepts a worked D02 handover, document intake export or a saved traceability pack. Files and decisions are saved in this browser. Export a traceability pack to transfer the record.</p>
+      <div id="saved-chooser" class="transfer-formline" hidden><label>Saved on this device<select id="saved-record"></select></label><button type="button" id="open-saved">Reopen saved handover</button><button type="button" id="remove-saved">Remove saved copy</button></div>
+      <p id="action-status" role="status">Opening the handover…</p>
+    </section>
+    <noscript><p>Enable JavaScript to inspect decisions and export records. <a href="sample/v2/budget-policy.txt">Read the worked case budget policy</a>.</p></noscript>
+    <section id="review" hidden>
+      <div class="transfer-heading"><div><p class="eyebrow">Active record</p><h2 id="record-title"></h2><p id="record-scope"></p></div><div id="record-revision"></div></div>
+      <div class="transfer-tabs" role="group" aria-label="Role lens"></div>
+      <article id="role-body" aria-live="polite"></article>
+      <div class="transfer-detail"><article>
+        <h3>Opening evidence</h3><label>Opening<select id="line"></select></label>
+        <div id="line-evidence"></div>
+      </article><article>
+        <h3>Record a team decision</h3><form id="decision-form">
+          <label>Applies to<select id="target"><option value="opening">Selected opening</option><option value="case">Whole handover</option></select></label>
+          <p id="current-decision" class="help"></p>
+          <label>New decision<select id="decision"></select></label>
+          <label>Reason code<select id="reason-code"></select></label>
+          <label>Reason<textarea id="reason" required maxlength="1000" rows="3"></textarea></label>
+          <button class="button main" type="submit">Save decision</button>
+        </form></article></div>
+      <section class="transfer-block"><h3>Decision history</h3><p class="help">Each change records the previous decision, role, reason, time and source fingerprint. Source findings remain attached to the opening.</p><ol id="decisions"></ol></section>
+      <section class="transfer-block"><h3>Opening trace label</h3><p class="help">The QR contains the public locator and a DEMO ID. A second device needs the corresponding traceability file to open the evidence.</p>
+        <img id="qr-image" alt="Demonstration opening trace label"><p><a id="trace-link">Open this opening locator</a></p>
+        <button type="button" id="qr-download">Download printable label</button></section>
+      <section class="transfer-block"><h3>Team exports</h3><div class="transfer-downloads">
+        <article><h4>Estimator budget and RFIs</h4><p>Line values, exclusions, customer clarifications and internal follow-up questions.</p><button data-export="estimator">Download estimator JSON</button></article>
+        <article><h4>Production review BOM</h4><p>Review categories, source evidence and unresolved component requirements. Manufacturing sizes and SKUs require verification.</p><button data-export="bom-csv">Download BOM CSV</button><button data-export="bom-json">Download BOM JSON</button><p><a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/v2.3.0/research/bom-staging.md">Verify a BOM in SQLite ↗</a></p></article>
+        <article><h4>Traceability pack</h4><p>Original evidence, DEMO trace IDs, decision history and eight unassessed installation checks. Reopen this file to continue a review.</p><button data-export="trace">Download traceability JSON</button></article>
+      </div></section>
+    </section>
+  </main><script type="module" src="handover-ui.mjs"></script>
+</body></html>

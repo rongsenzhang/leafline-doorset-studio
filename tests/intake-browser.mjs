@@ -71,18 +71,23 @@ try {
       await page.locator("#current-sheet").selectOption("Change AA");await page.locator("#baseline-sheet").selectOption("Tender 07");
       const uploaded=await exported(page);
       assert.equal(uploaded.sources.length,4);
+      assert.equal(await page.locator("#scope").innerText(),"Rook · 2 levels · PDF");
       assert.equal(uploaded.sources[0].sha256,createHash("sha256").update(await readFile(join(tmp,"rook.pdf"))).digest("hex"));
       assert.equal(uploaded.records.length,3);assert.equal(uploaded.packIssues[0].code,"unassigned-spec-line");
       const lower=uploaded.records.find(r=>r.key.level==="Lower"&&r.key.mark==="D07"),upper=uploaded.records.find(r=>r.key.level==="Upper");
       assert.equal(lower.key.project,"Rook");assert.equal(lower.drawing.length,2);assert(lower.issues.some(i=>i.code==="duplicate-drawing"));
       assert(lower.issues.some(i=>i.code==="missing-field" && i.field==="supplyScope"));
       assert.equal(upper.status,"aligned");assert.equal(upper.drawing[0].page,2);assert.equal(upper.schedule[0].values.fire.cell,"E3");
+      assert.equal(upper.drawing[0].pageWidth,640);
+      assert(Math.abs(upper.drawing[0].width/lower.drawing[0].width-2)<0.001,"PDF UserUnit must scale label widths");
       assert.equal(upper.schedule[0].values.wallThickness.headerUnit,"cm");assert.equal(upper.specification[0].values.wallThickness,"0.1 m");
       assert.equal(upper.schedule[0].values.requestedDelivery.excelDateSystem,"1900");
       assert.equal(upper.schedule[0].values.requestedDelivery.cell,"R3");assert.equal(upper.specification[0].values.requestedDelivery,"18/02/2027");
       assert.equal(upper.previousSchedule[0].sourceId,"previous");assert.equal(upper.changes[0].to,"FD60S");
       assert(uploaded.records.find(r=>r.key.mark==="D08").issues.some(i=>i.code==="missing-schedule"));
       assert.equal(await page.evaluate(()=>sessionStorage.getItem("leafline:pending-intake:v2.3")),null);
+      await page.getByRole("button",{name:"Open in handover"}).click();
+      await page.waitForURL("**/handover.html#intake");
     }
     assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
     console.log("PASS",engine,width,"actual vector PDF / OOXML revisions / source receipts / evidence export");

@@ -14,13 +14,14 @@ def make_pdf(filename):
     obj("<< /Type /Catalog /Pages 2 0 R >>")
     obj("<< /Type /Pages /Count 2 /Kids [3 0 R 5 0 R] >>")
     for i, (level, marks) in enumerate([("Lower", ["D07", "D07", "D08"]), ("Upper", ["D07"])]):
-        obj(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 240] /Resources << /Font << /F1 7 0 R >> >> /Contents {4+2*i} 0 R >>")
+        user_unit="/UserUnit 2 " if i else ""
+        obj(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 240] {user_unit}/Resources << /Font << /F1 7 0 R >> >> /Contents {4+2*i} 0 R >>")
         content = "BT /F1 13 Tf\n" + "".join(
             f"1 0 0 1 32 {208-25*j} Tm ({label}) Tj\n"
             for j,label in enumerate(["Project: Rook","Level: "+level,*marks])) + "ET\n"
         obj(f"<< /Length {len(content)} >>\nstream\n{content}endstream")
     obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
-    result=bytearray(b"%PDF-1.4\n"); offsets=[0]
+    result=bytearray(b"%PDF-1.6\n"); offsets=[0]
     for i, blob in enumerate(objects,1):
         offsets.append(len(result)); result.extend(str(i).encode()+b" 0 obj\n"+blob+b"\nendobj\n")
     start=len(result)

@@ -4,7 +4,7 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="intake.css">
 </head><body><a class="skip" href="#pack">Skip to drawing pack</a>
 <header class="topbar"><div class="wrap mast"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Leafline</a>
-<nav aria-label="Main navigation"><a href="index.html#case-D02">Cases</a><a href="intake.html" aria-current="page">Intake</a><a href="assembly.html">Evidence</a><a href="evidence.html">Public data</a></nav>
+<nav aria-label="Main navigation"><a href="index.html#case-D02">Cases</a><a href="intake.html" aria-current="page">Intake</a><a href="handover.html">Handover</a><a href="evidence.html">Public data</a></nav>
 <a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a></div></header>
 <main class="wrap it-main">
 <header class="it-header"><p class="eyebrow"><i></i> Drawing and schedule intake</p><h1>Match the enquiry pack.</h1>
@@ -21,7 +21,7 @@
 <label>Current Excel workbook<input name="workbook" id="workbook-file" type="file" accept=".xlsx" required></label>
 <label>Earlier workbook (optional)<input name="baseline" id="baseline-file" type="file" accept=".xlsx"></label>
 <label>Opening specification TXT<input name="specification" id="spec-file" type="file" accept=".txt" required></label></div>
-<p class="it-muted">Default project and level apply to unlabelled records. Explicit Project and Level fields override them. Files are read on this device.</p>
+<p class="it-muted">Default project and level apply to unlabelled records. Explicit Project and Level fields override them. Files are read on this device. Only use the handover button to transfer the evidence to another page in this tab.</p>
 <button type="submit" class="button secondary">Read local files</button></form></details>
 <details class="it-help"><summary>Supported file contents and limits</summary><ul>
 <li>Vector PDF up to 16 MiB and 20 pages. The reader locates standalone text marks such as D02 or DR-12. A drawn swing without a text label needs manual review.</li>
@@ -39,6 +39,6 @@
 <div class="it-examine"><div><label for="mark-select">Opening register</label><select id="mark-select"></select><div id="record"></div></div>
 <div><div id="plan-panel"></div><div id="locator-panel"></div></div></div>
 <div class="it-out"><button class="button secondary" id="save-intake" type="button">Download evidence JSON ↓</button>
-</div>
+<button class="button main" id="open-handover" type="button">Open in handover →</button></div>
 <p class="it-muted">Alignment checks agreement among the supplied source fields. Pricing and technical release require separate decisions.</p></div>
 </section></main><script type="module" src="intake.mjs"></script></body></html>

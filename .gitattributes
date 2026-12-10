@@ -3,3 +3,4 @@
 *.dxf binary
 site/sample/drawings/* -text
 site/intake-vendor/** -whitespace
+site/handover-vendor/** -whitespace

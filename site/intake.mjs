@@ -95,7 +95,9 @@ function calculate() {
     report=reconcile({context:pack.context,sources:pack.sources,drawing:pack.drawing.records,current:current.records,previous:base.records,
       specification:pack.specification.records,revision:{current:name,baseline:old||null},issues,drawingPages:pack.drawing.pages??[]});
     const held=report.records.filter(r=>r.status==="held").length;
-    get("scope").textContent=pack.context.project+" · "+pack.context.level+" · "+pack.drawing.format;
+    const projects=[...new Set(report.records.map(r=>r.key.project))],levels=[...new Set(report.records.map(r=>r.key.level))];
+    get("scope").textContent=[projects.length===1 ? projects[0] : projects.length+" projects",
+      levels.length===1 ? levels[0] : levels.length+" levels",pack.drawing.format].join(" · ");
     get("intake-totals").innerHTML=[[report.records.length,"opening keys"],[report.records.length-held,"aligned"],[held,"held"],
       [report.records.filter(r=>r.changes.length).length,"changed since baseline"]].map(([n,label])=>'<div><strong>'+n+'</strong><span>'+label+'</span></div>').join("");
     get("pack-issues").innerHTML=issues.length ? '<div class="it-pack-issues"><strong>Pack review items ('+issues.length+')</strong><ul>'+
@@ -206,4 +208,9 @@ get("baseline-sheet").onchange=calculate; get("mark-select").onchange=showRecord
 get("save-intake").onclick=()=>{
   if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"}));
   const link=document.createElement("a");link.href=url;link.download="leafline-intake-evidence.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+get("open-handover").onclick=()=>{
+  if(!report)return;
+  try{sessionStorage.setItem("leafline:pending-intake:v2.3",JSON.stringify(report));location.assign("handover.html#intake");}
+  catch{say("This browser could not transfer the evidence. Download the JSON and open it in Handover.");}
 };
