@@ -1,2 +1,5 @@
 *.pdf binary
 *.xlsx binary
+*.dxf binary
+site/sample/drawings/* -text
+site/intake-vendor/** -whitespace

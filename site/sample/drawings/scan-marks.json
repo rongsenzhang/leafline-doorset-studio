@@ -1,0 +1,65 @@
+{
+  "schema": "leafline.drawing-marks.v1",
+  "source": {
+    "name": "west-wing-label-scan.png",
+    "sha256": "fe6bef507a4938148f6a3b7da2fdcefedfc98f45c997e76a3f918ad952b00cb6",
+    "format": "OCR"
+  },
+  "marks": [
+    {
+      "mark": "D01",
+      "level": "Ground floor",
+      "page": 1,
+      "locator": "OCR page 1, pixel box (129, 105, 100, 50), reader score 0.999",
+      "x": 129.0,
+      "y": 105.0,
+      "width": 100.0,
+      "height": 50.0,
+      "pageWidth": 1670,
+      "pageHeight": 620,
+      "project": "West Wing"
+    },
+    {
+      "mark": "D03",
+      "level": "Ground floor",
+      "page": 1,
+      "locator": "OCR page 1, pixel box (998, 104, 105, 52), reader score 0.997",
+      "x": 998.0,
+      "y": 104.0,
+      "width": 105.0,
+      "height": 52.0,
+      "pageWidth": 1670,
+      "pageHeight": 620,
+      "project": "West Wing"
+    },
+    {
+      "mark": "D02",
+      "level": "Ground floor",
+      "page": 1,
+      "locator": "OCR page 1, pixel box (529, 234, 104, 51), reader score 0.997",
+      "x": 529.0,
+      "y": 234.0,
+      "width": 104.0,
+      "height": 51.0,
+      "pageWidth": 1670,
+      "pageHeight": 620,
+      "project": "West Wing"
+    },
+    {
+      "mark": "D04",
+      "level": "Ground floor",
+      "page": 1,
+      "locator": "OCR page 1, pixel box (1440, 236, 95, 49), reader score 0.997",
+      "x": 1440.0,
+      "y": 236.0,
+      "width": 95.0,
+      "height": 49.0,
+      "pageWidth": 1670,
+      "pageHeight": 620,
+      "project": "West Wing"
+    }
+  ],
+  "warnings": [
+    "OCR suggests standalone printed door tags. Check each tag against the scan and review missed marks."
+  ]
+}

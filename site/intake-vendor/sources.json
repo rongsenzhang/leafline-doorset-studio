@@ -1,0 +1,25 @@
+[
+  {
+    "name": "pdfjs-dist",
+    "version": "6.5.438",
+    "license": "Apache-2.0",
+    "archive": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+    "integrity": "sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==",
+    "files": {
+      "legacy/build/pdf.min.mjs": "pdf.mjs",
+      "legacy/build/pdf.worker.min.mjs": "pdf.worker.mjs",
+      "LICENSE": "PDFJS-LICENSE.txt"
+    }
+  },
+  {
+    "name": "fflate",
+    "version": "0.8.4",
+    "license": "MIT",
+    "archive": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz",
+    "integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
+    "files": {
+      "esm/browser.js": "fflate.mjs",
+      "LICENSE": "FFLATE-LICENSE.txt"
+    }
+  }
+]

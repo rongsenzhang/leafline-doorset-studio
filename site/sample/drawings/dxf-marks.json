@@ -1,0 +1,41 @@
+{
+  "schema": "leafline.drawing-marks.v1",
+  "source": {
+    "name": "west-wing.dxf",
+    "sha256": "c09162d166c198a29f1fd02275520a49d82d7bad7135aeafc38dd2f3fec3a78c",
+    "format": "DXF"
+  },
+  "marks": [
+    {
+      "mark": "D01",
+      "level": "Ground floor",
+      "entityId": "33",
+      "locator": "Modelspace / DOOR_MARKS / TEXT 33 / TEXT at (0, 450) drawing units",
+      "project": "West Wing"
+    },
+    {
+      "mark": "D02",
+      "level": "Ground floor",
+      "entityId": "36",
+      "locator": "Modelspace / DOOR_MARKS / TEXT 36 / TEXT at (2500, 450) drawing units",
+      "project": "West Wing"
+    },
+    {
+      "mark": "D03",
+      "level": "Ground floor",
+      "entityId": "39",
+      "locator": "Modelspace / DOOR_MARKS / TEXT 39 / TEXT at (5000, 450) drawing units",
+      "project": "West Wing"
+    },
+    {
+      "mark": "D04",
+      "level": "Ground floor",
+      "entityId": "3C",
+      "locator": "Modelspace / DOOR_MARKS / TEXT 3C / TEXT at (7500, 450) drawing units",
+      "project": "West Wing"
+    }
+  ],
+  "warnings": [
+    "DXF reads explicit door labels and block attributes on the selected modelspace layer."
+  ]
+}

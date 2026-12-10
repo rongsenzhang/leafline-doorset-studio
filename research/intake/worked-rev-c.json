@@ -1,0 +1,667 @@
+{
+  "schema": "leafline.intake.v1",
+  "project": "West Wing",
+  "level": "Ground floor",
+  "revision": {
+    "current": "Rev C",
+    "baseline": "Rev B"
+  },
+  "sources": [
+    {
+      "id": "drawing",
+      "kind": "drawing",
+      "name": "west-wing-w101.pdf",
+      "sha256": "7177856eec6e6372210d8d2db6a82c4788f9050c40e7931349a2f4d82edd776d"
+    },
+    {
+      "id": "current",
+      "kind": "schedule",
+      "name": "west-wing-schedules.xlsx",
+      "sha256": "8cc3e2e7f7cd8a3f3186f173f7a72b5c05b3d8f0d3293bc2926be6dc92ef1343"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "name": "specification.txt",
+      "sha256": "f0f99f4fda1d664ebabf2a3c685b1aebbe7f61a49784c09e7024399fd879e6df"
+    }
+  ],
+  "records": [
+    {
+      "key": {
+        "project": "West Wing",
+        "level": "Ground floor",
+        "mark": "D01"
+      },
+      "drawing": [
+        {
+          "sourceId": "drawing",
+          "page": 1,
+          "text": "D01",
+          "x": 253.83,
+          "y": 212.82,
+          "width": 18.340000000000003,
+          "height": 9.25,
+          "pageWidth": 920,
+          "pageHeight": 480,
+          "locator": "PDF page 1 · standalone text label",
+          "coordinateUnit": "PDF points at viewport scale 1",
+          "nearbyCurveCandidates": [
+            {
+              "operator": 62,
+              "x": 247,
+              "y": 169,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 15.44
+            },
+            {
+              "operator": 122,
+              "x": 254,
+              "y": 256,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 38.56
+            }
+          ]
+        }
+      ],
+      "schedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev C",
+          "row": 6,
+          "values": {
+            "mark": {
+              "cell": "A6",
+              "value": "D01"
+            },
+            "location": {
+              "cell": "B6",
+              "value": "Meeting room"
+            },
+            "quantity": {
+              "cell": "C6",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D6",
+              "value": "926"
+            },
+            "height": {
+              "cell": "E6",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F6",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G6",
+              "value": "32"
+            },
+            "finish": {
+              "cell": "H6",
+              "value": "Oak veneer"
+            },
+            "evidence": {
+              "cell": "I6",
+              "value": "TRAIN-E01"
+            }
+          }
+        }
+      ],
+      "previousSchedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev B",
+          "row": 6,
+          "values": {
+            "mark": {
+              "cell": "A6",
+              "value": "D01"
+            },
+            "location": {
+              "cell": "B6",
+              "value": "Meeting room"
+            },
+            "quantity": {
+              "cell": "C6",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D6",
+              "value": "926"
+            },
+            "height": {
+              "cell": "E6",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F6",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G6",
+              "value": "32"
+            },
+            "finish": {
+              "cell": "H6",
+              "value": "Oak veneer"
+            },
+            "evidence": {
+              "cell": "I6",
+              "value": "TRAIN-E01"
+            }
+          }
+        }
+      ],
+      "specification": [
+        {
+          "sourceId": "spec",
+          "line": 1,
+          "text": "D01: Fire FD30S; acoustic 32 dB; width 926 mm; height 2040 mm; finish Oak veneer; evidence TRAIN-E01.",
+          "values": {
+            "fire": "FD30S",
+            "acoustic": "32 dB",
+            "width": "926 mm",
+            "height": "2040 mm",
+            "finish": "Oak veneer",
+            "evidence": "TRAIN-E01"
+          },
+          "notes": []
+        }
+      ],
+      "issues": [],
+      "changes": [],
+      "status": "aligned"
+    },
+    {
+      "key": {
+        "project": "West Wing",
+        "level": "Ground floor",
+        "mark": "D02"
+      },
+      "drawing": [
+        {
+          "sourceId": "drawing",
+          "page": 1,
+          "text": "D02",
+          "x": 636.83,
+          "y": 212.82,
+          "width": 18.340000000000032,
+          "height": 9.25,
+          "pageWidth": 920,
+          "pageHeight": 480,
+          "locator": "PDF page 1 · standalone text label",
+          "coordinateUnit": "PDF points at viewport scale 1",
+          "nearbyCurveCandidates": [
+            {
+              "operator": 80,
+              "x": 629,
+              "y": 169,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 15.44
+            },
+            {
+              "operator": 140,
+              "x": 622,
+              "y": 256,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 38.56
+            }
+          ]
+        }
+      ],
+      "schedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev C",
+          "row": 7,
+          "values": {
+            "mark": {
+              "cell": "A7",
+              "value": "D02"
+            },
+            "location": {
+              "cell": "B7",
+              "value": "Consultation room"
+            },
+            "quantity": {
+              "cell": "C7",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D7",
+              "value": "926"
+            },
+            "height": {
+              "cell": "E7",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F7",
+              "value": "FD60S"
+            },
+            "acoustic": {
+              "cell": "G7",
+              "value": "35"
+            },
+            "finish": {
+              "cell": "H7",
+              "value": "Paint grade"
+            },
+            "evidence": {
+              "cell": "I7",
+              "value": "TRAIN-E02"
+            }
+          }
+        }
+      ],
+      "previousSchedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev B",
+          "row": 7,
+          "values": {
+            "mark": {
+              "cell": "A7",
+              "value": "D02"
+            },
+            "location": {
+              "cell": "B7",
+              "value": "Consultation room"
+            },
+            "quantity": {
+              "cell": "C7",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D7",
+              "value": "926"
+            },
+            "height": {
+              "cell": "E7",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F7",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G7",
+              "value": "35"
+            },
+            "finish": {
+              "cell": "H7",
+              "value": "Paint grade"
+            },
+            "evidence": {
+              "cell": "I7",
+              "value": "TRAIN-E02"
+            }
+          }
+        }
+      ],
+      "specification": [
+        {
+          "sourceId": "spec",
+          "line": 2,
+          "text": "D02: Fire FD60S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint grade; evidence TRAIN-E02.",
+          "values": {
+            "fire": "FD60S",
+            "acoustic": "35 dB",
+            "width": "926 mm",
+            "height": "2040 mm",
+            "finish": "Paint grade",
+            "evidence": "TRAIN-E02"
+          },
+          "notes": []
+        }
+      ],
+      "issues": [],
+      "changes": [
+        {
+          "field": "fire",
+          "from": "FD30S",
+          "to": "FD60S"
+        }
+      ],
+      "status": "aligned"
+    },
+    {
+      "key": {
+        "project": "West Wing",
+        "level": "Ground floor",
+        "mark": "D03"
+      },
+      "drawing": [
+        {
+          "sourceId": "drawing",
+          "page": 1,
+          "text": "D03",
+          "x": 261.83,
+          "y": 240.82,
+          "width": 18.339999999999975,
+          "height": 9.25,
+          "pageWidth": 920,
+          "pageHeight": 480,
+          "locator": "PDF page 1 · standalone text label",
+          "coordinateUnit": "PDF points at viewport scale 1",
+          "nearbyCurveCandidates": [
+            {
+              "operator": 122,
+              "x": 254,
+              "y": 256,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 10.56
+            },
+            {
+              "operator": 62,
+              "x": 247,
+              "y": 169,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 43.44
+            }
+          ]
+        }
+      ],
+      "schedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev C",
+          "row": 8,
+          "values": {
+            "mark": {
+              "cell": "A8",
+              "value": "D03"
+            },
+            "location": {
+              "cell": "B8",
+              "value": "Quiet room"
+            },
+            "quantity": {
+              "cell": "C8",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D8",
+              "value": "826"
+            },
+            "height": {
+              "cell": "E8",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F8",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G8",
+              "value": ""
+            },
+            "finish": {
+              "cell": "H8",
+              "value": "Ash veneer"
+            },
+            "evidence": {
+              "cell": "I8",
+              "value": ""
+            }
+          }
+        }
+      ],
+      "previousSchedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev B",
+          "row": 8,
+          "values": {
+            "mark": {
+              "cell": "A8",
+              "value": "D03"
+            },
+            "location": {
+              "cell": "B8",
+              "value": "Quiet room"
+            },
+            "quantity": {
+              "cell": "C8",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D8",
+              "value": "826"
+            },
+            "height": {
+              "cell": "E8",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F8",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G8",
+              "value": ""
+            },
+            "finish": {
+              "cell": "H8",
+              "value": "Ash veneer"
+            },
+            "evidence": {
+              "cell": "I8",
+              "value": ""
+            }
+          }
+        }
+      ],
+      "specification": [
+        {
+          "sourceId": "spec",
+          "line": 3,
+          "text": "D03: Fire FD30S; width 826 mm; height 2040 mm; finish Ash veneer.",
+          "values": {
+            "fire": "FD30S",
+            "width": "826 mm",
+            "height": "2040 mm",
+            "finish": "Ash veneer"
+          },
+          "notes": []
+        }
+      ],
+      "issues": [
+        {
+          "code": "missing-field",
+          "message": "Missing acoustic in the schedule or specification.",
+          "field": "acoustic"
+        },
+        {
+          "code": "missing-field",
+          "message": "Missing evidence in the schedule or specification.",
+          "field": "evidence"
+        }
+      ],
+      "changes": [],
+      "status": "held"
+    },
+    {
+      "key": {
+        "project": "West Wing",
+        "level": "Ground floor",
+        "mark": "D04"
+      },
+      "drawing": [
+        {
+          "sourceId": "drawing",
+          "page": 1,
+          "text": "D04",
+          "x": 628.83,
+          "y": 240.82,
+          "width": 18.340000000000032,
+          "height": 9.25,
+          "pageWidth": 920,
+          "pageHeight": 480,
+          "locator": "PDF page 1 · standalone text label",
+          "coordinateUnit": "PDF points at viewport scale 1",
+          "nearbyCurveCandidates": [
+            {
+              "operator": 140,
+              "x": 622,
+              "y": 256,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 10.56
+            },
+            {
+              "operator": 80,
+              "x": 629,
+              "y": 169,
+              "width": 33,
+              "height": 33,
+              "cubicCurves": 1,
+              "distancePoints": 43.44
+            }
+          ]
+        }
+      ],
+      "schedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev C",
+          "row": 9,
+          "values": {
+            "mark": {
+              "cell": "A9",
+              "value": "D04"
+            },
+            "location": {
+              "cell": "B9",
+              "value": "Store"
+            },
+            "quantity": {
+              "cell": "C9",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D9",
+              "value": "826"
+            },
+            "height": {
+              "cell": "E9",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F9",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G9",
+              "value": "30"
+            },
+            "finish": {
+              "cell": "H9",
+              "value": "Paint grade"
+            },
+            "evidence": {
+              "cell": "I9",
+              "value": "TRAIN-E04"
+            }
+          }
+        }
+      ],
+      "previousSchedule": [
+        {
+          "sourceId": "current",
+          "sheet": "Rev B",
+          "row": 9,
+          "values": {
+            "mark": {
+              "cell": "A9",
+              "value": "D04"
+            },
+            "location": {
+              "cell": "B9",
+              "value": "Store"
+            },
+            "quantity": {
+              "cell": "C9",
+              "value": "1"
+            },
+            "width": {
+              "cell": "D9",
+              "value": "826"
+            },
+            "height": {
+              "cell": "E9",
+              "value": "2040"
+            },
+            "fire": {
+              "cell": "F9",
+              "value": "FD30S"
+            },
+            "acoustic": {
+              "cell": "G9",
+              "value": "30"
+            },
+            "finish": {
+              "cell": "H9",
+              "value": "Paint grade"
+            },
+            "evidence": {
+              "cell": "I9",
+              "value": "TRAIN-E04"
+            }
+          }
+        }
+      ],
+      "specification": [
+        {
+          "sourceId": "spec",
+          "line": 4,
+          "text": "D04: Fire FD30S; acoustic 30 dB; width 826 mm; height 2040 mm; finish Paint grade; evidence TRAIN-E04.",
+          "values": {
+            "fire": "FD30S",
+            "acoustic": "30 dB",
+            "width": "826 mm",
+            "height": "2040 mm",
+            "finish": "Paint grade",
+            "evidence": "TRAIN-E04"
+          },
+          "notes": []
+        }
+      ],
+      "issues": [],
+      "changes": [],
+      "status": "aligned"
+    }
+  ],
+  "drawingPages": [
+    {
+      "page": 1,
+      "paths": 47,
+      "lines": 61,
+      "cubicCurves": 4,
+      "quadraticCurves": 0,
+      "skippedGroups": 0,
+      "coordinateUnit": "PDF viewport points",
+      "candidateLimitReached": false
+    }
+  ],
+  "packIssues": [],
+  "approval": {
+    "pricing": false,
+    "production": false
+  }
+}

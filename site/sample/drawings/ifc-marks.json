@@ -1,0 +1,39 @@
+{
+  "schema": "leafline.drawing-marks.v1",
+  "source": {
+    "name": "west-wing.ifc",
+    "sha256": "fff0fba036c36975d2b8e828e6a7531a96dd63f38a67af6d40ddd526830a2d10",
+    "format": "IFC"
+  },
+  "marks": [
+    {
+      "mark": "D01",
+      "level": "Ground floor",
+      "entityId": "0Mjf9dYavCZQUto$x$qn7z",
+      "locator": "IfcDoor #12 / Tag / storey Ground floor / GlobalId 0Mjf9dYavCZQUto$x$qn7z",
+      "project": "West Wing"
+    },
+    {
+      "mark": "D02",
+      "level": "Ground floor",
+      "entityId": "0dzaJ3jJPBdOs6_pRWMbLV",
+      "locator": "IfcDoor #14 / Tag / storey Ground floor / GlobalId 0dzaJ3jJPBdOs6_pRWMbLV",
+      "project": "West Wing"
+    },
+    {
+      "mark": "D03",
+      "level": "Ground floor",
+      "entityId": "0DfeOoD7z53vA76n9AaBKa",
+      "locator": "IfcDoor #15 / Tag / storey Ground floor / GlobalId 0DfeOoD7z53vA76n9AaBKa",
+      "project": "West Wing"
+    },
+    {
+      "mark": "D04",
+      "level": "Ground floor",
+      "entityId": "1VqoZK2Bf4WQgFnJeLz3jN",
+      "locator": "IfcDoor #16 / Tag / storey Ground floor / GlobalId 1VqoZK2Bf4WQgFnJeLz3jN",
+      "project": "West Wing"
+    }
+  ],
+  "warnings": []
+}

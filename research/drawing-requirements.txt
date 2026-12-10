@@ -1,0 +1,5 @@
+ezdxf==1.4.3
+ifcopenshell==0.8.4.post1
+rapidocr-onnxruntime==1.4.4
+pypdfium2==5.13.0
+Pillow==11.3.0
