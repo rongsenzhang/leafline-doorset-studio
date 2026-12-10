@@ -13,7 +13,7 @@
 <header class="dossier-head"><p class="eyebrow"><i></i> Drawing review · v2.6</p>
 <h1>Find the missed doors.</h1>
 <p>Sliding doors can appear as parallel tracks with no swing arc. Compare two detectors on the same 3,283 held-out drawing crops, then inspect the boxes an estimator would receive.</p>
-<nav class="subnav"><a href="#comparison">Compare the results</a><a href="#review">Review a drawing</a><a href="#fire">Trace fire evidence</a></nav></header>
+<nav class="subnav"><a href="sliding-doors.html">v2.7 follow-up →</a><a href="#comparison">Compare the results</a><a href="#review">Review a drawing</a><a href="#fire">Trace fire evidence</a></nav></header>
 <section id="comparison"><p class="eyebrow">FloorPlanCAD · paired holdout</p><h2>What did the extra detections cost?</h2>
 <label for="kind">Door type</label><select id="kind" disabled>
 <option value="sliding">Sliding doors</option><option value="all">All six door types</option><option value="single">Single swing</option><option value="double">Double swing</option><option value="folding">Folding</option><option value="revolving">Revolving</option><option value="rolling">Rolling</option></select>
@@ -33,10 +33,11 @@
 <p id="uncertainty"></p><p>FloorPlanCAD is distributed for non-commercial research under the publisher’s terms. The published benchmark contains aggregate measurements. Related crops can share drawing conventions. Generalisation to UK enquiry packs needs another project-held-out test.</p>
 <div class="subnav"><a href="data/door-recall-v26.json">Download benchmark JSON</a><a href="public-geometry.html">Earlier vector and raster models</a><a href="https://floorplancad.github.io/#license">Dataset and licence</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/v2.6.0/research/door_recall_v26">Detector and reproduction steps</a></div></details></section>
 <section id="review"><p class="eyebrow">Estimator’s review</p><h2>Check a detector receipt.</h2>
-<p>The example uses an original drawing and the detector’s recorded output. Select a proposal to inspect it, or record a door that the detector missed. Download the review to keep it before opening another receipt. <a href="sample/v26/reviewer-plan.intent.json">See the author’s opening key.</a></p>
+<p>The example uses an original drawing and the detector’s recorded output. Select a proposal to inspect it, or record a door that the detector missed. Download the review to keep it before opening another receipt. <a id="intent" href="sample/v26/reviewer-plan.intent.json">See the author’s opening key.</a></p>
 <div class="split"><div>
   <figure class="sheet"><svg id="sheet" viewBox="0 0 140 140" role="img" aria-label="Drawing and numbered detector proposals"></svg><figcaption id="drawing-label">Loading original drawing…</figcaption></figure>
   <button type="button" id="zoom" class="button lite" aria-pressed="false" disabled>Zoom to selected door</button>
+  <details id="author-key" hidden><summary>Show the author’s opening key on the drawing</summary><p>Dashed blue boxes are the author’s intended openings. The numbered red and green boxes are the detector’s proposals.</p><ul id="key-locations"></ul></details>
   <details><summary>Open a local detector receipt</summary><p>Run the linked Python detector on a vector crop, then select its JSON receipt. Attach the matching SVG to see the original linework. Files stay in this browser tab.</p>
   <label for="receipt">Observation receipt (.json)</label><input id="receipt" type="file" accept=".json,application/json">
   <label for="drawing">Matching source drawing (.svg)</label><input id="drawing" disabled type="file" accept=".svg,image/svg+xml">

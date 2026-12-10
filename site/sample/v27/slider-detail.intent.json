@@ -1,0 +1,49 @@
+{
+  "schema": "leafline.authored-plan-intent.v27",
+  "source": {
+    "sha256": "64ebfbbc7fcd06ceeef9e07fb7c35498bc9ebd9327c8c56a88506671da85ba76",
+    "viewBox": [
+      0,
+      0,
+      140,
+      80
+    ]
+  },
+  "purpose": "Original illustration of different sliding-door symbols, selected to demonstrate review after model freeze. Independent of the FloorPlanCAD evaluation.",
+  "coordinateSpace": "source-viewBox",
+  "openings": [
+    {
+      "id": "A",
+      "type": "sliding",
+      "box": [
+        24,
+        20.55,
+        42,
+        21.81
+      ],
+      "location": "North partition"
+    },
+    {
+      "id": "B",
+      "type": "sliding",
+      "box": [
+        80,
+        40,
+        92,
+        40.72
+      ],
+      "location": "East partition"
+    },
+    {
+      "id": "C",
+      "type": "sliding",
+      "box": [
+        41,
+        59,
+        53,
+        59.72
+      ],
+      "location": "South partition"
+    }
+  ]
+}

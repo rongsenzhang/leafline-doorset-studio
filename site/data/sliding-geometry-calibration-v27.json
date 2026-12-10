@@ -1,0 +1,291 @@
+{
+  "schema": "leafline.door-geometry-calibration.v27",
+  "splitSha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+  "modelSha256": {
+    "v26": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2",
+    "rescore": "e9c40e1e6c065634dccfc5c144512e611085f203caa5c28c39abf05703a42379",
+    "geometry": "f9167df2be9106511615c7595938936978986024cc190b66069f96c89e7c38de"
+  },
+  "partition": "calibration",
+  "crops": 134,
+  "doorNegativeCrops": 26,
+  "fit": {
+    "cases": 603,
+    "oldProposalMissing": 108,
+    "groups": 149,
+    "retained": 71
+  },
+  "oldProposalMissing": 29,
+  "nowWithRawProposal": 17,
+  "rawProposals": 3859,
+  "baseline": {
+    "threshold": 2.0,
+    "tp": 53,
+    "fp": 11,
+    "fn": 52,
+    "precision": 0.828125,
+    "f1": 0.6272189349112426,
+    "oldNoCandidateMatched": 0,
+    "extraFPOnDoorNegative": 0
+  },
+  "selected": {
+    "threshold": 0.96,
+    "tp": 71,
+    "fp": 15,
+    "fn": 34,
+    "precision": 0.8255813953488372,
+    "f1": 0.743455497382199,
+    "oldNoCandidateMatched": 16,
+    "extraFPOnDoorNegative": 0
+  },
+  "operatingPoints": [
+    {
+      "threshold": 0.65,
+      "tp": 72,
+      "fp": 1142,
+      "fn": 33,
+      "precision": 0.05930807248764415,
+      "f1": 0.10917361637604246,
+      "oldNoCandidateMatched": 17,
+      "extraFPOnDoorNegative": 29
+    },
+    {
+      "threshold": 0.7,
+      "tp": 71,
+      "fp": 1069,
+      "fn": 34,
+      "precision": 0.062280701754385964,
+      "f1": 0.1140562248995984,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 29
+    },
+    {
+      "threshold": 0.75,
+      "tp": 71,
+      "fp": 1063,
+      "fn": 34,
+      "precision": 0.06261022927689594,
+      "f1": 0.11460855528652139,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 29
+    },
+    {
+      "threshold": 0.8,
+      "tp": 71,
+      "fp": 1005,
+      "fn": 34,
+      "precision": 0.06598513011152417,
+      "f1": 0.12023708721422523,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 29
+    },
+    {
+      "threshold": 0.82,
+      "tp": 71,
+      "fp": 923,
+      "fn": 34,
+      "precision": 0.07142857142857142,
+      "f1": 0.1292083712465878,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 23
+    },
+    {
+      "threshold": 0.84,
+      "tp": 71,
+      "fp": 794,
+      "fn": 34,
+      "precision": 0.08208092485549133,
+      "f1": 0.1463917525773196,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 23
+    },
+    {
+      "threshold": 0.86,
+      "tp": 71,
+      "fp": 707,
+      "fn": 34,
+      "precision": 0.09125964010282776,
+      "f1": 0.16081540203850508,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 17
+    },
+    {
+      "threshold": 0.88,
+      "tp": 71,
+      "fp": 86,
+      "fn": 34,
+      "precision": 0.45222929936305734,
+      "f1": 0.5419847328244275,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 6
+    },
+    {
+      "threshold": 0.9,
+      "tp": 71,
+      "fp": 16,
+      "fn": 34,
+      "precision": 0.8160919540229885,
+      "f1": 0.7395833333333334,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.92,
+      "tp": 71,
+      "fp": 15,
+      "fn": 34,
+      "precision": 0.8255813953488372,
+      "f1": 0.743455497382199,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.94,
+      "tp": 71,
+      "fp": 15,
+      "fn": 34,
+      "precision": 0.8255813953488372,
+      "f1": 0.743455497382199,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.95,
+      "tp": 71,
+      "fp": 15,
+      "fn": 34,
+      "precision": 0.8255813953488372,
+      "f1": 0.743455497382199,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.96,
+      "tp": 71,
+      "fp": 15,
+      "fn": 34,
+      "precision": 0.8255813953488372,
+      "f1": 0.743455497382199,
+      "oldNoCandidateMatched": 16,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.97,
+      "tp": 68,
+      "fp": 15,
+      "fn": 37,
+      "precision": 0.8192771084337349,
+      "f1": 0.723404255319149,
+      "oldNoCandidateMatched": 13,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.98,
+      "tp": 63,
+      "fp": 14,
+      "fn": 42,
+      "precision": 0.8181818181818182,
+      "f1": 0.6923076923076923,
+      "oldNoCandidateMatched": 8,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.99,
+      "tp": 62,
+      "fp": 14,
+      "fn": 43,
+      "precision": 0.8157894736842105,
+      "f1": 0.6850828729281768,
+      "oldNoCandidateMatched": 8,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 0.995,
+      "tp": 61,
+      "fp": 14,
+      "fn": 44,
+      "precision": 0.8133333333333334,
+      "f1": 0.6777777777777778,
+      "oldNoCandidateMatched": 7,
+      "extraFPOnDoorNegative": 0
+    },
+    {
+      "threshold": 1.0,
+      "tp": 56,
+      "fp": 11,
+      "fn": 49,
+      "precision": 0.835820895522388,
+      "f1": 0.6511627906976745,
+      "oldNoCandidateMatched": 3,
+      "extraFPOnDoorNegative": 0
+    }
+  ],
+  "integratedStages": {
+    "v26": {
+      "sliding": {
+        "tp": 53,
+        "fp": 11,
+        "fn": 52,
+        "precision": 0.828125,
+        "recall": 0.5047619047619047,
+        "f1": 0.6272189349112426
+      },
+      "allDoors": {
+        "tp": 579,
+        "fp": 138,
+        "fn": 258,
+        "precision": 0.8075313807531381,
+        "recall": 0.6917562724014337,
+        "f1": 0.7451737451737451
+      },
+      "doorNegativeCropsFlagged": 1,
+      "proposalsOnDoorNegative": 3,
+      "doorNegativeCropsWithSliding": 0,
+      "slidingProposalsOnDoorNegative": 0
+    },
+    "rescored": {
+      "sliding": {
+        "tp": 71,
+        "fp": 18,
+        "fn": 34,
+        "precision": 0.797752808988764,
+        "recall": 0.6761904761904762,
+        "f1": 0.7319587628865979
+      },
+      "allDoors": {
+        "tp": 597,
+        "fp": 145,
+        "fn": 240,
+        "precision": 0.8045822102425876,
+        "recall": 0.7132616487455197,
+        "f1": 0.7561747941735275
+      },
+      "doorNegativeCropsFlagged": 1,
+      "proposalsOnDoorNegative": 3,
+      "doorNegativeCropsWithSliding": 0,
+      "slidingProposalsOnDoorNegative": 0
+    },
+    "geometry": {
+      "sliding": {
+        "tp": 87,
+        "fp": 20,
+        "fn": 18,
+        "precision": 0.8130841121495327,
+        "recall": 0.8285714285714286,
+        "f1": 0.8207547169811321
+      },
+      "allDoors": {
+        "tp": 613,
+        "fp": 147,
+        "fn": 224,
+        "precision": 0.8065789473684211,
+        "recall": 0.7323775388291517,
+        "f1": 0.7676894176581089
+      },
+      "doorNegativeCropsFlagged": 1,
+      "proposalsOnDoorNegative": 3,
+      "doorNegativeCropsWithSliding": 0,
+      "slidingProposalsOnDoorNegative": 0
+    }
+  }
+}

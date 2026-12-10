@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sliding-door review · Leafline</title><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="door-recall.css"><link rel="stylesheet" href="sliding-doors.css">
+</head><body>
+<a class="skip" href="#diagnosis">Skip to missing-door evidence</a>
+<header class="topbar"><div class="wrap mast"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Leafline</a><nav aria-label="Main navigation"><a href="index.html">Studio</a><a href="door-recall.html">v2.6 baseline</a></nav></div></header>
+<main class="wrap dossier recall sliders">
+<header class="dossier-head"><p class="eyebrow"><i></i> Drawing review · v2.7</p><h1>Where did the sliders go?</h1>
+<p>Follow 1,990 labelled sliding doors through the detector, then see the cost of recovering more of them on the same 3,283 FloorPlanCAD crops.</p>
+<nav class="subnav"><a href="#diagnosis">Trace the misses</a><a href="#comparison">Compare detectors</a><a href="#groups">Inspect the recoveries</a><a href="#review">Try the drawing</a></nav></header>
+<section id="diagnosis"><p class="eyebrow">v2.6 · original detector</p><h2>Trace each missed door.</h2>
+<p>667 sliding doors had a candidate box with at least 50% intersection over union (IoU) against the label. Another 276 never had a box at that overlap.</p>
+<!-- DIAGNOSIS_START --><ol class="trace" aria-label="v2.6 coverage at each stage"><li><strong>1,990</strong><span>Labelled sliding doors</span></li><li><strong>1,714</strong><span>Box overlaps label</span></li><li><strong>1,049</strong><span>Pass score</span></li><li><strong>1,047</strong><span>Survive suppression</span></li><li><strong>1,047</strong><span>Final matches</span></li></ol><!-- DIAGNOSIS_END -->
+<label for="reason">Inspect a decision</label><select id="reason" disabled><option value="below_score">Score threshold</option><option value="suppressed_nms">Duplicate suppression</option><option value="assignment_competition">One-to-one matching</option><option value="no_raw">Candidate generation</option></select>
+<div class="paper explanation" aria-live="polite"><h3 id="reason-title">Score threshold</h3><p id="reason-detail">The box must overlap the label of a sliding door and receive a vote of at least 0.90 in v2.6.</p><p class="source-note" id="reason-extra"></p></div>
+<details id="score-bands"><summary>Inspect the best vote for each of the 665 doors</summary>
+<p>For every door in this group, take the highest v2.6 vote among its raw boxes at IoU ≥ 0.50. Each door contributes once.</p>
+<!-- BANDS_START --><table class="bench"><caption>Best overlapping-box vote, before suppression</caption><thead><tr><th scope="col">v2.6 vote</th><th scope="col">Doors</th></tr></thead><tbody><tr><th scope="row">0.00 to below 0.25</th><td>182</td></tr><tr><th scope="row">0.25 to below 0.50</th><td>126</td></tr><tr><th scope="row">0.50 to below 0.75</th><td>120</td></tr><tr><th scope="row">0.75 to below 0.90</th><td>237</td></tr></tbody></table><!-- BANDS_END --></details></section>
+<section id="comparison"><p class="eyebrow">Fixed holdout · paired evaluation</p><h2>How much did the extra boxes buy?</h2>
+<div class="split picks"><div><label for="variant">Compare v2.6 with</label><select id="variant" disabled><option value="v27">Full v2.7 detector</option><option value="rescored">Rescoring existing candidates only</option></select></div>
+<div><label for="scope">Door population</label><select id="scope" disabled><option value="sliding">Sliding doors</option><option value="all">All six classes</option></select></div></div>
+<div aria-live="polite" aria-atomic="true"><p id="gain" class="finding"><!-- GAIN_START -->522 additional matches · 116 additional false boxes.<!-- GAIN_END --></p>
+<table class="bench"><caption id="comparison-label">Sliding doors on the shared holdout</caption><thead><tr><th scope="col">Measure</th><th scope="col">v2.6</th><th scope="col" id="model-column">v2.7</th></tr></thead><tbody id="measurements"><!-- MEASURE_START --><tr><th scope="row">Matched doors</th><td>1,047</td><td>1,569</td></tr>
+<tr><th scope="row">False positive boxes</th><td>35</td><td>151</td></tr>
+<tr><th scope="row">Missed doors</th><td>943</td><td>421</td></tr>
+<tr><th scope="row">Recall</th><td>52.6%</td><td>78.8%</td></tr>
+<tr><th scope="row">Precision</th><td>96.8%</td><td>91.2%</td></tr>
+<tr><th scope="row">F1</th><td>68.2%</td><td>84.6%</td></tr><!-- MEASURE_END --></tbody></table>
+<p id="empty-crops"></p></div>
+<details><summary>Matching rules and uncertainty</summary>
+<p>Each prediction must have the same type as the annotation and box IoU ≥ 0.50. Both can be used once. v2.6 predictions go first, so a new proposal cannot displace an earlier match. Extra boxes that land on other drawing features or duplicate an already matched door count as false positives.</p>
+<p id="uncertainty"></p><p>Model development used 784 fit crops and 134 separate calibration crops. The previously scored holdout is a version comparison. Related drawing styles can occur across groups. A project-held-out UK enquiry trial is required for an estimate of industrial performance.</p></details></section>
+<section id="groups"><p class="eyebrow">Sliding doors · matched instances</p><h2>Which misses were recovered?</h2>
+<p>Each row follows the same individual doors from v2.6. The middle columns count additional correct matches in execution order. A raw box can overlap the label and still fail scoring or matching.</p>
+<div class="group-list"><!-- COHORT_START --><div class="group-record" data-cohort="below_score"><h3>Below the old score threshold <small>(665)</small></h3><dl><div><dt>By rescoring</dt><dd>399</dd></div><div><dt>By new geometry</dt><dd>12</dd></div><div><dt>Still missed</dt><dd>254</dd></div></dl></div>
+<div class="group-record" data-cohort="suppressed_nms"><h3>Lost in duplicate suppression <small>(2)</small></h3><dl><div><dt>By rescoring</dt><dd>0</dd></div><div><dt>By new geometry</dt><dd>0</dd></div><div><dt>Still missed</dt><dd>2</dd></div></dl></div>
+<div class="group-record" data-cohort="assignment_competition"><h3>Lost in one-to-one matching <small>(0)</small></h3><dl><div><dt>By rescoring</dt><dd>0</dd></div><div><dt>By new geometry</dt><dd>0</dd></div><div><dt>Still missed</dt><dd>0</dd></div></dl></div>
+<div class="group-record" data-cohort="no_raw"><h3>No overlapping v2.6 box <small>(276)</small></h3><dl><div><dt>By rescoring</dt><dd>0</dd></div><div><dt>By new geometry</dt><dd>111</dd></div><div><dt>Still missed</dt><dd>165</dd></div></dl></div><!-- COHORT_END --></div>
+<p id="proposal-ceiling"></p></section>
+<section id="review"><p class="eyebrow">Estimator’s review</p><h2>Inspect the new detector’s output.</h2>
+<p>The original detail has three sliding doors. The old detector finds the north door (A). Rescoring adds the east door (B). The south door (C) still needs a manual mark. Zoom in on B. Open the author’s key to locate C, then record it and export the review. The new geometry is evaluated on the holdout above.</p>
+<nav class="subnav"><a class="button main" id="open-review" href="door-recall.html?example=v27#review">Open v2.7 drawing review →</a><a href="door-recall.html#fire">Fire evidence studies</a></nav></section>
+<section id="evidence"><h2>Evidence and reproduction</h2>
+<p>FloorPlanCAD annotations are published under CC BY-NC 4.0. The drawings retain their original rights. The public release includes aggregate measurements, detector code and an independently authored drawing. The model parameters and source CAD crops are retained locally.</p>
+<nav class="subnav"><a href="data/door-recall-v27.json" download>v2.7 results JSON</a><a href="data/door-diagnostics-v26.json" download>v2.6 diagnosis JSON</a><a href="data/sliding-paired-replay-v27.json" download>Independent replay receipt</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/v2.7.0/research/door_recall_v27">Reproduce the comparison</a><a href="https://floorplancad.github.io/#license">Dataset and licence</a></nav></section>
+<p id="load-status" role="status"></p></main><script type="module" src="sliding-doors.mjs"></script></body></html>

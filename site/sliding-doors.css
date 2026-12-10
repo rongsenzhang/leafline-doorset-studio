@@ -1,0 +1,16 @@
+.sliders .dossier-head {max-width:60rem}
+.sliders h1 {max-width:15ch}
+.trace {list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1.2rem 0}
+.trace li {padding:.75rem;background:#f1f2ed;margin:0}
+.trace strong {font:1.65rem var(--serif);display:block;color:var(--green)}
+.trace span {font-size:.87rem;line-height:1.25;display:block}
+.picks {max-width:47rem}
+#reason {max-width:27rem}
+.explanation {max-width:47rem}
+.group-list {max-width:53rem}
+.group-record {border-top:1px solid var(--rule);padding:.85rem 0;display:grid;grid-template-columns:1.1fr 2fr;gap:1rem;align-items:start}
+.group-record dl {display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0}
+.group-record dt {color:var(--muted);font-size:.83rem;line-height:1.25}
+.group-record dd {margin:0;color:var(--green);font:1.45rem var(--serif)}
+.group-record h3 {font-size:1.03rem}
+@media(max-width:650px){.trace{grid-template-columns:repeat(2,minmax(0,1fr))}.trace li:last-child{grid-column:span 2}.group-record{grid-template-columns:1fr;gap:.25rem}.group-record dt{min-height:2.2em}}

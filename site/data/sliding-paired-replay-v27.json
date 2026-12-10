@@ -1,0 +1,93 @@
+{
+  "schema": "leafline.v27.independent-pair-verification.v1",
+  "testArchiveSha256": "852913e44689de75c277d90cf28684a68aa967cceb30ebe566fe12bdcc18310f",
+  "splitSha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+  "runKey": "3bb6b7f1925a66eaf30452860137c8199db64d3befbb1d61abc7159274117595",
+  "v27ReportSha256": "e43f6a7b0af344de198909975dad60e86cfeeac8fb963d7c30da0896e81fef20",
+  "rawSourceCrops": 3283,
+  "sourceInstances": 14607,
+  "slidingSourceInstances": 1990,
+  "replayedCounts": {
+    "v26": {
+      "allDoorTypes": {
+        "tp": 9438,
+        "fp": 2044,
+        "fn": 5169
+      },
+      "sliding": {
+        "tp": 1047,
+        "fp": 35,
+        "fn": 943
+      }
+    },
+    "rescored": {
+      "allDoorTypes": {
+        "tp": 9837,
+        "fp": 2145,
+        "fn": 4770
+      },
+      "sliding": {
+        "tp": 1446,
+        "fp": 136,
+        "fn": 544
+      }
+    },
+    "v27": {
+      "allDoorTypes": {
+        "tp": 9960,
+        "fp": 2160,
+        "fn": 4647
+      },
+      "sliding": {
+        "tp": 1569,
+        "fp": 151,
+        "fn": 421
+      }
+    }
+  },
+  "cohortGainsByStage": {
+    "no_raw": {
+      "v26SourceInstances": 276,
+      "gainedAtRescore": 0,
+      "gainedAtAddedGeometry": 111
+    },
+    "below_score": {
+      "v26SourceInstances": 665,
+      "gainedAtRescore": 399,
+      "gainedAtAddedGeometry": 12
+    },
+    "suppressed_nms": {
+      "v26SourceInstances": 2,
+      "gainedAtRescore": 0,
+      "gainedAtAddedGeometry": 0
+    },
+    "assignment_competition": {
+      "v26SourceInstances": 0,
+      "gainedAtRescore": 0,
+      "gainedAtAddedGeometry": 0
+    },
+    "matched": {
+      "v26SourceInstances": 1047,
+      "gainedAtRescore": 0,
+      "gainedAtAddedGeometry": 0
+    }
+  },
+  "verifiedMetrics": [
+    "three cumulative stage micro and six class TP/FP/FN and rates",
+    "exact cached/source target identities",
+    "ordered v2.6 sliding box and vote on each crop",
+    "door-free false alarms",
+    "per-target v2.6 reason vs recovered matches",
+    "raw new-geometry coverage on original positive crops",
+    "paired gains/losses",
+    "crop-level counts",
+    "filename-group paired bootstrap"
+  ],
+  "recoveredByFrozenV26Reason": {
+    "no_raw": 111,
+    "below_score": 411,
+    "suppressed_nms": 0,
+    "assignment_competition": 0,
+    "matched": 0
+  }
+}

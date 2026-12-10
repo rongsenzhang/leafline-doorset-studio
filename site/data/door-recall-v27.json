@@ -1,0 +1,277 @@
+{
+  "stages": {
+    "v26": {
+      "micro": {
+        "tp": 9438,
+        "fp": 2044,
+        "fn": 5169,
+        "precision": 0.82198,
+        "recall": 0.64613,
+        "f1": 0.72352
+      },
+      "perClass": {
+        "single": {
+          "tp": 5487,
+          "fp": 1819,
+          "fn": 2311,
+          "precision": 0.75103,
+          "recall": 0.70364,
+          "f1": 0.72656
+        },
+        "double": {
+          "tp": 2904,
+          "fp": 190,
+          "fn": 1871,
+          "precision": 0.93859,
+          "recall": 0.60817,
+          "f1": 0.73809
+        },
+        "sliding": {
+          "tp": 1047,
+          "fp": 35,
+          "fn": 943,
+          "precision": 0.96765,
+          "recall": 0.52613,
+          "f1": 0.68164
+        },
+        "folding": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "revolving": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "negativeCrops": {
+        "crops": 1034,
+        "withFalseAlarm": 34,
+        "falseAlarmCandidates": 134
+      }
+    },
+    "rescored": {
+      "micro": {
+        "tp": 9837,
+        "fp": 2145,
+        "fn": 4770,
+        "precision": 0.82098,
+        "recall": 0.67344,
+        "f1": 0.73993
+      },
+      "perClass": {
+        "single": {
+          "tp": 5487,
+          "fp": 1819,
+          "fn": 2311,
+          "precision": 0.75103,
+          "recall": 0.70364,
+          "f1": 0.72656
+        },
+        "double": {
+          "tp": 2904,
+          "fp": 190,
+          "fn": 1871,
+          "precision": 0.93859,
+          "recall": 0.60817,
+          "f1": 0.73809
+        },
+        "sliding": {
+          "tp": 1446,
+          "fp": 136,
+          "fn": 544,
+          "precision": 0.91403,
+          "recall": 0.72663,
+          "f1": 0.80963
+        },
+        "folding": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "revolving": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "negativeCrops": {
+        "crops": 1034,
+        "withFalseAlarm": 35,
+        "falseAlarmCandidates": 137
+      }
+    },
+    "v27": {
+      "micro": {
+        "tp": 9960,
+        "fp": 2160,
+        "fn": 4647,
+        "precision": 0.82178,
+        "recall": 0.68186,
+        "f1": 0.74531
+      },
+      "perClass": {
+        "single": {
+          "tp": 5487,
+          "fp": 1819,
+          "fn": 2311,
+          "precision": 0.75103,
+          "recall": 0.70364,
+          "f1": 0.72656
+        },
+        "double": {
+          "tp": 2904,
+          "fp": 190,
+          "fn": 1871,
+          "precision": 0.93859,
+          "recall": 0.60817,
+          "f1": 0.73809
+        },
+        "sliding": {
+          "tp": 1569,
+          "fp": 151,
+          "fn": 421,
+          "precision": 0.91221,
+          "recall": 0.78844,
+          "f1": 0.84582
+        },
+        "folding": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "revolving": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "negativeCrops": {
+        "crops": 1034,
+        "withFalseAlarm": 35,
+        "falseAlarmCandidates": 137
+      }
+    }
+  },
+  "cohorts": {
+    "matched": {
+      "labels": 1047,
+      "matchedBefore": 1047,
+      "afterRescore": 1047,
+      "matchedFinal": 1047,
+      "coveredByNewGeometry": 998
+    },
+    "below_score": {
+      "labels": 665,
+      "matchedBefore": 0,
+      "afterRescore": 399,
+      "matchedFinal": 411,
+      "coveredByNewGeometry": 178
+    },
+    "suppressed_nms": {
+      "labels": 2,
+      "matchedBefore": 0,
+      "afterRescore": 0,
+      "matchedFinal": 0,
+      "coveredByNewGeometry": 2
+    },
+    "assignment_competition": {
+      "labels": 0,
+      "matchedBefore": 0,
+      "afterRescore": 0,
+      "matchedFinal": 0,
+      "coveredByNewGeometry": 0
+    },
+    "no_raw": {
+      "labels": 276,
+      "matchedBefore": 0,
+      "afterRescore": 0,
+      "matchedFinal": 111,
+      "coveredByNewGeometry": 143
+    }
+  },
+  "paired": {
+    "gained": 522,
+    "lost": 0,
+    "retained": 9438,
+    "stillMissed": 4647
+  },
+  "crops": {
+    "moreMatches": 324,
+    "fewerMatches": 0,
+    "sameMatches": 2959,
+    "anyExtraFalseBox": 87,
+    "newlyAlarmedDoorFree": 1
+  },
+  "recallDelta95": [
+    0.031012,
+    0.041129
+  ],
+  "schema": "leafline.door-recall-benchmark.v27",
+  "splitSha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+  "split": {
+    "fit": 784,
+    "calibration": 134,
+    "test": 3283
+  },
+  "modelSha256": {
+    "v26": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2",
+    "rescore": "e9c40e1e6c065634dccfc5c144512e611085f203caa5c28c39abf05703a42379",
+    "geometry": "f9167df2be9106511615c7595938936978986024cc190b66069f96c89e7c38de"
+  },
+  "sourceSha256": {
+    "benchmark.py": "88181381d4d21d91c65734b3e9039e6db47aee1609987efa71fa980bb0d71998",
+    "scorer.py": "0e3676e0136312b87a40660193de136a18ac06e2c97a55e21c0a88e27c52bebf",
+    "geometry.py": "530ee32fb75c113e825b694c709909968269e131c6aa51860b966799fa93c57f"
+  },
+  "archiveSha256": {
+    "train": "d940e6838d4e1678b8ace431b5877ab117d6cb3a2ccbe9002448b66106be23a6",
+    "test": "852913e44689de75c277d90cf28684a68aa967cceb30ebe566fe12bdcc18310f"
+  },
+  "source": "https://github.com/VITA-Group/CADTransformer",
+  "sourceTerms": "https://floorplancad.github.io/#license",
+  "matching": "Exact type and one-to-one greedy box IoU >= 0.50. Earlier predictions take priority. Added sliding boxes use same-class suppression at IoU > 0.40."
+}

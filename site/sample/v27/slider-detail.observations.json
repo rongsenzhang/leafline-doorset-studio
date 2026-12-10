@@ -1,0 +1,43 @@
+{
+  "schema": "leafline.door-observations.v27",
+  "source": {
+    "sha256": "64ebfbbc7fcd06ceeef9e07fb7c35498bc9ebd9327c8c56a88506671da85ba76",
+    "viewBox": [
+      0.0,
+      0.0,
+      140.0,
+      80.0
+    ]
+  },
+  "method": "v2.7.0-vector",
+  "coordinateSpace": "source-viewBox",
+  "status": "review-required",
+  "detections": [
+    {
+      "type": "sliding",
+      "box": [
+        24.0,
+        20.55,
+        42.0,
+        21.81
+      ],
+      "score": 0.916294,
+      "scoreKind": "forest-vote",
+      "stage": "original",
+      "status": "review-required"
+    },
+    {
+      "type": "sliding",
+      "box": [
+        80.0,
+        40.0,
+        92.0,
+        40.72
+      ],
+      "score": 0.850975,
+      "scoreKind": "rescue-score",
+      "stage": "rescored",
+      "status": "review-required"
+    }
+  ]
+}

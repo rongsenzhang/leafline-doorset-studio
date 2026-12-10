@@ -1,0 +1,105 @@
+{
+  "schema": "leafline.v26.sliding-miss-diagnosis.v1",
+  "splitSha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+  "frozenModelSha256": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2",
+  "fitDataUsedForDiagnosis": false,
+  "testCrops": 3283,
+  "slidingPositiveCrops": 760,
+  "scoreCutoff": 0.9,
+  "boxIoUMinimum": 0.5,
+  "nmsOverlapStrictlyGreaterThan": 0.4,
+  "stageCoverage": {
+    "source": 1990,
+    "rawOverlap": 1714,
+    "scorePass": 1049,
+    "nmsSurvivor": 1047,
+    "finallyMatched": 1047
+  },
+  "exclusiveOutcomes": {
+    "no_raw": 276,
+    "below_score": 665,
+    "suppressed_nms": 2,
+    "assignment_competition": 0,
+    "matched": 1047
+  },
+  "rawCoveredButMissed": 667,
+  "missedTotal": 943,
+  "competitionOnSlidingPositiveCrops": {
+    "thresholdPassingBoxesCoveringMultipleSlidingTargets": 0,
+    "nmsRetainedBoxesCoveringMultipleSlidingTargets": 0,
+    "targetsWithMultipleThresholdPassingOverlaps": 95,
+    "targetsWithMultipleNmsRetainedOverlaps": 8
+  },
+  "scope": "One-to-one exact-type instance matching on the registered v2.6 held-out crops. The per-stage counts measure source instances. A raw or threshold-passing proposal may cover more than one instance.",
+  "unprunedVoteReplay": {
+    "positiveCrops": 760,
+    "sourceInstancesVerified": 1990,
+    "rawProposalsEvaluatedForOverlap": 151631,
+    "rawProposalsOverlappingAnySlidingTarget": 2486,
+    "rawProposalsOverlappingMultipleSlidingTargets": 66,
+    "method": "Enumerate every raw proposal with score pruning disabled. Compute a frozen 72-tree vote for every proposal at IoU ≥ 0.50 to any sliding target. Each source instance retains its maximum vote across all these qualifying geometric overlaps."
+  },
+  "belowCutoffBestVote": {
+    "sourceInstances": 665,
+    "intervals": [
+      {
+        "lowerInclusive": 0,
+        "upperExclusive": 0.25,
+        "instances": 182
+      },
+      {
+        "lowerInclusive": 0.25,
+        "upperExclusive": 0.5,
+        "instances": 126
+      },
+      {
+        "lowerInclusive": 0.5,
+        "upperExclusive": 0.75,
+        "instances": 120
+      },
+      {
+        "lowerInclusive": 0.75,
+        "upperExclusive": 0.9,
+        "instances": 237
+      }
+    ],
+    "quantiles": {
+      "minimum": 0.0,
+      "p10": 0.06188381834215168,
+      "p25": 0.23055555555555557,
+      "median": 0.5238977072310406,
+      "p75": 0.8216550424883757,
+      "p90": 0.8788800705467372,
+      "maximum": 0.899944885361552
+    },
+    "quantileMethod": "linear interpolation over per-instance best votes"
+  },
+  "nmsReview": {
+    "sourceInstances": 2,
+    "passingProposalsSuppressedAcrossInstances": 2,
+    "representative": "For each instance, its highest-ranked overlapping suppressed proposal and first retained suppressor in frozen score order.",
+    "ranges": {
+      "suppressedScore": {
+        "min": 0.9591420153920155,
+        "max": 0.981132756132756
+      },
+      "suppressorScore": {
+        "min": 0.9936706811706811,
+        "max": 0.9936706811706811
+      },
+      "suppressedToTargetIoU": {
+        "min": 1.0,
+        "max": 1.0
+      },
+      "betweenPredictionBoxesIoU": {
+        "min": 0.49925037481259016,
+        "max": 0.4999249812453196
+      },
+      "retainedToTargetIoU": {
+        "min": 0.49925037481259016,
+        "max": 0.4999249812453196
+      }
+    },
+    "retainedSuppressorMatchedAnotherSlidingDoor": 0
+  }
+}

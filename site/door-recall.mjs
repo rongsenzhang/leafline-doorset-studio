@@ -61,18 +61,28 @@ function node(tag, props) {
 }
 const sheet = byId("sheet"), proposals = byId("proposal"), verdict = byId("verdict");
 const reviewStatus = text => {byId("review-status").textContent = text;};
+let authorIntent = null;
 let observation, backgroundUrl = null, decisions = [], missed = [], sample = false, zoomed = false, revision = 0, drawingRevision = 0;
 
+const stages = {swing:"v2.6 swing geometry",original:"v2.6 sliding detector",rescored:"v2.7 rescored candidate",geometry:"v2.7 new geometry"};
+function validScore(d, newer) {
+  if (!newer) return d.scoreKind === (d.type === "sliding" ? "forest-vote" : "log-likelihood-ratio");
+  if (d.type !== "sliding") return d.stage === "swing" && d.scoreKind === "log-likelihood-ratio";
+  const scores = {original:"forest-vote",rescored:"rescue-score",geometry:"geometry-score"};
+  return Object.hasOwn(scores,d.stage) && d.scoreKind === scores[d.stage];
+}
 function validObservation(o) {
   const quad = a => Array.isArray(a) && a.length === 4 && a.every(Number.isFinite);
   const v = o?.source?.viewBox;
-  return o?.schema === "leafline.door-observations.v26" && o.method === "v2.6.0-vector"
+  const newer = o?.schema === "leafline.door-observations.v27" && o.method === "v2.7.0-vector";
+  const earlier = o?.schema === "leafline.door-observations.v26" && o.method === "v2.6.0-vector";
+  return (newer || earlier)
     && o.coordinateSpace === "source-viewBox" && o.status === "review-required"
     && typeof o.source?.sha256 === "string" && /^[a-f0-9]{64}$/.test(o.source.sha256)
     && quad(v) && v[2] > 0 && v[3] > 0 && Number.isFinite(v[0]+v[2]) && Number.isFinite(v[1]+v[3])
     && Array.isArray(o.detections) && o.detections.every(d => d && ["single","double","sliding"].includes(d.type)
       && quad(d.box) && d.box[2] > d.box[0] && d.box[3] > d.box[1] && Number.isFinite(d.score)
-      && d.scoreKind === (d.type === "sliding" ? "forest-vote" : "log-likelihood-ratio") && d.status === "review-required");
+      && validScore(d,newer) && d.status === "review-required");
 }
 function changeBackground(url) {
   if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
@@ -107,11 +117,21 @@ function draw() {
     sheet.append(rect,text);
   }
   for (const mark of missed) sheet.append(node("circle",{cx:mark.centre[0],cy:mark.centre[1],r:height*.012,fill:"#753887"}));
+  const keyPanel = byId("author-key");
+  keyPanel.hidden = !(sample && backgroundUrl && authorIntent?.source.sha256 === observation.source.sha256);
+  if (!keyPanel.hidden && keyPanel.open) {
+    for (const item of authorIntent.openings) {
+      const [x,y,end,bottom] = item.box;
+      sheet.append(node("rect",{x,y,width:end-x,height:bottom-y,stroke:"#226285","stroke-dasharray":"4 3",fill:"none","pointer-events":"none"}));
+      const caption = node("text",{x,y:Math.min(top+height,bottom+region[3]*.046),"font-size":region[3]*.036,"pointer-events":"none"});
+      caption.style.fill="#204f70";caption.textContent=item.id;sheet.append(caption);
+    }
+  }
   const current = observation.detections[selected];
   verdict.disabled = !current;
   if (current) {
     verdict.value = decisions[selected];
-    byId("proposal-detail").textContent = labels[current.type] + " · box [" + current.box.join(", ") + "] · " + current.scoreKind + " score " + current.score.toFixed(3) + ".";
+    byId("proposal-detail").textContent = (current.stage ? stages[current.stage]+" · " : "") + labels[current.type] + " · box [" + current.box.join(", ") + "] · " + current.scoreKind + " score " + current.score.toFixed(3) + ".";
   } else byId("proposal-detail").textContent = "The detector proposed no doors. You can still record a missed opening.";
   byId("drawing-label").textContent = (sample ? "Original example" : "Local receipt") + " · " + observation.detections.length + " proposals · " + (image ? "source drawing matched by SHA-256" : "boxes only; attach the matching SVG for linework");
   byId("manual-list").replaceChildren(...missed.map((mark,i) => {
@@ -123,12 +143,14 @@ function draw() {
   }));
 }
 function loadObservation(o, isSample) {
-  if (!validObservation(o)) throw Error("This file is not a valid v2.6 vector detector receipt.");
+  if (!validObservation(o)) throw Error("This file is not a valid v2.6 or v2.7 vector detector receipt.");
+  byId("author-key").open=false;
   observation=o; sample=isSample; zoomed=false; decisions=o.detections.map(() => "pending"); missed=[];
   changeBackground(null);
   proposals.replaceChildren(...o.detections.map((d,i) => new Option((i+1) + " · " + labels[d.type], i)));
   proposals.disabled = !o.detections.length;
-  const slider = o.detections.findIndex(d => d.type === "sliding");
+  const rescue = o.detections.findIndex(d => d.stage === "geometry" || d.stage === "rescored");
+  const slider = rescue >= 0 ? rescue : o.detections.findIndex(d => d.type === "sliding");
   if (slider >= 0) proposals.selectedIndex = slider;
   for (const id of ["download","drawing","add-miss"]) byId(id).disabled=false;
   for (const id of ["miss-x","miss-y","drawing"]) byId(id).value="";
@@ -144,17 +166,34 @@ async function attachDrawing(file, token, candidate) {
   draw();
   reviewStatus("Source drawing verified.");
 }
-const base = "sample/v26/reviewer-plan";
+const example27 = new URLSearchParams(location.search).get("example") === "v27";
+const base = example27 ? "sample/v27/slider-detail" : "sample/v26/reviewer-plan";
+if (example27) {
+  byId("intent").href = base + ".intent.json";
+  byId("intent").textContent = "See the three authored opening locations.";
+  byId("review").querySelector("h2").textContent = "Check the v2.7 detector receipt.";
+}
 async function example() {
   const token = ++revision, candidate = ++drawingRevision;
   try {
-    const [record,svg] = await Promise.all([read(base+".observations.json").then(r=>r.json()),read(base+".svg").then(r=>r.blob())]);
+    const [record,svg,intent] = await Promise.all([
+      read(base+".observations.json").then(r=>r.json()), read(base+".svg").then(r=>r.blob()),
+      example27 ? read(base+".intent.json").then(r=>r.json()) : null
+    ]);
     if (revision !== token) return;
+    authorIntent = intent;
+    byId("key-locations").replaceChildren(...(intent?.openings || []).map(item => {
+      const li=document.createElement("li");
+      const [x,y,end,bottom]=item.box;
+      li.textContent=item.id+" · "+item.location+" · centre ("+((x+end)/2).toFixed(2)+", "+((y+bottom)/2).toFixed(2)+")";
+      return li;
+    }));
     loadObservation(record,true);
     byId("receipt").value="";
     await attachDrawing(svg,token,candidate);
   } catch(e) {if (token===revision) reviewStatus(e.message);}
 }
+byId("author-key").ontoggle = draw;
 byId("example").onclick = example;
 byId("zoom").onclick = () => {zoomed=!zoomed;draw();};
 proposals.onchange = draw;
@@ -193,7 +232,7 @@ byId("add-miss").onclick = () => {
   byId("miss-x").value=""; byId("miss-y").value=""; draw();reviewStatus("Missed door recorded for technical review.");
 };
 byId("download").onclick = () => {
-  const record = {schema:"leafline.door-review.v26",source:observation.source,method:observation.method,
+  const record = {schema:observation.schema.replace("door-observations","door-review"),source:observation.source,method:observation.method,
     coordinateSpace:observation.coordinateSpace,status:"review-required",detections:observation.detections.map((d,i)=>({...d,review:decisions[i]})),reportedMisses:missed};
   const url = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
   const a=document.createElement("a"); a.href=url; a.download="leafline-review-"+observation.source.sha256.slice(0,12)+".json";

@@ -1,0 +1,282 @@
+{
+  "schema": "leafline.existing-rescue-calibration.v27",
+  "source": "Public CADTransformer author archive, fit and calibration only",
+  "gate": 0.12,
+  "featureCount": 53,
+  "methods": "New ExtraTrees classifier using existing candidate measurements and counts of raw segment/endpoint patterns around each box.",
+  "rule": "Maximise additional correct slides among cutoffs with at least three added matches, incremental precision \u2265 0.70 and at most one additional false proposal on door-negative calibration crops. Ties prefer fewer false proposals, then the higher cutoff. Disable the branch if no cutoff qualifies.",
+  "fitted": {
+    "fitCrops": 784,
+    "examples": 1809,
+    "positiveExamples": 697,
+    "fitSliding": 603,
+    "treeCount": 112,
+    "seed": 2701
+  },
+  "calibration": {
+    "crops": 134,
+    "slidingLabels": 105,
+    "doorNegativeCrops": 26,
+    "baselineTp": 53,
+    "baselineFp": 11,
+    "points": [
+      {
+        "threshold": 0.05,
+        "gained": 18,
+        "extraFalse": 96,
+        "extraOnDoorNegative": 16,
+        "incrementalPrecision": 0.15789
+      },
+      {
+        "threshold": 0.1,
+        "gained": 18,
+        "extraFalse": 73,
+        "extraOnDoorNegative": 12,
+        "incrementalPrecision": 0.1978
+      },
+      {
+        "threshold": 0.15,
+        "gained": 18,
+        "extraFalse": 54,
+        "extraOnDoorNegative": 12,
+        "incrementalPrecision": 0.25
+      },
+      {
+        "threshold": 0.2,
+        "gained": 18,
+        "extraFalse": 43,
+        "extraOnDoorNegative": 7,
+        "incrementalPrecision": 0.29508
+      },
+      {
+        "threshold": 0.25,
+        "gained": 18,
+        "extraFalse": 35,
+        "extraOnDoorNegative": 3,
+        "incrementalPrecision": 0.33962
+      },
+      {
+        "threshold": 0.3,
+        "gained": 18,
+        "extraFalse": 28,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.3913
+      },
+      {
+        "threshold": 0.35,
+        "gained": 18,
+        "extraFalse": 25,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.4186
+      },
+      {
+        "threshold": 0.4,
+        "gained": 18,
+        "extraFalse": 22,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.45
+      },
+      {
+        "threshold": 0.45,
+        "gained": 18,
+        "extraFalse": 15,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.54545
+      },
+      {
+        "threshold": 0.5,
+        "gained": 18,
+        "extraFalse": 10,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.64286
+      },
+      {
+        "threshold": 0.55,
+        "gained": 18,
+        "extraFalse": 7,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.72
+      },
+      {
+        "threshold": 0.6,
+        "gained": 16,
+        "extraFalse": 5,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.7619
+      },
+      {
+        "threshold": 0.65,
+        "gained": 15,
+        "extraFalse": 5,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.75
+      },
+      {
+        "threshold": 0.7,
+        "gained": 13,
+        "extraFalse": 4,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.76471
+      },
+      {
+        "threshold": 0.75,
+        "gained": 13,
+        "extraFalse": 4,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.76471
+      },
+      {
+        "threshold": 0.8,
+        "gained": 11,
+        "extraFalse": 4,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.73333
+      },
+      {
+        "threshold": 0.85,
+        "gained": 9,
+        "extraFalse": 4,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.69231
+      },
+      {
+        "threshold": 0.9,
+        "gained": 4,
+        "extraFalse": 2,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.66667
+      },
+      {
+        "threshold": 0.95,
+        "gained": 3,
+        "extraFalse": 1,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.75
+      }
+    ],
+    "selected": {
+      "threshold": 0.55,
+      "gained": 18,
+      "extraFalse": 7,
+      "extraOnDoorNegative": 0,
+      "incrementalPrecision": 0.72
+    },
+    "lowerOldThresholdControl": null,
+    "controlPoints": [
+      {
+        "threshold": 0.12,
+        "gained": 18,
+        "extraFalse": 113,
+        "extraOnDoorNegative": 21,
+        "incrementalPrecision": 0.1374
+      },
+      {
+        "threshold": 0.15,
+        "gained": 18,
+        "extraFalse": 94,
+        "extraOnDoorNegative": 21,
+        "incrementalPrecision": 0.16071
+      },
+      {
+        "threshold": 0.2,
+        "gained": 18,
+        "extraFalse": 84,
+        "extraOnDoorNegative": 21,
+        "incrementalPrecision": 0.17647
+      },
+      {
+        "threshold": 0.25,
+        "gained": 18,
+        "extraFalse": 73,
+        "extraOnDoorNegative": 21,
+        "incrementalPrecision": 0.1978
+      },
+      {
+        "threshold": 0.3,
+        "gained": 18,
+        "extraFalse": 43,
+        "extraOnDoorNegative": 10,
+        "incrementalPrecision": 0.29508
+      },
+      {
+        "threshold": 0.35,
+        "gained": 17,
+        "extraFalse": 33,
+        "extraOnDoorNegative": 10,
+        "incrementalPrecision": 0.34
+      },
+      {
+        "threshold": 0.4,
+        "gained": 16,
+        "extraFalse": 32,
+        "extraOnDoorNegative": 10,
+        "incrementalPrecision": 0.33333
+      },
+      {
+        "threshold": 0.45,
+        "gained": 16,
+        "extraFalse": 21,
+        "extraOnDoorNegative": 1,
+        "incrementalPrecision": 0.43243
+      },
+      {
+        "threshold": 0.5,
+        "gained": 16,
+        "extraFalse": 18,
+        "extraOnDoorNegative": 1,
+        "incrementalPrecision": 0.47059
+      },
+      {
+        "threshold": 0.55,
+        "gained": 14,
+        "extraFalse": 14,
+        "extraOnDoorNegative": 1,
+        "incrementalPrecision": 0.5
+      },
+      {
+        "threshold": 0.6,
+        "gained": 14,
+        "extraFalse": 12,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.53846
+      },
+      {
+        "threshold": 0.65,
+        "gained": 10,
+        "extraFalse": 10,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.5
+      },
+      {
+        "threshold": 0.7,
+        "gained": 9,
+        "extraFalse": 7,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.5625
+      },
+      {
+        "threshold": 0.75,
+        "gained": 9,
+        "extraFalse": 7,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.5625
+      },
+      {
+        "threshold": 0.8,
+        "gained": 5,
+        "extraFalse": 6,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.45455
+      },
+      {
+        "threshold": 0.85,
+        "gained": 4,
+        "extraFalse": 5,
+        "extraOnDoorNegative": 0,
+        "incrementalPrecision": 0.44444
+      }
+    ]
+  },
+  "privateModelSha256": "e9c40e1e6c065634dccfc5c144512e611085f203caa5c28c39abf05703a42379",
+  "v26ModelSha256": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2"
+}
