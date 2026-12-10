@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#252729">
+  <title>Public source register · Leafline</title>
+  <meta name="description" content="Read the 23 assessment rows from IFCC 1486 issue 15 and the source documents behind three doorset evidence reviews.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assembly.css">
+  <style>
+    .register { max-width: 1080px; padding-bottom: 56px; }
+    .register section { margin-block: 38px; scroll-margin-top: 12px; }
+    .register h2 { margin: 6px 0 14px; font-size: clamp(27px,4vw,44px); line-height: 1.12; }
+    .register p, .register li { max-width: 80ch; }
+    .register .reg-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 0 20px; }
+    .reg-meta div { border-top: 1px solid var(--rule); padding: 8px 0; }
+    .reg-meta dt { font-size: 13px; color: var(--muted); } .reg-meta dd { margin: 0; font-weight: 600; }
+    .register table { table-layout: fixed; background: var(--card); border-top: 3px solid var(--ink); }
+    .register caption { padding: 12px 0; text-align: left; font-weight: 650; }
+    .register thead th { background: #e9e9e6; color: var(--ink); }
+    .register tbody th { font-size: inherit; color: var(--ink); font-weight: 600; }
+    .register tbody tr:nth-child(even) { background: #f4f4f1; }
+    .register details { max-width: 80ch; padding: 12px 0; }
+    .register summary { cursor: pointer; font-weight: 650; }
+    .register code { overflow-wrap: anywhere; } .register summary:focus-visible { outline: 3px solid #257083; }
+    @media (max-width: 480px) { .register th, .register td { padding: 8px 5px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the register</a>
+  <header class="topbar"><div class="wrap mast">
+    <a class="brand" href="index.html" aria-label="Leafline home"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Leafline</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#case-D02">Cases</a><a href="index.html#workspace">Workspace</a><a href="index.html#methods">Methods</a><a href="index.html#fieldnotes">Field notes</a><a href="evidence.html">Public data</a></nav>
+    <a class="repo" href="https://github.com/rongsenzhang/leafline-doorset-studio">GitHub ↗</a>
+  </div></header>
+  <main id="main" class="wrap assembly-page register">
+    <header class="ar-intro"><p class="eyebrow">Technical review</p><h1>Public source register</h1>
+      <p>Find the assessment reference for a door family. Follow it back to the issuer, then identify the evidence a technical reviewer needs for the proposed assembly.</p>
+    </header>
+    <nav class="ar-case-nav" aria-label="Register sections"><a href="#ifcc">Certificate rows</a><a href="#hardware">Ironmongery</a><a href="#installation">Blue 60 installation</a><a href="#acoustics">Acoustics</a><a href="#england">England guidance</a></nav>
+    <section id="ifcc" aria-labelledby="certificate-title">
+      <p class="kicker">Manufacturer certification</p><h2 id="certificate-title">IFCC 1486 · Issue 15</h2>
+      <dl class="reg-meta">
+        <div><dt>Certificate holder</dt><dd>Decrobond Limited</dd></div>
+        <div><dt>Issuer</dt><dd>IFC Certification Ltd, Kiwa UK Group</dd></div>
+        <div><dt>Scheme and test standard</dt><dd>SDP 01 v3.9 · BS 476 Part 22 (1987)</dd></div>
+        <div><dt>Initial certification</dt><dd>17 April 2019</dd></div>
+        <div><dt>Reissued / revised</dt><dd>24 May 2024 / 22 July 2026</dd></div>
+        <div><dt>Printed validity end date</dt><dd>16 April 2029</dd></div>
+      </dl>
+      <p>The issuer directory returned <strong>Certificated / Approved</strong> for Decrobond on 10 December 2026. Recheck the live entry and obtain the applicable controlled report when specifying an opening. <a data-source="IFCC-REGISTER" href="https://www.ifccertification.com/search/?query=Decrobond">Check the issuer directory ↗</a></p>
+      <p>Page 2 contains 23 rows and 25 distinct report references. Two rows each cite two reports. Two other rows each cover two ratings. The final row concerns smoke. The certificate's first page and the directory also list Moralt FD90. The two FD90 reports identified on page 2 are for Halspan and Halspan Prima Plus. Ask the issuer for the report covering the exact proposed core. <a data-source="IFCC-15" href="https://decrobond.co.uk/wp-content/uploads/2026/07/IFCC1486_issue_15_-_Decrobond_Limited.pdf#page=2">Read the certificate, pp. 1–2 ↗</a> · <a href="assembly.html#D08">Review the D08 FD90 enquiry →</a></p>
+      <table><caption>Page 2 assessment references in printed order</caption>
+        <colgroup><col style="width:42%"><col style="width:19%"><col style="width:39%"></colgroup>
+        <thead><tr><th scope="col">Product description</th><th scope="col">Rating</th><th scope="col">Assessment report</th></tr></thead><tbody>
+<tr data-row="1"><th scope="row">Halspan Prima</th><td>FD30</td><td>IFCA/06166, FEA/F97174</td></tr>
+<tr data-row="2"><th scope="row">Halspan Prima Plus</th><td>FD30</td><td>PAR/15953/01</td></tr>
+<tr data-row="3"><th scope="row">Halspan Prima</th><td>FD60</td><td>IFCA/06167</td></tr>
+<tr data-row="4"><th scope="row">Halspan Prima Plus</th><td>FD60</td><td>IFCA/15953/02</td></tr>
+<tr data-row="5"><th scope="row">Halspan Optima</th><td>FD30</td><td>PAR/10341/01</td></tr>
+<tr data-row="6"><th scope="row">Halspan Optima</th><td>FD60</td><td>PAR/10341/02, FEA/F01205</td></tr>
+<tr data-row="7"><th scope="row">Halspan</th><td>FD90</td><td>PAR/10513/01</td></tr>
+<tr data-row="8"><th scope="row">Halspan Prima Plus</th><td>FD90</td><td>PAR/17519/01</td></tr>
+<tr data-row="9"><th scope="row">Halspan</th><td>FD120</td><td>PAR/10513/02</td></tr>
+<tr data-row="10"><th scope="row">Halspan Prima Plus</th><td>FD120</td><td>PAR/17519/02</td></tr>
+<tr data-row="11"><th scope="row">Flamebreak 30</th><td>FD30</td><td>FEA/F98164</td></tr>
+<tr data-row="12"><th scope="row">Flamebreak 60</th><td>FD60</td><td>Chilt/A02141</td></tr>
+<tr data-row="13"><th scope="row">Moralt LAMINESSE FireSound 44</th><td>FD30</td><td>BMT/CNA/F14274</td></tr>
+<tr data-row="14"><th scope="row">Moralt LAMINESSE FireSmoke 44 / 54</th><td>FD30</td><td>Chilt/A13058</td></tr>
+<tr data-row="15"><th scope="row">Moralt LAMINESSE FireSmoke 54</th><td>FD60</td><td>Chilt/A13059</td></tr>
+<tr data-row="16"><th scope="row">Moralt LAMINESSE FireSound 54</th><td>FD30, FD60</td><td>WF409922</td></tr>
+<tr data-row="17"><th scope="row">Strebord</th><td>FD30</td><td>IFCA/08037</td></tr>
+<tr data-row="18"><th scope="row">Strebord</th><td>FD60</td><td>IFCA/08038</td></tr>
+<tr data-row="19"><th scope="row">Strebord</th><td>FD30</td><td>WF380559</td></tr>
+<tr data-row="20"><th scope="row">Strebord 44</th><td>FD30</td><td>Chilt/A02066</td></tr>
+<tr data-row="21"><th scope="row">Strebord 54</th><td>FD60</td><td>Chilt/A02067</td></tr>
+<tr data-row="22"><th scope="row">Safehinge Alumax combined with timber frames</th><td>FD30, FD60</td><td>Chilt/A12005</td></tr>
+<tr data-row="23"><th scope="row">Lorient LP 1004 TS / Raven RP8</th><td>Smoke</td><td>Warres 58129</td></tr>
+        </tbody></table>
+      <p>A report identifier is a starting point for checking leaf dimensions, frame, hardware, seals, glazing and installation. Only the underlying evidence and the project review can establish which combinations it covers. An FD or smoke entry by itself does not establish acoustic performance or an EN classification.</p>
+      <details><summary>Verify or reuse the transcription</summary>
+        <p><a href="data/assembly-register.json" download>Download the 23 rows and source metadata (JSON)</a>. Rows follow the manufacturer's published copy, retaining its combined ratings, references and repeated product names. Compare with the original PDF using its SHA-256 fingerprint.</p>
+        <code>ad0cb177c8961373ca86400f9da553a64e49a2e1c45f9c08bfaaa91ee2eef71f</code>
+        <p>From the project directory run <code>node --test tests/register.test.mjs</code> to check the transcription, row order, counts and links.</p>
+      </details>
+    </section>
+    <section id="hardware" aria-labelledby="hardware-title"><p class="kicker">Component literature</p><h2 id="hardware-title">Ironmongery</h2>
+      <p>The ZOO Hardware sheet gives a maximum door width of 1,100 mm and a maximum door weight of 80 kg for the ZDC0024 closer. The D05 example checks these against the proposed leaf width and weight. Fire suitability also depends on the proposed assembly and mounting. <a href="https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1">Closer sheet, p. 1 ↗</a> · <a href="index.html#case-D05">Check the D05 closer →</a></p>
+      <p>The ZDL7260SS / ZDL7260RSS sashlock sheet references CF850 and timber door tests at 30 and 60 minutes. A request for FD90 needs evidence covering the selected lock and doorset at that duration. <a data-source="ZOO-LOCK" href="https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=3">Sashlock sheet, p. 3 ↗</a></p>
+    </section>
+    <section id="installation" aria-labelledby="installation-title"><p class="kicker">Installation assessment</p><h2 id="installation-title">Blue 60 frame-to-wall detail</h2>
+      <p>International Fire Consultants Ltd prepared PAR/16927/01 Revision A for Exitex in May 2022. For the arrangements it assesses, FD30 requires at least 80 mm frame depth and FD60 at least 100 mm. The assessment assumes no shadow gaps or feature rebates and requires evidence for the particular doorset. <a data-source="BLUE-SCOPE" href="https://decrobond.co.uk/wp-content/uploads/2023/04/Global-Assessment-Blue60.pdf#page=7">Assessment assumptions, pp. 6–7 ↗</a></p>
+      <p>The FD30 and FD60 tables give frame-to-supporting-construction gap widths of 5–30 mm with specific packer, frame and wall conditions. These dimensions describe the perimeter installation detail. <a data-source="BLUE-GAP" href="https://decrobond.co.uk/wp-content/uploads/2023/04/Global-Assessment-Blue60.pdf#page=8">Installation tables, pp. 8–9 ↗</a></p>
+      <p>The applicant signature boxes on page 12 of the public copy are blank. Page 15 makes a signed declaration a condition of validity and gives May 2027 as the end of the assessment period, subject to reappraisal. Obtain the controlled signed copy and check for revisions. <a data-source="BLUE-SIGN" href="https://decrobond.co.uk/wp-content/uploads/2023/04/Global-Assessment-Blue60.pdf#page=12">Declaration, p. 12 ↗</a> · <a data-source="BLUE-VALIDITY" href="https://decrobond.co.uk/wp-content/uploads/2023/04/Global-Assessment-Blue60.pdf#page=15">Validity, p. 15 ↗</a> · <a href="assembly.html#D11">Review the D11 installation →</a></p>
+    </section>
+    <section id="acoustics" aria-labelledby="acoustic-title"><p class="kicker">Product range and measurement</p><h2 id="acoustic-title">DS Sound and acoustic descriptors</h2>
+      <p>Decrobond lists 38, 40, 41 and 43 dB for doorsets in the DS Sound range. Its public specification does not name the descriptor or a test report for the proposed opening. Request both the performance requirement and a matching report. <a data-source="DS-RANGE" href="https://decrobond.co.uk/products/bespoke-doors/ds-sound/">DS Sound specification ↗</a></p>
+      <p>Department of Health guidance distinguishes the laboratory weighted sound reduction index of an element (Rw) from the weighted standardised level difference between rooms (DnT,w). A project may specify either quantity. The healthcare guidance supplies the definitions used here. <a data-source="AC-METRIC" href="https://www.england.nhs.uk/wp-content/uploads/2021/05/HTM_08-01.pdf#page=16">HTM 08-01 (2013), §§2.54–2.56 ↗</a> · <a href="assembly.html#D03">Review the D03 acoustic enquiry →</a></p>
+    </section>
+    <section id="england" aria-labelledby="england-title"><p class="kicker">Jurisdiction and dates</p><h2 id="england-title">Approved Document B in England</h2>
+      <p>Circular 05/2024 sets 2 September 2029 as the changeover date for removing national fire-resistance classifications from the guidance. The transitional arrangements cover qualifying notices or full-plans applications before that date, with sufficient progress before 2 March 2030. Record the jurisdiction, submission route and dates and check the specific progress criteria in Annex A. Separate classification evidence is needed for an EN route. <a data-source="ADB-2029" href="https://assets.publishing.service.gov.uk/media/66d5c09e6eb664e57141db15/Circular_052024_Fire_resistance.pdf#page=4">Government circular, Annex A ↗</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="index.html"><img src="assets/mark.svg" width="26" height="26" alt="">Leafline</a><span>Independent application project</span><a href="assembly.html">Return to the assembly cases →</a></div></footer>
+</body></html>

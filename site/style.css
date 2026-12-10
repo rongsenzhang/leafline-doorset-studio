@@ -1142,6 +1142,13 @@ dialog p {
 .case-summary dl { display: grid; gap: 12px; margin: 20px 0; }
 .case-summary dt { font-weight: 600; }
 .case-summary dd { margin: 3px 0 0; }
+.release-workflow { padding: 27px 0 18px; }
+.release-workflow h2 { font-size: clamp(25px,3vw,38px); margin-bottom: 12px; }
+.workflow-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 12px; }
+.workflow-links a { border: 1px solid var(--rule); background: var(--card); padding: 14px 16px; text-decoration: none; }
+.workflow-links a:hover strong, .workflow-links a:focus strong { text-decoration: underline; }
+.workflow-links strong, .workflow-links span { display: block; }
+.workflow-links span { font-size: 14px; color: var(--muted); margin-top: 4px; }
 @media (max-width: 520px) {
   .case-switch { gap: 0 14px; }
   .mast { grid-template-columns: minmax(0,1fr) auto; }

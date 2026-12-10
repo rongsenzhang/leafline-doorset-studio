@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "IFCC-15",
+  "issuerDirectoryId": "IFCC-REGISTER",
+  "certificate": "IFCC 1486",
+  "issue": 15,
+  "issuer": "IFC Certification Ltd, Kiwa UK Group",
+  "certificateHolder": "Decrobond Limited",
+  "standard": "BS 476: Part 22: 1987",
+  "scheme": "SDP 01 Fire Resistant Timber Door scheme v3.9",
+  "initialCertification": "2019-04-17",
+  "reissued": "2024-05-24",
+  "revised": "2026-07-22",
+  "printedValidTo": "2029-04-16",
+  "directoryChecked": "2026-12-10",
+  "directoryStatus": "Certificated / Approved",
+  "source": "https://decrobond.co.uk/wp-content/uploads/2026/07/IFCC1486_issue_15_-_Decrobond_Limited.pdf#page=2",
+  "directory": "https://www.ifccertification.com/search/?query=Decrobond",
+  "sourcePdfSha256": "ad0cb177c8961373ca86400f9da553a64e49a2e1c45f9c08bfaaa91ee2eef71f",
+  "page": 2,
+  "rows": [
+    {
+      "pageRow": 1,
+      "product": "Halspan Prima",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "IFCA/06166",
+        "FEA/F97174"
+      ]
+    },
+    {
+      "pageRow": 2,
+      "product": "Halspan Prima Plus",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "PAR/15953/01"
+      ]
+    },
+    {
+      "pageRow": 3,
+      "product": "Halspan Prima",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "IFCA/06167"
+      ]
+    },
+    {
+      "pageRow": 4,
+      "product": "Halspan Prima Plus",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "IFCA/15953/02"
+      ]
+    },
+    {
+      "pageRow": 5,
+      "product": "Halspan Optima",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "PAR/10341/01"
+      ]
+    },
+    {
+      "pageRow": 6,
+      "product": "Halspan Optima",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "PAR/10341/02",
+        "FEA/F01205"
+      ]
+    },
+    {
+      "pageRow": 7,
+      "product": "Halspan",
+      "ratings": [
+        "FD90"
+      ],
+      "reports": [
+        "PAR/10513/01"
+      ]
+    },
+    {
+      "pageRow": 8,
+      "product": "Halspan Prima Plus",
+      "ratings": [
+        "FD90"
+      ],
+      "reports": [
+        "PAR/17519/01"
+      ]
+    },
+    {
+      "pageRow": 9,
+      "product": "Halspan",
+      "ratings": [
+        "FD120"
+      ],
+      "reports": [
+        "PAR/10513/02"
+      ]
+    },
+    {
+      "pageRow": 10,
+      "product": "Halspan Prima Plus",
+      "ratings": [
+        "FD120"
+      ],
+      "reports": [
+        "PAR/17519/02"
+      ]
+    },
+    {
+      "pageRow": 11,
+      "product": "Flamebreak 30",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "FEA/F98164"
+      ]
+    },
+    {
+      "pageRow": 12,
+      "product": "Flamebreak 60",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "Chilt/A02141"
+      ]
+    },
+    {
+      "pageRow": 13,
+      "product": "Moralt LAMINESSE FireSound 44",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "BMT/CNA/F14274"
+      ]
+    },
+    {
+      "pageRow": 14,
+      "product": "Moralt LAMINESSE FireSmoke 44 / 54",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "Chilt/A13058"
+      ]
+    },
+    {
+      "pageRow": 15,
+      "product": "Moralt LAMINESSE FireSmoke 54",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "Chilt/A13059"
+      ]
+    },
+    {
+      "pageRow": 16,
+      "product": "Moralt LAMINESSE FireSound 54",
+      "ratings": [
+        "FD30",
+        "FD60"
+      ],
+      "reports": [
+        "WF409922"
+      ]
+    },
+    {
+      "pageRow": 17,
+      "product": "Strebord",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "IFCA/08037"
+      ]
+    },
+    {
+      "pageRow": 18,
+      "product": "Strebord",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "IFCA/08038"
+      ]
+    },
+    {
+      "pageRow": 19,
+      "product": "Strebord",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "WF380559"
+      ]
+    },
+    {
+      "pageRow": 20,
+      "product": "Strebord 44",
+      "ratings": [
+        "FD30"
+      ],
+      "reports": [
+        "Chilt/A02066"
+      ]
+    },
+    {
+      "pageRow": 21,
+      "product": "Strebord 54",
+      "ratings": [
+        "FD60"
+      ],
+      "reports": [
+        "Chilt/A02067"
+      ]
+    },
+    {
+      "pageRow": 22,
+      "product": "Safehinge Alumax combined with timber frames",
+      "ratings": [
+        "FD30",
+        "FD60"
+      ],
+      "reports": [
+        "Chilt/A12005"
+      ]
+    },
+    {
+      "pageRow": 23,
+      "product": "Lorient LP 1004 TS / Raven RP8",
+      "ratings": [
+        "Smoke"
+      ],
+      "reports": [
+        "Warres 58129"
+      ]
+    }
+  ]
+}
