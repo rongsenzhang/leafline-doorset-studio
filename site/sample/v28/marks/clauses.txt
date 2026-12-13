@@ -1,0 +1,11 @@
+Project: Rook
+Level: Lower
+G01: Fire FD30S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF; smoke rating Sa; wall thickness 0.1 m; supply scope Complete doorset; glazing Clear glass; vision panel VP1; hardware set HS-01; handing right hand; requested delivery date 18/02/2027.
+Level: Lower
+01.12: Fire FD30S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF; smoke rating Sa; wall thickness 0.1 m; supply scope Complete doorset; glazing Clear glass; vision panel VP1; hardware set HS-01; handing right hand; requested delivery date 18/02/2027.
+Level: Lower
+101A: Fire FD30S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF; smoke rating Sa; wall thickness 0.1 m; supply scope Complete doorset; glazing Clear glass; vision panel VP1; hardware set HS-01; handing right hand; requested delivery date 18/02/2027.
+Level: Upper
+L1-04: Fire FD60S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF; smoke rating Sa; wall thickness 0.1 m; supply scope Complete doorset; glazing Clear glass; vision panel VP1; hardware set HS-01; handing right hand; requested delivery date 18/02/2027.
+Level: Upper
+113.A: Fire FD30S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF; smoke rating Sa; wall thickness 0.1 m; supply scope Complete doorset; glazing Clear glass; vision panel VP1; hardware set HS-01; handing right hand; requested delivery date 18/02/2027.

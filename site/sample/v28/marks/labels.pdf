@@ -1,0 +1,58 @@
+%PDF-1.6
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [3 0 R 5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 240] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 227 >>
+stream
+BT /F1 13 Tf
+1 0 0 1 32 208 Tm (Project: Rook) Tj
+1 0 0 1 32 183 Tm (Level: Lower) Tj
+1 0 0 1 32 158 Tm (G01) Tj
+1 0 0 1 32 133 Tm (01.12) Tj
+1 0 0 1 32 108 Tm (101A) Tj
+1 0 0 1 32 83 Tm (950) Tj
+1 0 0 1 32 58 Tm (113.A) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 240] /UserUnit 2 /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 201 >>
+stream
+BT /F1 13 Tf
+1 0 0 1 32 208 Tm (Project: Rook) Tj
+1 0 0 1 32 183 Tm (Level: Upper) Tj
+1 0 0 1 32 158 Tm (L1-04) Tj
+1 0 0 1 32 133 Tm (113.A) Tj
+1 0 0 1 32 108 Tm (G01) Tj
+1 0 0 1 32 83 Tm (2600) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000524 00000 n 
+0000000662 00000 n 
+0000000913 00000 n 
+trailer
+<< /Root 1 0 R /Size 8 >>
+startxref
+983
+%%EOF

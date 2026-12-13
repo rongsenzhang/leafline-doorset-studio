@@ -1,0 +1,104 @@
+{
+  "native": {
+    "status": "usable",
+    "current": "Read text labels and nearby paths in vector PDFs, two native Excel revisions and controlled plain-text clauses locally. Each field links to its page, cell or line.",
+    "open": "Test complex layouts, rotated tags and mixed scans on authorised tender packs. Formula results need a verified value.",
+    "link": "intake.html"
+  },
+  "cad": {
+    "status": "sample",
+    "current": "Offline DXF and IFC readers issue traceable receipts. A public IFC model and BCF issue exercise the opening-to-review path.",
+    "open": "Validate native DWG conversion, nested transformations and drawing units across project families. Reading a label does not establish a door assembly.",
+    "link": "public-bim.html"
+  },
+  "scans": {
+    "status": "sample",
+    "current": "OCR observations require confirmation. In a separate language test, 46 of 54 fields were recovered exactly on 18 synthetic clauses. Review the two incorrect suggestions and eight missed fields.",
+    "open": "Evaluate real page layouts, supplier documents, changing revisions and refusals on independently labelled packs.",
+    "link": "extraction.html"
+  },
+  "vision": {
+    "status": "sample",
+    "current": "Offline inference on 3,283 public CAD crops is separate from the quick image preview. Of 4,182 missed swing doors, 3,514 lacked a sufficiently overlapping candidate of the right type.",
+    "open": "Measure by project on authorised UK drawings, including double leaves, screens and overpanels. Check rights before model reuse.",
+    "link": "sliding-doors.html#residual"
+  },
+  "documents": {
+    "status": "usable",
+    "current": "Select a baseline and compare opening fields by project, level and mark. Try five schedule-defined formats across two levels. Unfamiliar identities stay on hold even after a rating change.",
+    "open": "Reconcile split, merged or renumbered openings and changed floor names with an estimator. Confirm when a numeric token is a dimension.",
+    "link": "intake.html#mixed-marks"
+  },
+  "walls": {
+    "status": "missing",
+    "current": "Public fire plans and model controls illustrate individual door, wall and clause links. A geometric neighbour is only a lead.",
+    "open": "A general system that infers compartment boundaries, host walls, leaf groups and applicable clauses on unseen plans is still missing.",
+    "link": "fire-links.html"
+  },
+  "sources": {
+    "status": "usable",
+    "current": "Inspect public sources, dates, scope and page references. The combined case also exposes its versioned rule file and carries the version into handover.",
+    "open": "Assign a technical owner for revision monitoring, supersession, licensed documents and controlled approval.",
+    "link": "register.html"
+  },
+  "traps": {
+    "status": "sample",
+    "current": "Walk through D02, D05, D08 and D11. In L1-04, change the mounting position, dimensions or evidence references and follow the effect through technical handover.",
+    "open": "Check broader combinations of glazing, seals, hardware, supporting construction and installation against the applicable assessment.",
+    "link": "assembly.html#combined"
+  },
+  "standards": {
+    "status": "sample",
+    "current": "Route selection is available. The stronger test here asks whether a specific proposal is evidenced. One England transition example checks dates, referenced fields and a narrow A.01 build-up.",
+    "open": "The example cannot authenticate a report or prove classification. Technical owners must verify each jurisdiction, transition, product range and installation.",
+    "link": "assembly.html#combined"
+  },
+  "budget": {
+    "status": "sample",
+    "current": "D02 turns a recorded clarification into a revised internal allowance. A separate price study compares variant, scope, tax and quantity against public listings.",
+    "open": "Obtain dated net purchase prices, labour, freight and matched historic orders. Measure both underpricing and overpricing before relying on a budget.",
+    "link": "index.html#case-D02"
+  },
+  "manufacture": {
+    "status": "missing",
+    "current": "Review an outer-size example and export a staged bill of materials with unresolved items. Production release remains disabled.",
+    "open": "A controlled parts configurator, stock nesting, routing, signed machining dimensions and validated CNC output are still missing.",
+    "link": "field-evidence.html#sizing"
+  },
+  "capacity": {
+    "status": "sample",
+    "current": "Compare arrival order with all six parent orders for a fictional two-stage workshop. Vary lot size, setup time and stations. Held work stays outside the queues.",
+    "open": "Measure actual setup, labour, working calendars, open work and supply delays before making a delivery commitment.",
+    "link": "trial.html#capacity"
+  },
+  "impact": {
+    "status": "sample",
+    "current": "Replay review thresholds and inspect a paired pilot spreadsheet import. It reports missed issues and unnecessary holds alongside time and budget differences.",
+    "open": "Collect matched staff reviews, elapsed quotation time, rework, scrap area and reused offcuts. No factory saving has been measured.",
+    "link": "trial.html"
+  },
+  "roles": {
+    "status": "usable",
+    "current": "Switch between estimating, technical and commercial views. Record a reason and replay decisions in a local traceability pack.",
+    "open": "Local roles are illustrative. Authorised sign-off requires identity, permissions, a shared audit log and an agreed review policy.",
+    "link": "handover.html"
+  },
+  "exports": {
+    "status": "usable",
+    "current": "Download review JSON, CSV and a real Excel workbook. The D02 workbook reopened with three sheets containing six review rows, eleven evidence rows and four findings.",
+    "open": "Map part codes, units, approvals and import errors to the partner sandbox. An exported review workbook cannot release production.",
+    "link": "handover.html#worked-D02-3"
+  },
+  "trace": {
+    "status": "sample",
+    "current": "A local demonstration ID links a printable label to an opening and its unresolved decisions. Reopening a combined review recalculates its evidence from the inputs and rule version.",
+    "open": "A local consistency check cannot authenticate the author. Require controlled serials, inspections, installation evidence, signatures and retention.",
+    "link": "handover.html#worked-D02-3"
+  },
+  "enterprise": {
+    "status": "missing",
+    "current": "The first 90 days and 32-month proposal set out ownership and evidence gates for a shadow pilot.",
+    "open": "Live ERP and CRM interfaces, identity management, controlled production release and observed staff adoption require a partner environment.",
+    "link": "trial.html#transfer"
+  }
+}

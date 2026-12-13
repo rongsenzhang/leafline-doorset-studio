@@ -1,3 +1,5 @@
+import { guardFireSpan } from "./extraction-guard.mjs";
+
 const example =
   "The earlier schedule listed FD30S for door D07. Please price D07 to FD60S; the acoustic target is still awaiting confirmation.";
 
@@ -44,6 +46,9 @@ export function mountExtractor(container, { endpoint } = {}) {
     "assistant-intro",
   );
   const saved = recordedExample();
+  const assessment = element("a", "Inspect 18 recorded extraction checks");
+  assessment.href = "extraction.html";
+  intro.append(document.createTextNode(" "), assessment);
   const form = element("form");
   const label = element("label", "Enquiry excerpt", "field");
   const input = element("textarea");
@@ -283,7 +288,7 @@ function checkExtraction(text, body) {
       text.slice(part.start, part.end) !== part.quote
     )
       return null;
-    rows.push({ ...part });
+    rows.push(guardFireSpan(text, part));
   }
   rows.sort((left, right) => left.start - right.start || left.end - right.end);
   return { ...body, fields: rows };
@@ -327,6 +332,7 @@ function displayExtraction(container, text, review, sourceLabel = "submitted exc
       item.append(element("p", "Method · " + (Object.hasOwn(methodNames,part.method) ?
         methodNames[part.method] : part.method), "excerpt-location"));
     }
+    if (part.reviewNote) item.append(element("p", part.reviewNote, "hint"));
     list.append(item);
   }
   const unknowns = element("div", undefined, "excerpt-unknowns");

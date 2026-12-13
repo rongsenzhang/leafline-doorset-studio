@@ -1044,6 +1044,7 @@ dialog p {
 @media (max-width: 520px) {
   .hero .actions {
     display: grid;
+    align-items: stretch;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
@@ -1142,13 +1143,59 @@ dialog p {
 .case-summary dl { display: grid; gap: 12px; margin: 20px 0; }
 .case-summary dt { font-weight: 600; }
 .case-summary dd { margin: 3px 0 0; }
-.release-workflow { padding: 27px 0 18px; }
-.release-workflow h2 { font-size: clamp(25px,3vw,38px); margin-bottom: 12px; }
-.workflow-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 12px; }
-.workflow-links a { border: 1px solid var(--rule); background: var(--card); padding: 14px 16px; text-decoration: none; }
-.workflow-links a:hover strong, .workflow-links a:focus strong { text-decoration: underline; }
-.workflow-links strong, .workflow-links span { display: block; }
-.workflow-links span { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.hero #hero-title {
+  font-size: clamp(40px, 5.03vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.project-byline {
+  font-size: 13px;
+  margin-top: 19px;
+  color: var(--muted);
+}
+.release-workflow { padding: 34px 0 18px; }
+.release-workflow h2 { font-size: clamp(28px,3vw,42px); margin-bottom: 22px; line-height: 1.08; }
+.review-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(28px,5vw,84px);
+}
+.review-routes h3 {
+  font: 24px/1.22 var(--serif);
+  padding: 16px 0;
+  border-top: 2px solid var(--accent);
+}
+.review-routes section + section h3 { border-color: var(--green); }
+.review-routes a {
+  display: block;
+  position: relative;
+  padding: 13px 27px 13px 0;
+  text-decoration: none;
+  border-top: 1px solid #d1d4ce;
+}
+.review-routes a::after { content: "↗"; position: absolute; right: 3px; top: 15px; font-size: 18px; }
+.review-routes a:hover strong, .review-routes a:focus strong { text-decoration: underline; }
+.review-routes strong, .review-routes span { display: block; }
+.review-routes span { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.evidence-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 30px;
+  border-block: 1px solid var(--rule);
+  padding: 17px 0;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.vision-mode { font-size: 14px; line-height: 1.5; margin-bottom: 15px; color: var(--muted); }
+.vision-mode a { color: var(--ink); }
+@media (max-width: 680px) {
+  .hero #hero-title { font-size: clamp(35px, 10.45vw, 56px); }
+  .project-byline { font-size: 12px; margin-top: 15px; }
+  .review-routes { grid-template-columns: minmax(0,1fr); }
+  .release-workflow { padding-top: 26px; }
+  .release-workflow h2 { margin-bottom: 17px; }
+  .review-routes h3 { font-size: 22px; }
+}
 @media (max-width: 520px) {
   .case-switch { gap: 0 14px; }
   .mast { grid-template-columns: minmax(0,1fr) auto; }

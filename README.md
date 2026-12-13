@@ -4,13 +4,21 @@
 
 Leafline follows a bespoke timber doorset from a floor-plan mark to an internal budget line. It is an independent, AI-assisted application project for the University of Leeds / Decrobond Knowledge Transfer Partnership, vacancy CSRIS1410. A reviewer can use it on a phone or computer without signing in.
 
+## Review v2.8
+
+[Choose a review path](https://rongsenzhang.github.io/leafline-doorset-studio/#workflow) · [17 capabilities and outstanding evidence](https://rongsenzhang.github.io/leafline-doorset-studio/audit.html#matrix) · [中文审核与验证记录](docs/v2.8-audit.zh-CN.md)
+
+- **Estimating and operations.** Follow [five project marks across two levels](https://rongsenzhang.github.io/leafline-doorset-studio/intake.html#mixed-marks), then try the separate [L1-04 technical review](https://rongsenzhang.github.io/leafline-doorset-studio/assembly.html#combined). Change the closer or threshold and send the findings to handover. [Compare workshop sequences](https://rongsenzhang.github.io/leafline-doorset-studio/trial.html#capacity) to see why a smaller lot can help or hurt delivery.
+- **Research and evaluation.** Review [four sliding doors](https://rongsenzhang.github.io/leafline-doorset-studio/door-recall.html?example=v27#review), investigate [4,182 missed swing doors](https://rongsenzhang.github.io/leafline-doorset-studio/sliding-doors.html#residual) and inspect [18 synthetic extraction cases](https://rongsenzhang.github.io/leafline-doorset-studio/extraction.html). The field-level evaluation uses archived service responses. Opening these results does not call an AI provider.
+- **Scope.** The [combined review](docs/assembly-review.md) tests one documented configuration and keeps the human decision open. Workbook exports are for review. Prices, workshop times and savings scenarios are illustrative.
+
 ## Verify the architecture on public records
 
 The [v2.7 sliding-door check](https://rongsenzhang.github.io/leafline-doorset-studio/sliding-doors.html) follows the earlier misses through scoring, suppression and matching. Compare boxes recovered by rescoring and by new geometry, and review a measured example. [中文验证记录](docs/v2.7-validation.zh-CN.md)
 
 The [v2.6 drawing review](https://rongsenzhang.github.io/leafline-doorset-studio/door-recall.html) compares missed doors and false positives on a frozen holdout, opens a detector receipt and traces fire evidence on public drawings and IFC controls. [中文验证记录](docs/v2.6-validation.zh-CN.md)
 
-The [v2.5 evidence audit](https://rongsenzhang.github.io/leafline-doorset-studio/audit.html) distinguishes usable v2.4 features, sample-only validation and missing capabilities. Try the [door detection holdouts](https://rongsenzhang.github.io/leafline-doorset-studio/public-geometry.html), [205-door IFC/BCF handover](https://rongsenzhang.github.io/leafline-doorset-studio/public-bim.html), [real drawing revisions and site tasks](https://rongsenzhang.github.io/leafline-doorset-studio/field-evidence.html), [the official UK school specification](https://rongsenzhang.github.io/leafline-doorset-studio/public-spec.html) and [supplier rates](https://rongsenzhang.github.io/leafline-doorset-studio/public-rates.html). The [Chinese itemised audit](docs/v2.5-audit.zh-CN.md) lists what each partner team must supply before industrial acceptance.
+The [v2.5 evidence audit](docs/v2.5-audit.zh-CN.md) distinguishes usable v2.4 features, sample-only validation and missing capabilities. Try the [door detection holdouts](https://rongsenzhang.github.io/leafline-doorset-studio/public-geometry.html), [205-door IFC/BCF handover](https://rongsenzhang.github.io/leafline-doorset-studio/public-bim.html), [real drawing revisions and site tasks](https://rongsenzhang.github.io/leafline-doorset-studio/field-evidence.html), [the official UK school specification](https://rongsenzhang.github.io/leafline-doorset-studio/public-spec.html) and [supplier rates](https://rongsenzhang.github.io/leafline-doorset-studio/public-rates.html). The [Chinese itemised audit](docs/v2.5-audit.zh-CN.md) lists what each partner team must supply before industrial acceptance.
 
 ## Read an enquiry pack
 
@@ -51,7 +59,7 @@ The commercial walkthrough starts at the specific D02 discrepancy and leads to i
 1. Open **Review D02 enquiry**. Compare the Rev B door schedule (FD30S) and specification (FD60S). The worked budget covers two of the four openings shown on drawing W-101. D01 contributes £220.00 and D02 is held.
 2. Select **Raise clarification RFI**, then **Record reply and apply Rev C**. Inspect the fictional customer reply and switch between the two source revisions. The change resolves the requested rating. D02 stays outside the subtotal until the estimator applies the dated sample rate.
 3. Select **Recalculate provisional budget**. D01 retains £220.00, D02 adds £343.75 and the provisional subtotal becomes £563.75. Technical assembly review remains open. Download the RFI and budget CSVs or the JSON handover with all four snapshots, source locators and exclusions. The case saves its step in this browser. Use **Restart this case** to replay it.
-4. Open **D05 · Hardware check**. The authored leaf dimensions of 1,150 mm and 86 kg exceed the ZDC0024 catalogue maxima by 50 mm and 6 kg. Try 1,100 mm and 80 kg, clear the weight, or change the width basis to structural opening. Each outcome links to the [manufacturer’s sheet, page 1](https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1).
+4. Open **D05 hardware**. The authored leaf dimensions of 1,150 mm and 86 kg exceed the ZDC0024 catalogue maxima by 50 mm and 6 kg. Try 1,100 mm and 80 kg, clear the weight, or change the width basis to structural opening. Each outcome links to the [manufacturer’s sheet, page 1](https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1).
 
 Both cases run in the browser without an API request. The [case source pack](site/sample/v2) includes a searchable vector drawing, a two-revision Excel schedule, a customer reply, the budget policy and dated training rates. The worked D02 JSON uses `leafline.worked-quote.v2`. **Workspace** remains available for visitor-supplied packs and exports the `leafline.handover.v1` record consumed by the SQLite importer.
 

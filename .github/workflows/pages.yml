@@ -41,6 +41,8 @@ jobs:
           node-version: '22'
       - name: Verify published audit matches the source register
         run: |
+          node research/extraction/build.mjs
+          git diff --exit-code -- site/data/enquiry-extraction-v28.json site/extraction.html
           python3 research/public_records/build_audit.py
           python3 research/public_records/build_recall_view.py
           python3 research/door_recall_v27/build_view.py
@@ -78,6 +80,8 @@ jobs:
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/trial-browser.mjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/ node tests/blueprint-browser.mjs
           export PLAYWRIGHT_PATH="$RUNNER_TEMP/leafline-qa/node_modules/playwright" QA_BASE_URL=http://127.0.0.1:8087/
+          node tests/assembly-combined-browser.mjs
+          node tests/extraction-browser.mjs
           node tests/sliding-doors-browser.mjs
           node tests/door-recall-browser.mjs
           node tests/fire-reference-browser.mjs

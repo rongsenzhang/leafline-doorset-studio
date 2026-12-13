@@ -55,13 +55,24 @@
     <p class="trial-sources"><a href="sample/review-queue.json">Score bins by drawing ↗</a><a href="index.html#methods">Detection benchmark →</a></p>
   </section>
   <section id="capacity"><p class="eyebrow">Illustrative workshop · Two processes</p><h2>Can the batches fit?</h2>
-    <p>Schedule three fictional batches through preparation and assembly. Each whole batch moves to the next available station in listed order. D02 retains its technical hold and consumes no workshop slot. Change productive hours or the target to examine the bottleneck.</p>
+    <p>Compare three fictional batches in arrival order with alternative sequences and smaller lots. A technical hold keeps D02 out of the queue.</p>
     <div class="trial-assumptions shop-inputs">
       <label>Preparation stations<input type="number" id="prepStations" min="1" max="20" value="1"></label>
       <label>Assembly stations<input type="number" id="assemblyStations" min="1" max="20" value="1"></label>
       <label>Productive hours per station per day<input type="number" id="shopHours" min="0.01" max="24" step="any" value="7"></label>
       <label>Requested window (working days)<input type="number" id="targetDays" min="1" max="365" value="15"></label>
+      <label>Maximum doors per split lot<input type="number" id="lot-limit" min="1" max="1000" value="5"></label>
+      <label>Setup minutes per lot at each stage<input type="number" id="setup-time" min="0" max="240" step="any" value="0"></label>
     </div>
+    <h3>Compare dispatch policies</h3>
+    <p id="dispatch-summary" role="status"></p>
+    <div id="dispatch-chart"></div>
+    <p class="trial-note">All six parent orders are tested. The comparison prioritises fewer late batches, then the earliest finish. Each lot goes to the first available station at each stage. Its assembly can start as soon as its preparation finishes. All lots of a parent enter the queue together, and its final lot determines whether the parent is late.</p>
+    <details><summary>Inspect the split lots and station times</summary>
+      <div id="lot-table" class="trial-table"></div>
+      <button class="button secondary" id="save-dispatch" type="button" disabled>Download all three schedules ↓</button>
+    </details>
+    <h3>Arrival order with whole batches</h3>
     <p id="capacity-status" role="status">The model uses authored quantities and service times.</p><div id="capacity-table" class="trial-table"></div>
     <p class="trial-note">A working day is the entered number of productive hours. Materials, procurement, shipping, calendars and unplanned downtime require separate evidence. The target window is a scenario input.</p>
     <a href="sample/workshop-batches.json">Batch quantities and per-unit hours ↗</a>

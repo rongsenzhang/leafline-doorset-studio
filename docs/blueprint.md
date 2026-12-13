@@ -2,6 +2,14 @@
 
 Leafline is an independent prototype for the Leeds–Decrobond KTP application. The commercial unit of work is an opening within a project, floor and revision. Each finding should answer what was requested, where it came from, who can clarify it and how it affects the budget. The demonstration uses authored enquiry packs, illustrative rates and public technical literature. [University project description](https://business.leeds.ac.uk/departments-analytics-technology-operations/dir-record/research-projects/2629/knowledge-transfer-partnership-with-decrobond-limited)
 
+## Current checks
+
+The [v2.8 review](https://rongsenzhang.github.io/leafline-doorset-studio/audit.html#matrix) evaluates all 17 capabilities against their named deliverable. Five actions work directly in the demo, nine have bounded evidence and three are missing. Standards routing now requires a case-level check to qualify. A displayed route alone does not meet that test.
+
+- The workbook defines extra marks for one project and level. Any match outside the usual D and DR families requires confirmation. The [offline readers](../research/drawing-sources.md) accept an explicit mark list.
+- The browser shows a pixel preview, local PDF labels and paths, or a recorded offline prediction depending on the input. The [swing-door diagnosis](../research/door_recall_v27/README.md) uses the frozen public benchmark. The [language evaluation](../research/extraction/README.md) uses 18 synthetic cases.
+- The [combined proposal](assembly-review.md) is recalculated when opened in handover. It remains unpriced. The [two-stage exercise](https://rongsenzhang.github.io/leafline-doorset-studio/trial.html#capacity) compares lot and setup choices on an independent fictional queue. No production job is created from a handover.
+
 ## Walk the five architecture layers
 
 | Layer | Open it | Reproducible check | Evidence needed at an industrial pilot |
@@ -21,9 +29,10 @@ Leafline is an independent prototype for the Leeds–Decrobond KTP application. 
 | [v2.2.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.2.0) | Process the actual worked files with the same local readers as uploads. Compare cells and revisions, inspect typed spatial evidence and download a portable record. [Offline adapters](../research/drawing-sources.md) |
 | [v2.3.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.3.0) | Transfer one active decision to three role views. Import and verify an exported history. Rows whose SKU, machining size or approval is unknown retain those outstanding fields in the production review. A [SQLite staging import](../research/bom-staging.md) validates a review BOM and retains its snapshot. |
 | [v2.4.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.4.0) | Reproduce the first-pass workload on five labelled drawings and compare paired pilot measurements. The first 90 days and six overlapping work packages have explicit acceptance evidence. |
-| [v2.7.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.7.0) | [Trace missed sliding doors](https://rongsenzhang.github.io/leafline-doorset-studio/sliding-doors.html) and compare extra matches and false positives from two frozen recovery stages. |
-| [v2.6.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.6.0) | [Compare recovered doors and false alarms](https://rongsenzhang.github.io/leafline-doorset-studio/door-recall.html), review a detection receipt, then trace doors to project walls and source clauses. |
 | [v2.5.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.5.0) | [Audit the five layers](https://rongsenzhang.github.io/leafline-doorset-studio/audit.html), inspect real public holdouts and project records, compare supplier prices and export a native Excel review BOM. |
+| [v2.6.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.6.0) | [Compare recovered doors and false alarms](https://rongsenzhang.github.io/leafline-doorset-studio/door-recall.html), review a detection receipt, then trace doors to project walls and source clauses. |
+| [v2.7.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.7.0) | [Trace missed sliding doors](https://rongsenzhang.github.io/leafline-doorset-studio/sliding-doors.html) and compare extra matches and false positives from two frozen recovery stages. |
+| [v2.8.0](https://github.com/rongsenzhang/leafline-doorset-studio/releases/tag/v2.8.0) | Trace seven proposal checks into technical review, compare mixed marks and two-stage schedules, and inspect the independent language test and swing-door failures. |
 
 ## Decision boundaries
 

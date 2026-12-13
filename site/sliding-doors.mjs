@@ -9,12 +9,16 @@ async function json(path) {
 const measures = [["Matched doors","tp",count],["False positive boxes","fp",count],["Missed doors","fn",count],
                   ["Recall","recall",pct],["Precision","precision",pct],["F1","f1",pct]];
 function results(report) {
-  const full = byId("variant").value === "v27", all = byId("scope").value === "all";
+  const full = byId("variant").value === "v27", scope = byId("scope");
   const selected = report.stages[byId("variant").value], baseline = report.stages.v26;
-  const [a,b] = [baseline,selected].map(stage => all ? stage.micro : stage.perClass.sliding);
+  const [a,b] = [baseline,selected].map(stage => scope.value === "all" ? stage.micro : stage.perClass[scope.value]);
   byId("model-column").textContent = full ? "v2.7" : "Rescored";
-  byId("comparison-label").textContent = (all ? "All six classes" : "Sliding doors")+" · "+count(b.tp+b.fn)+" labelled doors";
-  byId("gain").textContent = count(b.tp-a.tp)+" additional matches · "+count(b.fp-a.fp)+" additional false boxes.";
+  const population = b.tp + b.fn;
+  byId("comparison-label").textContent = scope.selectedOptions[0].textContent + " · " +
+    count(population) + (population === 1 ? " labelled door" : " labelled doors");
+  byId("gain").textContent = b.tp + b.fp === 0
+    ? "Neither version produces this door type. Precision is undefined."
+    : count(b.tp-a.tp)+" additional matches · "+count(b.fp-a.fp)+" additional false boxes.";
   byId("measurements").replaceChildren(...measures.map(([name,key,fmt]) => {
     const row=document.createElement("tr"), label=document.createElement("th");
     label.scope="row"; label.textContent=name; row.append(label);

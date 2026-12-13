@@ -29,3 +29,17 @@
 #tradeoff svg {display:block;width:min(100%,570px);font:12px var(--sans);fill:var(--muted);margin:14px 0}
 .work-packages li {margin:9px 0}
 @media(max-width:700px){.trial-grid,.trial-days {grid-template-columns:1fr}.trial h1 {font-size:49px}.trial th,.trial td {padding:7px}.trial section {padding:25px 0}}
+#dispatch-chart { margin: 18px 0; padding: 4px 20px; background: white; border: 1px solid var(--rule); }
+#dispatch-chart > div { display: grid; align-items: center; gap: 18px; grid-template-columns: 134px 1fr 165px; padding: 12px 0; }
+#dispatch-chart > div + div { border-top: 1px solid var(--rule); }
+#dispatch-chart > div > span { text-align: right; font-variant-numeric: tabular-nums; }
+.days-track { height: 15px; background: #efefeb; position: relative; }
+.days-track span { display: block; height: 100%; background: var(--green); }
+.days-track span.over-window { background: var(--accent); }
+.days-track i { position: absolute; width: 2px; top: -5px; bottom: -5px; background: var(--ink); }
+#capacity details { margin-bottom: 20px; }
+@media(max-width:650px) {
+  #dispatch-chart { padding: 2px 12px; }
+  #dispatch-chart > div { grid-template-columns: 1fr 1fr; gap: 12px 6px; font-size: 14px; }
+  .days-track { grid-row: 2; grid-column: 1 / -1; }
+}

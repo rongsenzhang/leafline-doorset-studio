@@ -12,10 +12,16 @@ try{
    await page.goto(base.href);
    await page.locator('a[href="audit.html"]').first().click();
    await page.locator("#shown").getByText("17 capabilities shown.").waitFor();
-   for(const [status,num] of [["usable",6],["sample",8],["missing",3],["all",17]]){
+   assert.equal(await page.locator("#audit-version").inputValue(),"v28");
+   for (const [version,usable,sample] of [["v28",5,9],["v24",6,8]]) {
+    await page.locator("#audit-version").selectOption(version);
+    for(const [status,num] of [["usable",usable],["sample",sample],["missing",3],["all",17]]){
      await page.locator("#audit-filter").selectOption(status);
      assert.equal(await page.locator("article.record:visible").count(),num);
    }
+    assert.equal(await page.locator("#standards details").evaluate(e=>e.open),version==="v24");
+   }
+   await page.locator("#audit-version").selectOption("v28");
    await page.locator("#source-query").fill("CF850");
    assert.match(await page.locator("#source-hits").innerText(),/sashlock/i);
    await page.locator("#source-query").fill("unspecifiedxyz");assert.match(await page.locator("#source-hits").innerText(),/No indexed citation/);

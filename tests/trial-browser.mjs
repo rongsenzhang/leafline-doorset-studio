@@ -34,6 +34,21 @@ async function trial(viewport) {
     await page.locator("#targetDays").fill("20");
     assert.match(await page.locator("#capacity-status").innerText(),/0 scheduled batch\(es\) exceed/);
     assert.match(await page.locator("#capacity-table").innerText(),/Technical evidence pending/);
+    await page.locator("#lot-limit").fill("0");
+    assert(await page.locator("#save-dispatch").isDisabled());
+    assert.equal(await page.locator("#dispatch-chart").innerText(),"");
+    await page.locator("#lot-limit").fill("1");
+    await page.locator("#setup-time").fill("35.294117647058826");
+    await page.locator("#capacity details summary").click();
+    const pending=page.waitForEvent("download");
+    await page.locator("#save-dispatch").click();
+    const parts=[];
+    for await(const c of await (await pending).createReadStream()) parts.push(c);
+    const plan=JSON.parse(Buffer.concat(parts).toString("utf8"));
+    assert.equal(plan.comparison.orders,6);
+    assert.equal(plan.comparison.bestSplit.late,0);
+    assert.equal(plan.comparison.bestSplit.lots.length,50);
+    assert.deepEqual(plan.comparison.held,["West Wing D02"]);
     await page.locator("#try-pilot").click();
     await page.locator("#pilot-status").filter({hasText:"8 review records across 3 project/pack pairs"}).waitFor();
     await page.locator("#pilot-file").setInputFiles({name:"anonymous-pilot.csv",mimeType:"text/csv",buffer:Buffer.from(

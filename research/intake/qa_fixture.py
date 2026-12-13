@@ -6,14 +6,14 @@ from xml.sax.saxutils import escape
 import sys
 
 
-def make_pdf(filename):
+def make_pdf(filename, pages=None):
     objects = []
     def obj(value):
         objects.append(value.encode("ascii"))
         return len(objects)
     obj("<< /Type /Catalog /Pages 2 0 R >>")
     obj("<< /Type /Pages /Count 2 /Kids [3 0 R 5 0 R] >>")
-    for i, (level, marks) in enumerate([("Lower", ["D07", "D07", "D08"]), ("Upper", ["D07"])]):
+    for i, (level, marks) in enumerate(pages or [("Lower", ["D07", "D07", "D08"]), ("Upper", ["D07"])]):
         user_unit="/UserUnit 2 " if i else ""
         obj(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 240] {user_unit}/Resources << /Font << /F1 7 0 R >> >> /Contents {4+2*i} 0 R >>")
         content = "BT /F1 13 Tf\n" + "".join(
@@ -31,7 +31,7 @@ def make_pdf(filename):
     filename.write_bytes(result)
 
 
-def make_workbook(filename):
+def make_workbook(filename, marks=None):
     main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
     office = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
     rels = 'http://schemas.openxmlformats.org/package/2006/relationships'
@@ -47,6 +47,14 @@ def make_workbook(filename):
             upper=["Rook","Upper","D07",1,"FD30S" if i==1 else "FD60S",35,926,2040,"Paint","REF",*details]
             data=[["Project","Level","Mark","Quantity","Fire","Acoustic","Width","Height","Finish","Evidence",
                    "Smoke rating","Wall thickness (cm)","Scope of supply","Glazing type","Vision panel","Hardware set","Handing","Requested delivery date"],ground,upper]
+            if marks:
+                data = [data[0]]
+                for level, label in marks:
+                    row = ground.copy()
+                    row[1:3] = [level, label]
+                    if label == "L1-04" and i == 2:
+                        row[4] = "FD60S"
+                    data.append(row)
             xml_rows=[]
             for n,row in enumerate(data,1):
                 cells=''.join(f'<c r="{chr(65+c)}{n}"><v>{val}</v></c>' if isinstance(val,int) else
@@ -55,8 +63,27 @@ def make_workbook(filename):
             archive.writestr(f'xl/worksheets/s{i}.xml',f'<worksheet xmlns="{main}"><sheetData>'+''.join(xml_rows)+'</sheetData></worksheet>')
 
 
+def mixed_marks(dest):
+    # Duplicate text outside the registered floor and unlisted dimensions are decoys.
+    pages = [("Lower", ["G01", "01.12", "101A", "950", "113.A"]),
+             ("Upper", ["L1-04", "113.A", "G01", "2600"])]
+    marks = [("Lower", "G01"), ("Lower", "01.12"), ("Lower", "101A"),
+             ("Upper", "L1-04"), ("Upper", "113.A")]
+    make_pdf(dest/"labels.pdf", pages)
+    make_workbook(dest/"marks.xlsx", marks)
+    lines = ["Project: Rook"]
+    for level, label in marks:
+        rating = "FD60S" if label == "L1-04" else "FD30S"
+        lines.extend(["Level: "+level,
+            f"{label}: Fire {rating}; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF"
+            "; smoke rating Sa; wall thickness 0.1 m; supply scope Complete doorset; glazing Clear glass"
+            "; vision panel VP1; hardware set HS-01; handing right hand; requested delivery date 18/02/2027."])
+    (dest/"clauses.txt").write_text("\n".join(lines)+"\n", encoding="utf-8")
+
+
 def main():
     dest=Path(sys.argv[1]);dest.mkdir(exist_ok=True,parents=True)
+    mixed_marks(dest)
     make_pdf(dest/'rook.pdf');make_workbook(dest/'rook.xlsx')
     remainder=("; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint; evidence REF"
                "; smoke rating S a; wall thickness 0.1 m; glazing Clear glass; vision panel VP1; hardware set HS-01"

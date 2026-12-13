@@ -1,4 +1,4 @@
-import { replayQueue, modelScenario, defaults, analysePilot, scheduleWorkshop } from "./review-trial.mjs";
+import { replayQueue, modelScenario, defaults, analysePilot, scheduleWorkshop, compareBatchPlans } from "./review-trial.mjs";
 
 const el = id => document.getElementById(id);
 const format = new Intl.NumberFormat("en-GB", {maximumFractionDigits:2});
@@ -76,12 +76,13 @@ function update() {
     el("scenario-result").textContent=error.message;
   }
 }
-el("save-scenario").addEventListener("click",()=>{
-  if (!report) return;
-  const a=document.createElement("a"), blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
-  a.href=URL.createObjectURL(blob); a.download="leafline-review-experiment.json";
+function downloadReport(data,name) {
+  if (!data) return;
+  const a=document.createElement("a"), blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  a.href=URL.createObjectURL(blob); a.download=name;
   document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-});
+}
+el("save-scenario").addEventListener("click",()=>downloadReport(report,"leafline-review-experiment.json"));
 for (const id of ["method","cutoff",...Object.keys(defaults)]) el(id).addEventListener("input",update);
 async function readAsset(path) {
   const response=await fetch(path);
@@ -120,20 +121,65 @@ el("pilot-file").addEventListener("change",()=>{
 try { queue=JSON.parse(await readAsset("sample/review-queue.json")); update(); }
 catch(e) { el("queue-result").textContent=e.message; }
 
+function dispatchChart(comparison, target) {
+  const policies=[
+    ["Arrival order", comparison.first],
+    ["Resequenced", comparison.bestWhole],
+    ["Split lots", comparison.bestSplit],
+  ];
+  const max=Math.max(target,...policies.map(([,plan])=>plan.finishDay));
+  const chart=el("dispatch-chart");
+  chart.replaceChildren();
+  for (const [name,plan] of policies) {
+    const row=document.createElement("div");
+    const title=document.createElement("strong"), track=document.createElement("div");
+    const fill=document.createElement("span"), deadline=document.createElement("i");
+    const outcome=document.createElement("span"), sequence=document.createElement("small");
+    title.textContent=name;
+    sequence.textContent=plan.order.map(id=>id.replace("Training batch ","")).join(" → ");
+    title.append(sequence);
+    track.className="days-track";
+    track.setAttribute("aria-hidden","true");
+    fill.style.width=100*plan.finishDay/max+"%";
+    fill.className=plan.late ? "over-window" : "";
+    deadline.style.left=100*target/max+"%";
+    track.append(fill,deadline);
+    outcome.textContent=format.format(plan.finishDay)+" days · "+plan.late+" late";
+    row.append(title,track,outcome);
+    chart.append(row);
+  }
+}
+
 try {
   const jobs=JSON.parse(await readAsset("sample/workshop-batches.json"));
+  let dispatch;
+  el("save-dispatch").onclick=()=>downloadReport(dispatch,"leafline-workshop-comparison.json");
   function showCapacity() {
+    dispatch=null;
+    el("save-dispatch").disabled=true;
+    for (const id of ["dispatch-chart","lot-table","capacity-table","dispatch-summary","capacity-status"]) el(id).replaceChildren();
     try {
       const inputs={prepStations:el("prepStations").valueAsNumber,assemblyStations:el("assemblyStations").valueAsNumber,
         hoursPerDay:el("shopHours").valueAsNumber,targetDays:el("targetDays").valueAsNumber};
-      const run=scheduleWorkshop(jobs,inputs);
+      const maxLot=el("lot-limit").valueAsNumber,setupMinutes=el("setup-time").valueAsNumber;
+      const comparison=compareBatchPlans(jobs,inputs,maxLot,setupMinutes);
+      const run=scheduleWorkshop(jobs,inputs,setupMinutes/60);
+      const difference=comparison.first.finishDay-comparison.bestSplit.finishDay;
+      const effect=Math.abs(difference)<1e-8 ? "at the same time as" :
+        format.format(Math.abs(difference))+" working days "+(difference>0?"earlier than":"later than");
+      el("dispatch-summary").textContent="The split plan finishes "+effect+" arrival order. The vertical line marks day "+inputs.targetDays+". Late counts refer to complete batches.";
+      dispatchChart(comparison,inputs.targetDays);
       el("capacity-status").textContent="Last scheduled batch ends after "+format.format(run.finishDay)+" working days. "+
         run.outsideWindow+" scheduled batch(es) exceed the target. "+run.excluded+" opening is excluded pending review.";
       const station=stage=>stage ? "Station "+stage.station+" · "+format.format(stage.start)+"–"+format.format(stage.finish)+" h" : "Held";
       table(el("capacity-table"),"Workshop schedule",["Batch","Quantity","Preparation","Assembly","Finish day"],
         run.rows.map(r=>[r.id,r.quantity,station(r.prep),station(r.assembly),r.finishDay===null?r.reason:format.format(r.finishDay)]));
-    } catch(e) {el("capacity-status").textContent=e.message;el("capacity-table").replaceChildren();}
+      table(el("lot-table"),"Split plan",["Batch","Lot size","Preparation","Assembly","Finish day"],
+        comparison.bestSplit.lots.map(lot=>[lot.id,lot.quantity,station(lot.prep),station(lot.assembly),format.format(lot.finishDay)]));
+      dispatch={schema:"leafline.workshop-comparison.v1",basis:"Illustrative workload and setup time per process",jobs,inputs,maxLot,setupMinutes,comparison};
+      el("save-dispatch").disabled=false;
+    } catch(e) {el("dispatch-summary").textContent=e.message;}
   }
-  for(const id of ["prepStations","assemblyStations","shopHours","targetDays"]) el(id).addEventListener("input",showCapacity);
+  for(const id of ["prepStations","assemblyStations","shopHours","targetDays","lot-limit","setup-time"]) el(id).addEventListener("input",showCapacity);
   showCapacity();
 } catch(e) {el("capacity-status").textContent=e.message;}

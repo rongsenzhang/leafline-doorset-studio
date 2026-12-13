@@ -1,0 +1,33 @@
+.extraction .dossier-head {max-width: 53rem}
+.extraction h1 {max-width: 15ch}
+.comparison {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule)}
+.comparison div {background: var(--card); padding: 1rem}
+.comparison div:last-child {background: var(--greenbg)}
+.comparison mark {background: var(--redbg); color: var(--accent)}
+.comparison p {font: 1.28rem/1.4 var(--serif); margin: 0}
+.extraction .bench {max-width: 53rem}
+.extraction .bench tfoot {font-weight: 650}
+#filters {max-width: 26rem}
+#ledger details {border-top: 1px solid var(--rule); scroll-margin-top: 1.5rem; margin: 0}
+#ledger summary {padding: .9rem 0}
+#ledger summary span {font-size: .86rem; color: var(--green); margin-left: .7rem}
+#ledger [data-problem=true] summary span {color: var(--accent)}
+#ledger {margin-top: 1rem}
+#ledger blockquote {white-space: pre-wrap; margin: .5rem 0; padding: .8rem 1rem; background: var(--greenbg); font: 1.13rem/1.5 var(--serif)}
+#ledger .citations {padding: 0; list-style: none}
+.citations li {display: grid; grid-template-columns: 1.2fr 2fr 1fr; gap: .2rem .85rem; padding: .5rem 0; border-top: 1px solid var(--rule); font-size: .92rem}
+@media(max-width: 670px) {
+  .comparison, .citations li {grid-template-columns: 1fr}
+  #ledger summary span {display: block; margin: .25rem 0 0 1.1rem}
+  .extraction .bench {table-layout: fixed; font-size: .83rem}
+  .extraction .bench td, .extraction .bench th {padding: .44rem .15rem}
+  .scores th:first-child {width: 21%}
+  .scores thead th:nth-child(n+2):nth-child(-n+4) {width: 8%}
+  .scores thead th:nth-child(5) {width: 23%}
+  .scores td {white-space: nowrap}
+  .matrix th:first-child {width: 35%}
+  .matrix th:last-child {width: 21%}
+}
+@media(max-width: 390px) {
+  .extraction .bench {font-size: .72rem}
+}

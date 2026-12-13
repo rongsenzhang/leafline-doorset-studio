@@ -62,9 +62,65 @@ function node(tag, props) {
 const sheet = byId("sheet"), proposals = byId("proposal"), verdict = byId("verdict");
 const reviewStatus = text => {byId("review-status").textContent = text;};
 let authorIntent = null;
+let workshop = null;
+let locatingMiss = false;
 let observation, backgroundUrl = null, decisions = [], missed = [], sample = false, zoomed = false, revision = 0, drawingRevision = 0;
 
 const stages = {swing:"v2.6 swing geometry",original:"v2.6 sliding detector",rescored:"v2.7 rescored candidate",geometry:"v2.7 new geometry"};
+const tour = byId("stage-tour");
+const tourNames = {original:"Original", rescored:"Rescored", geometry:"New geometry"};
+
+function buildTour() {
+  const buttons = authorIntent.openings.map(opening => {
+    const result = workshop.openings[opening.id];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.mark = opening.id;
+    button.textContent = opening.id + " · " + (tourNames[result.stage] || "Manual review");
+    button.onclick = () => {
+      locatingMiss = result.detectionIndex === null;
+      zoomed = !locatingMiss;
+      if (locatingMiss) {
+        proposals.selectedIndex = -1;
+        byId("author-key").open = true;
+        byId("missed-form").open = true;
+        const [x, y, right, bottom] = opening.box;
+        byId("miss-kind").value = opening.type;
+        byId("miss-x").value = (x + right) / 2;
+        byId("miss-y").value = (y + bottom) / 2;
+      } else {
+        proposals.selectedIndex = result.detectionIndex;
+        byId("missed-form").open = false;
+        byId("author-key").open = false;
+      }
+      draw();
+    };
+    return button;
+  });
+  tour.querySelector(".stage-picker").replaceChildren(...buttons);
+}
+
+function updateTour(selected) {
+  tour.hidden = !(sample && backgroundUrl && workshop && workshop.drawingSha256 === observation.source.sha256);
+  byId("jump-to-miss").hidden = tour.hidden || !locatingMiss;
+  if (tour.hidden) return;
+  for (const button of tour.querySelectorAll("button")) {
+    const mark = button.dataset.mark;
+    const result = workshop.openings[mark];
+    const current = locatingMiss ? result.detectionIndex === null : result.detectionIndex === selected;
+    button.setAttribute("aria-pressed", String(current));
+    if (!current) continue;
+    const messages = {
+      original: "The original sliding detector found this two-panel door.",
+      rescored: "A candidate existed. Local track and panel evidence brought it back at rescoring.",
+      geometry: "The best original box overlapped the key by " + percent(result.bestRawV26IoU) +
+        " (IoU), below the 50% match threshold. A new template found the single leaf and travel arrow at " +
+        percent(result.matchedIoU) + " IoU."
+    };
+    byId("stage-note").textContent = mark + " · " + (messages[result.stage] ||
+      "The detector missed this opening. Check the dashed outline and confirm its centre under “Record a missed door”.");
+  }
+}
 function validScore(d, newer) {
   if (!newer) return d.scoreKind === (d.type === "sliding" ? "forest-vote" : "log-likelihood-ratio");
   if (d.type !== "sliding") return d.stage === "swing" && d.scoreKind === "log-likelihood-ratio";
@@ -96,12 +152,13 @@ function draw() {
   let region = [left, top, width, height];
   if (zoomed && selectedBox) {
     const [x1,y1,x2,y2] = selectedBox;
-    const side = Math.max(x2-x1,y2-y1) * 2;
-    const w = Math.min(width,side), h = Math.min(height,side);
+    const side = Math.max(x2-x1,y2-y1);
+    const w = Math.min(width,side*1.5), h = Math.min(height,Math.max(side*.56,(y2-y1)*1.5));
     region = [Math.min(left+width-w,Math.max(left,(x1+x2-w)/2)),Math.min(top+height-h,Math.max(top,(y1+y2-h)/2)),w,h];
   }
   sheet.setAttribute("viewBox", region.join(" "));
   byId("zoom").disabled = !selectedBox;
+  byId("zoom").hidden = locatingMiss;
   byId("zoom").setAttribute("aria-pressed",String(zoomed));
   byId("zoom").textContent = zoomed ? "Show full drawing" : "Zoom to selected door";
   sheet.replaceChildren();
@@ -109,10 +166,11 @@ function draw() {
   if (image) sheet.append(image);
   for (const [i, detection] of observation.detections.entries()) {
     const [x,y,right,bottom] = detection.box;
-    const focus = selected === i;
+    const focus = !locatingMiss && selected === i;
     const rect = node("rect",{x,y,width:right-x,height:bottom-y,stroke:focus?"#a3332c":"#456655",fill:focus?"#bd4a3030":"#395e4914"});
-    rect.addEventListener("click",() => {if (!byId("missed-form").open) {proposals.selectedIndex = i; draw();}});
-    const text = node("text",{x,y:Math.max(top+region[3]*.035,y-region[3]*.012),"font-size":region[3]*.036,"pointer-events":"none"});
+    rect.addEventListener("click",() => {if (!byId("missed-form").open) {locatingMiss=false; proposals.selectedIndex = i; draw();}});
+    const typeSize = Math.max(region[3]*.036, region[2]*.031);
+    const text = node("text",{x,y:Math.max(top+typeSize,y-typeSize*.5),"font-size":typeSize,"pointer-events":"none"});
     text.textContent = String(i+1);
     sheet.append(rect,text);
   }
@@ -123,15 +181,21 @@ function draw() {
     for (const item of authorIntent.openings) {
       const [x,y,end,bottom] = item.box;
       sheet.append(node("rect",{x,y,width:end-x,height:bottom-y,stroke:"#226285","stroke-dasharray":"4 3",fill:"none","pointer-events":"none"}));
-      const caption = node("text",{x,y:Math.min(top+height,bottom+region[3]*.046),"font-size":region[3]*.036,"pointer-events":"none"});
+      const size = Math.max(region[3]*.036, region[2]*.031);
+      const caption = node("text",{x,y:Math.min(top+height,bottom+size*1.3),"font-size":size,"pointer-events":"none"});
       caption.style.fill="#204f70";caption.textContent=item.id;sheet.append(caption);
     }
   }
   const current = observation.detections[selected];
-  verdict.disabled = !current;
-  if (current) {
+  updateTour(selected);
+  verdict.disabled = !current || locatingMiss;
+  if (locatingMiss) {
+    verdict.selectedIndex = -1;
+    byId("proposal-detail").textContent = "The missing door has no detector proposal. Record it separately below.";
+  } else if (current) {
     verdict.value = decisions[selected];
-    byId("proposal-detail").textContent = (current.stage ? stages[current.stage]+" · " : "") + labels[current.type] + " · box [" + current.box.join(", ") + "] · " + current.scoreKind + " score " + current.score.toFixed(3) + ".";
+    const measure = current.scoreKind.replaceAll("-", " ");
+    byId("proposal-detail").textContent = (current.stage ? stages[current.stage]+" · " : "") + labels[current.type] + " · box [" + current.box.join(", ") + "] · " + measure + " " + current.score.toFixed(3) + ".";
   } else byId("proposal-detail").textContent = "The detector proposed no doors. You can still record a missed opening.";
   byId("drawing-label").textContent = (sample ? "Original example" : "Local receipt") + " · " + observation.detections.length + " proposals · " + (image ? "source drawing matched by SHA-256" : "boxes only; attach the matching SVG for linework");
   byId("manual-list").replaceChildren(...missed.map((mark,i) => {
@@ -145,13 +209,21 @@ function draw() {
 function loadObservation(o, isSample) {
   if (!validObservation(o)) throw Error("This file is not a valid v2.6 or v2.7 vector detector receipt.");
   byId("author-key").open=false;
-  observation=o; sample=isSample; zoomed=false; decisions=o.detections.map(() => "pending"); missed=[];
+  observation=o; sample=isSample; zoomed=false; locatingMiss=false; decisions=o.detections.map(() => "pending"); missed=[];
+  byId("missed-form").open=false;
   changeBackground(null);
-  proposals.replaceChildren(...o.detections.map((d,i) => new Option((i+1) + " · " + labels[d.type], i)));
+  proposals.replaceChildren(...o.detections.map((d,i) => {
+    const opening = isSample && workshop && authorIntent.openings.find(entry =>
+      workshop.openings[entry.id].detectionIndex === i
+    );
+    const label = opening ? "Door " + opening.id + " · " + tourNames[d.stage] : labels[d.type];
+    return new Option((i+1) + " · " + label, i);
+  }));
   proposals.disabled = !o.detections.length;
   const rescue = o.detections.findIndex(d => d.stage === "geometry" || d.stage === "rescored");
   const slider = rescue >= 0 ? rescue : o.detections.findIndex(d => d.type === "sliding");
   if (slider >= 0) proposals.selectedIndex = slider;
+  if (isSample && workshop) proposals.selectedIndex = workshop.openings.D.detectionIndex;
   for (const id of ["download","drawing","add-miss"]) byId(id).disabled=false;
   for (const id of ["miss-x","miss-y","drawing"]) byId(id).value="";
   draw();
@@ -166,22 +238,39 @@ async function attachDrawing(file, token, candidate) {
   draw();
   reviewStatus("Source drawing verified.");
 }
-const example27 = new URLSearchParams(location.search).get("example") === "v27";
-const base = example27 ? "sample/v27/slider-detail" : "sample/v26/reviewer-plan";
+const exampleId = new URLSearchParams(location.search).get("example");
+const fourDoors = exampleId === "v27" || exampleId === "v28";
+const example27 = fourDoors || exampleId === "v27-original";
+const base = fourDoors ? "sample/v28/slider-detail" :
+  example27 ? "sample/v27/slider-detail" : "sample/v26/reviewer-plan";
 if (example27) {
   byId("intent").href = base + ".intent.json";
-  byId("intent").textContent = "See the three authored opening locations.";
-  byId("review").querySelector("h2").textContent = "Check the v2.7 detector receipt.";
+  byId("intent").textContent = "Authored opening key";
+  byId("review").querySelector("h2").textContent = fourDoors ? "Four doors, three detections." : "Original three-door exercise.";
+  const intro = byId("review-intro");
+  if (fourDoors) {
+    intro.firstChild.textContent = "These boxes were computed offline by the v2.7 Python detector. Select an opening on the original drawing to inspect its result, then mark the missing door. ";
+    const proof = document.createElement("a");
+    proof.href = base + ".replay.json";
+    proof.textContent = "Replay evidence";
+    intro.append(" · ", proof);
+  }
 }
 async function example() {
   const token = ++revision, candidate = ++drawingRevision;
   try {
-    const [record,svg,intent] = await Promise.all([
+    const [record,svg,intent,replay] = await Promise.all([
       read(base+".observations.json").then(r=>r.json()), read(base+".svg").then(r=>r.blob()),
-      example27 ? read(base+".intent.json").then(r=>r.json()) : null
+      example27 ? read(base+".intent.json").then(r=>r.json()) : null,
+      fourDoors ? read(base+".replay.json").then(r=>r.json()) : null
     ]);
     if (revision !== token) return;
+    if (replay && (replay.drawingSha256 !== record.source.sha256 || intent.source.sha256 !== replay.drawingSha256)) {
+      throw Error("The example files refer to different drawings. Refresh to load the current release.");
+    }
     authorIntent = intent;
+    workshop = replay;
+    if (workshop) buildTour();
     byId("key-locations").replaceChildren(...(intent?.openings || []).map(item => {
       const li=document.createElement("li");
       const [x,y,end,bottom]=item.box;
@@ -195,8 +284,8 @@ async function example() {
 }
 byId("author-key").ontoggle = draw;
 byId("example").onclick = example;
-byId("zoom").onclick = () => {zoomed=!zoomed;draw();};
-proposals.onchange = draw;
+byId("zoom").onclick = () => {locatingMiss=false;zoomed=!zoomed;draw();};
+proposals.onchange = () => {locatingMiss=false;draw();};
 verdict.onchange = () => {decisions[proposals.selectedIndex]=verdict.value; reviewStatus("Review decision recorded in this tab.");};
 byId("receipt").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
@@ -227,6 +316,9 @@ byId("add-miss").onclick = () => {
   const [left,top,w,h] = observation.source.viewBox;
   if (!Number.isFinite(x) || !Number.isFinite(y) || x<left || x>left+w || y<top || y>top+h) {
     reviewStatus("Enter a centre inside the source viewBox [" + [left,top,w,h].join(", ") + "]."); return;
+  }
+  if (missed.some(mark => mark.centre[0] === x && mark.centre[1] === y)) {
+    reviewStatus("A missed door is already recorded at this centre."); return;
   }
   missed.push({type:byId("miss-kind").value,centre:[x,y],status:"review-required"});
   byId("miss-x").value=""; byId("miss-y").value=""; draw();reviewStatus("Missed door recorded for technical review.");

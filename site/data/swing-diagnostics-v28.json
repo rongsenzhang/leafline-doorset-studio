@@ -1,0 +1,116 @@
+{
+  "schema": "leafline.swing-error-partition.v28",
+  "testCrops": 3283,
+  "testArchiveSha256": "852913e44689de75c277d90cf28684a68aa967cceb30ebe566fe12bdcc18310f",
+  "holdoutSha256": "e43f6a7b0af344de198909975dad60e86cfeeac8fb963d7c30da0896e81fef20",
+  "splitSha256": "a0626ef577b7cef536a7e2dc05ffec4ad0aa1972e6a2b2165c25da01e26db698",
+  "baseModelSha256": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2",
+  "codeSha256": {
+    "diagnose_swing.py": "45291036d5ad7391233a5dcda38afe6c316befd6f3be3a0909890201c5aa8f2b",
+    "run.py": "bd377b743e636d44bcb6b0500150df59742cde722ac2630f65160ea96fbf7081",
+    "vector.py": "73fe84057ace1fb915ed707cc5f14fc01e60fe21e2fed16e3ec9b02fe45770df",
+    "cad.py": "5a8ed571c486a053f587880ac7bb19a327d190bfcac367f266a01267f87611d0"
+  },
+  "protocol": {
+    "match": "One-to-one within class at IoU >= 0.50, highest overlap first per prediction.",
+    "minimumScore": -2,
+    "suppression": "In rank order, reject a shared arc first, then overlap above 0.55 IoU. Report the blocker of the highest-ranked qualifying box for each suppressed label.",
+    "otherTypeRawOnly": "Subset of labels with no qualifying same-type proposal. An opposite swing proposal reached 0.50 IoU.",
+    "falseBoxes": "For an unmatched prediction, look for IoU >= 0.50 in order: already used same type, opposite swing type, other door type, none."
+  },
+  "perClass": {
+    "single": {
+      "tp": 5487,
+      "fp": 1819,
+      "fn": 2311,
+      "coverage": {
+        "labels": 7798,
+        "typedProposal": 5969,
+        "scorePass": 5519,
+        "afterSuppression": 5513,
+        "matched": 5487
+      },
+      "misses": {
+        "noTypedProposal": 1829,
+        "belowScore": 450,
+        "suppressed": 6,
+        "lostAssignment": 26
+      },
+      "otherTypeRawOnlyWithinNoTypedProposal": 4,
+      "topCandidateBlockerWithinSuppressed": {
+        "sharedArcSameType": 0,
+        "sharedArcOtherType": 6,
+        "overlapSameType": 0,
+        "overlapOtherType": 0
+      },
+      "falseBoxes": {
+        "alreadyUsed": 3,
+        "otherSwing": 573,
+        "otherDoor": 0,
+        "noDoorOverlap": 1243
+      }
+    },
+    "double": {
+      "tp": 2904,
+      "fp": 190,
+      "fn": 1871,
+      "coverage": {
+        "labels": 4775,
+        "typedProposal": 3090,
+        "scorePass": 2962,
+        "afterSuppression": 2912,
+        "matched": 2904
+      },
+      "misses": {
+        "noTypedProposal": 1685,
+        "belowScore": 128,
+        "suppressed": 50,
+        "lostAssignment": 8
+      },
+      "otherTypeRawOnlyWithinNoTypedProposal": 602,
+      "topCandidateBlockerWithinSuppressed": {
+        "sharedArcSameType": 2,
+        "sharedArcOtherType": 48,
+        "overlapSameType": 0,
+        "overlapOtherType": 0
+      },
+      "falseBoxes": {
+        "alreadyUsed": 0,
+        "otherSwing": 2,
+        "otherDoor": 2,
+        "noDoorOverlap": 186
+      }
+    }
+  },
+  "combined": {
+    "tp": 8391,
+    "fp": 2009,
+    "fn": 4182,
+    "coverage": {
+      "labels": 12573,
+      "typedProposal": 9059,
+      "scorePass": 8481,
+      "afterSuppression": 8425,
+      "matched": 8391
+    },
+    "misses": {
+      "noTypedProposal": 3514,
+      "belowScore": 578,
+      "suppressed": 56,
+      "lostAssignment": 34
+    },
+    "otherTypeRawOnlyWithinNoTypedProposal": 606,
+    "topCandidateBlockerWithinSuppressed": {
+      "sharedArcSameType": 2,
+      "sharedArcOtherType": 54,
+      "overlapSameType": 0,
+      "overlapOtherType": 0
+    },
+    "falseBoxes": {
+      "alreadyUsed": 3,
+      "otherSwing": 575,
+      "otherDoor": 2,
+      "noDoorOverlap": 1429
+    }
+  }
+}

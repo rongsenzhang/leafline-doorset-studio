@@ -43,7 +43,7 @@ export function evaluateHardwareCase({ widthBasis, widthMm, weightKg } = {}) {
   } else if ([width, weight].some((field) => !["at", "below"].includes(field.state))) {
     status = "clarify";
   }
-  return { status, width, weight };
+  return { status, width, weight, approval: { customerQuote: false, production: false } };
 }
 
 const outcomes = {
@@ -56,8 +56,8 @@ const outcomes = {
     action: "Estimating should obtain the missing or corrected leaf measurements and repeat this check before pricing the closer.",
   },
   within: {
-    title: "Within the two published limits",
-    action: "Technical should confirm the mounting arrangement and the evidence for the complete doorset before releasing this line for pricing.",
+    title: "Within headline limits · review required",
+    action: "Keep this line unpriced. Technical must verify the fitting position and the fire and smoke evidence for the complete doorset.",
   },
 };
 
@@ -88,7 +88,7 @@ export function mountHardwareCase(root) {
       <header class="hardware-heading">
         <span class="kicker">D05 · Component review</span>
         <h1 id="hardware-title">Check the proposed closer</h1>
-        <p>Compare the moving door leaf with the two maxima published for the ZOO ZDC0024 overhead closer. A structural opening or frame measurement needs a separate leaf dimension.</p>
+        <p>D05 checks the original Zoo ZDC0024. Use the moving leaf’s dimensions and weight. The published maxima give an initial screen only.</p>
       </header>
       <div class="hardware-case-grid">
         <section class="hardware-entry" aria-labelledby="hardware-input-title">
@@ -121,10 +121,13 @@ export function mountHardwareCase(root) {
         </section>
       </div>
       <section class="hardware-reference" aria-labelledby="hardware-source-title">
-        <h2 id="hardware-source-title">Published limits</h2>
+        <h2 id="hardware-source-title">Which model is specified?</h2>
         <div>
-          <p><strong>1,100 mm</strong> maximum door width and <strong>80 kg</strong> maximum weight. The component sheet covers the ZDC0024, closing force EN 2–4. Final selection also requires assembly-specific fire, smoke and mounting evidence for the request.</p>
-          <a href="${source}">ZOO Hardware technical sheet, page 1 · Decrobond downloads ↗</a>
+          <p><strong>ZDC0024 · D05.</strong> The original sheet lists maxima of 1,100 mm and 80 kg. Obtain the mounting limits for the exact closer before selection.</p>
+          <a href="${source}">Original component sheet · Decrobond, page 1 ↗</a>
+          <p class="hardware-variant"><strong>ZDC0024A · Separate example.</strong> Zoo gives fitting-specific limits for the A series. Door-mounted on the push side (Fig 6), the maxima are 950 mm and 60 kg. The next example uses its own leaf measurements.</p>
+          <a href="https://store.zoohardware.co.uk/document/17839/zdc0024a_datasheet_v2-1.pdf#page=1">A-series technical sheet · Zoo, page 1 ↗</a><br>
+          <a href="assembly.html#combined" data-mounting-example>Compare A-series fitting positions →</a>
         </div>
       </section>
     </article>`;

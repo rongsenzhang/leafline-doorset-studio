@@ -117,6 +117,13 @@
   display: inline-block;
   margin-top: 7px;
 }
+.hardware-reference .hardware-variant {
+  margin-top: 16px;
+}
+.hardware-reference [data-mounting-example] {
+  font-weight: 650;
+  padding-block: 8px;
+}
 .hardware-announcement {
   position: absolute;
   width: 1px;

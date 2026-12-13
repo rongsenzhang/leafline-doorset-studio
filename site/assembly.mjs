@@ -1,3 +1,5 @@
+import { assemblyRules, combinedDefaults, combinedExamples, combinedGroups, combinedStorageKey, evaluateCombined } from "./assembly-combined.mjs";
+
 /** Local educational review of selected evidence. Only a human can assess the complete configuration. */
 const blue = "https://decrobond.co.uk/wp-content/uploads/2023/04/Global-Assessment-Blue60.pdf";
 const record = (title, issuer, date, locator, href) => ({ title, issuer, date, locator, href });
@@ -51,7 +53,11 @@ const fields = {
     reviewDate, ...transitionFields,
   ],
 };
-const titles = { D03: "Acoustic requirement", D08: "FD90 core and hardware", D11: "Blue 60 installation detail" };
+const cases = {
+  D03: {title: "Acoustic requirement", assess: acoustic},
+  D08: {title: "FD90 core and hardware", assess: integrity},
+  D11: {title: "Blue 60 installation detail", assess: installation},
+};
 const storageKey = (opening) => "leafline.assembly.v1." + opening;
 function getFields(opening) {
   if (!Object.hasOwn(fields, opening)) throw new RangeError("Unknown assembly opening");
@@ -101,11 +107,11 @@ function saveInputs(opening, values) {
 }
 function check(id, state, owner, summary, ...sourceIds) { return { id, state, owner, summary, sourceIds }; }
 
-function acoustic(v) {
+function acoustic(v, opening) {
   const src = "DS-RANGE";
-  const c = (id, state, owner, summary, ...sources) => check("D03-" + id, state, owner, summary, "CASE-D03", ...sources);
+  const c = (id, state, owner, summary, ...sources) => check(opening + "-" + id, state, owner, summary, "CASE-" + opening, ...sources);
   const target = !v.targetDb ? c("target", "missing", "Estimating", "Ask the customer for the missing acoustic target.", src)
-    : [38,40,41,43].includes(Number(v.targetDb)) ? c("target", "within", "Estimating", v.targetDb + " dB appears as a catalogue option. Match the descriptor and proposed assembly separately.", src)
+    : assemblyRules.catalogueDb.includes(Number(v.targetDb)) ? c("target", "within", "Estimating", v.targetDb + " dB appears as a catalogue option. Match the descriptor and proposed assembly separately.", src)
     : c("target", "missing", "Estimating", "The range page does not list that exact number. Ask whether the target is a minimum and obtain supporting data.", src);
   const comparable = v.descriptor === "Rw" && v.scope === "doorset";
   let scope;
@@ -125,15 +131,15 @@ function application(v, opening) {
   const cite = (state, text) => check(opening + "-route", state, "Compliance", text, "ADB-2029");
   if (v.jurisdiction !== "england") return cite("missing", "Confirm the project's jurisdiction and its applicable approval route. The cited guidance concerns England.");
   if (!v.noticeDate || !v.reviewDate) return cite("missing", "Record the review date and building notice or full-plans application date to examine the England transition.");
-  if (v.noticeDate >= "2029-09-02") return cite("review", "The entered notice or application falls on or after 2 September 2029. Confirm the applicable fire-resistance classification and obtain its independent evidence.");
-  if (v.reviewDate < "2029-09-02") return cite("review", "This review precedes the England guidance change. Confirm the applicable project route and revisit the transition if the programme changes.");
+  if (v.noticeDate >= assemblyRules.england.change) return cite("review", "The entered notice or application falls on or after 2 September 2029. Confirm the applicable fire-resistance classification and obtain its independent evidence.");
+  if (v.reviewDate < assemblyRules.england.change) return cite("review", "This review precedes the England guidance change. Confirm the applicable project route and revisit the transition if the programme changes.");
   if (v.progress === "evidenced") return cite("review", "Prior notice and timely sufficient progress are reported. Compliance must verify the evidence and the transition conditions.");
   if (v.progress === "late") return cite("review", "The recorded progress falls outside the transitional period. Obtain the applicable classification evidence for this project.");
   return cite("missing", "The earlier notice alone leaves the route unresolved. Establish whether work was sufficiently progressed before 2 March 2030.");
 }
 
-function integrity(v) {
-  const c = (id, state, owner, text, ...ids) => check("D08-" + id, state, owner, text, "CASE-D08", ...ids);
+function integrity(v, opening) {
+  const c = (id, state, owner, text, ...ids) => check(opening + "-" + id, state, owner, text, "CASE-" + opening, ...ids);
   const cert = "IFCC-15", register = "IFCC-REGISTER";
   let core;
   if (v.core === "unknown" || v.rating === "unknown") core = c("core", "missing", "Technical", "Confirm the proposed core family and requested integrity rating.", cert, register);
@@ -150,7 +156,7 @@ function integrity(v) {
   else lock = c("lock", v.rating === "FD90" ? "outside" : "within", "Technical", v.rating === "FD90"
     ? "The ZDL7260SS sheet records timber door tests at 30 and 60 minutes. The proposed FD90 combination needs its own evidence."
     : "The ZDL7260SS sheet lists a 60-minute timber door test. Technical must still match the fitting and doorset configuration.", "ZOO-LOCK");
-  const dated = v.reviewDate >= "2026-07-22" && v.reviewDate <= "2029-04-16";
+  const dated = v.reviewDate >= assemblyRules.certificate.revised && v.reviewDate <= assemblyRules.certificate.printedEnd;
   return [core,lock,
     c("certificate", dated ? "review" : "missing", "Compliance", dated
       ? "The review date is within the printed issue 15 period. The issuer lookup recorded on 10 December 2026 listed Decrobond as certificated / approved. Recheck the live register at use."
@@ -158,19 +164,20 @@ function integrity(v) {
     c("configuration", v.projectReference ? "review" : "missing", "Technical", v.projectReference
       ? "Review " + v.projectReference + " for the proposed leaf, frame, glazing, hardware and any separate smoke requirement."
       : "Request the controlled report for this exact assembly and separate smoke evidence if required.", cert),
-    application(v,"D08")];
+    application(v, opening)];
 }
 
-function installation(v) {
-  const c = (id, state, owner, text, ...ids) => check("D11-" + id, state, owner, text, "CASE-D11", ...ids);
+function installation(v, opening) {
+  const c = (id, state, owner, text, ...ids) => check(opening + "-" + id, state, owner, text, "CASE-" + opening, ...ids);
   const scope = "BLUE-SCOPE";
-  const rated = ["FD30","FD60"].includes(v.rating);
-  const minimum = v.rating === "FD30" ? 80 : 100;
+  const { minimumDepthMm, gapMm, firstFullMonth, expiryMonth } = assemblyRules.blue60;
+  const rated = Object.hasOwn(minimumDepthMm, v.rating);
+  const minimum = minimumDepthMm[v.rating];
   const frame = !rated || !v.depthMm
     ? c("depth", "missing", "Technical", "Supply the frame depth and an FD30 or FD60 assessment basis before comparing depths.",scope)
     : c("depth", Number(v.depthMm) < minimum ? "outside" : "within", "Technical", "Entered frame depth " + v.depthMm + " mm. Revision A specifies at least " + minimum + " mm for " + v.rating + "; the doorset evidence may require a deeper frame.",scope);
-  const gapFits = v.gapMm && Number(v.gapMm) >= 5 && Number(v.gapMm) <= 30;
-  const documentCurrent = v.reviewDate >= "2022-06-01" && v.reviewDate < "2027-05-01";
+  const gapFits = v.gapMm && Number(v.gapMm) >= gapMm[0] && Number(v.gapMm) <= gapMm[1];
+  const documentCurrent = v.reviewDate >= firstFullMonth && v.reviewDate < expiryMonth;
   return [
     c("system", rated ? "within" : v.rating === "unknown" ? "missing" : "outside", "Technical", rated ? "Revision A covers FD30 and FD60 timber door assemblies within its specified conditions." : "Identify evidence covering the requested rating. Revision A covers FD30 and FD60.",scope),
     frame,
@@ -188,15 +195,15 @@ function installation(v) {
     c("assembly", v.projectReference ? "review" : "missing", "Technical", v.projectReference
       ? "Review " + v.projectReference + " for this assembly, surrounding wall and permitted fire stopping, packers and fixings."
       : "Request doorset-specific fire evidence. Where an engineering assessment supports the door design it must permit this foam technique.",scope),
-    application(v,"D11")];
+    application(v, opening)];
 }
 
 export function evaluateAssembly(opening, overrides = {}) {
   const inputs = { ...assemblyDefaults(opening), ...validated(opening, overrides) };
-  const checks = opening === "D03" ? acoustic(inputs) : opening === "D08" ? integrity(inputs) : installation(inputs);
+  const checks = cases[opening].assess(inputs, opening);
   const blockers = checks.filter(c => c.state === "outside" || c.state === "missing");
   return {
-    opening, title: titles[opening], inputs, reviewDate: inputs.reviewDate || null, checks,
+    opening, title: cases[opening].title, inputs, reviewDate: inputs.reviewDate || null, checks,
     status: blockers.some(c => c.state === "outside") ? "hold" : blockers.length ? "clarify" : "review",
     sourceIds: [...new Set(checks.flatMap(c => c.sourceIds))],
     owners: [...new Set((blockers.length ? blockers : checks).map(c => c.owner))],
@@ -217,12 +224,12 @@ function makeLink(source) {
   a.href = source.href;
   return a;
 }
-function evidenceDetails(checkItem) {
+function evidenceDetails(checkItem, sources = assemblySources) {
   const detail = el("details", undefined, "ar-finding-sources");
   detail.append(el("summary", "Evidence for this finding"));
   const list = el("ul");
   for (const id of checkItem.sourceIds) {
-    const source = assemblySources[id];
+    const source = sources[id];
     const item = el("li");
     item.append(makeLink(source), el("span", [source.locator, source.issuer, source.date].join(" · ")));
     list.append(item);
@@ -230,7 +237,27 @@ function evidenceDetails(checkItem) {
   detail.append(list);
   return detail;
 }
+const combinedDraftKey = combinedStorageKey + ".draft";
+function previousCombined() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(combinedDraftKey));
+    return stored && typeof stored === "object" ? evaluateCombined(stored).inputs : combinedDefaults;
+  } catch {
+    return combinedDefaults;
+  }
+}
+function saveCombined(inputs, key = combinedDraftKey) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(inputs));
+    return true;
+  } catch {
+    return false;
+  }
+}
 function editor(article, opening) {
+  const combined = opening === "combined";
+  const initial = combined ? previousCombined() : readAssemblyInputs(opening);
+  const activeFields = combined ? combinedGroups.flatMap(group => group.fields) : getFields(opening);
   const target = article.querySelector(".ar-interactive");
   const layout = el("div", undefined, "ar-grid");
   const form = el("form", undefined, "ar-form");
@@ -238,11 +265,19 @@ function editor(article, opening) {
   form.append(el("h3", "Enquiry details"));
   form.append(el("p", "Change the authored inputs below. A reference records what a reviewer should inspect.", "ar-intent"));
   const controls = {};
-  const context = el("details", undefined, "ar-context");
-  context.append(el("summary", "Project dates and jurisdiction"));
-  const contextKeys = ["reviewDate", ...transitionFields.map(f => f.key)];
-  const initial = readAssemblyInputs(opening);
-  for (const f of getFields(opening)) {
+  const groups = combined ? combinedGroups : [{
+    title: "Project dates and jurisdiction",
+    fields: [reviewDate, ...transitionFields].filter(f => activeFields.some(a => a.key === f.key)),
+  }];
+  const groupContainers = new Map();
+  for (const group of groups) {
+    if (!group.fields.length) continue;
+    const panel = el("details", undefined, "ar-context");
+    panel.open = combined && group === groups[0];
+    panel.append(el("summary", group.title));
+    for (const field of group.fields) groupContainers.set(field.key, panel);
+  }
+  for (const f of activeFields) {
     const label = el("label", f.label, "ar-field");
     const input = el(f.options ? "select" : "input");
     input.name = f.key;
@@ -258,6 +293,7 @@ function editor(article, opening) {
       input.autocomplete = "off";
       if (f.type === "number") input.inputMode = "decimal";
       if (f.type === "reference") input.maxLength = 80;
+      if (f.type === "mark") input.maxLength = 32;
     }
     input.value = initial[f.key];
     label.htmlFor = input.id;
@@ -267,10 +303,10 @@ function editor(article, opening) {
     error.hidden = true;
     input.setAttribute("aria-describedby", error.id);
     label.append(error);
-    (contextKeys.includes(f.key) ? context : form).append(label);
+    (groupContainers.get(f.key) ?? form).append(label);
     controls[f.key] = { input, error };
   }
-  if (context.childElementCount > 1) form.append(context);
+  for (const panel of new Set(groupContainers.values())) form.append(panel);
   const reset = el("button", "Reset this example", "button secondary");
   reset.type = "button";
   const persistence = el("p", "Edits and report identifiers stay in this browser tab.", "ar-small");
@@ -285,30 +321,73 @@ function editor(article, opening) {
   announcement.setAttribute("role", "status");
   announcement.setAttribute("aria-atomic", "true");
   const handover = el("a", "Open " + opening + " handover →", "button secondary ar-handover");
-  handover.href = "handover.html#assembly-" + opening;
-  ledger.append(cap, heading, summary, items, handover, announcement);
+  const storageError = el("p", "", "ar-error");
+  storageError.setAttribute("role", "alert");
+  handover.href = combined ? "handover.html#combined" : "handover.html#assembly-" + opening;
+  ledger.append(cap, heading, summary, items, handover, storageError, announcement);
+  if (combined) {
+    const presets = article.querySelector(".ar-presets");
+    presets.hidden = false;
+    for (const button of presets.querySelectorAll("[data-example]")) {
+      button.addEventListener("click", () => load(combinedExamples[button.dataset.example]));
+    }
+    handover.addEventListener("click", event => {
+      const report = evaluateCombined(values());
+      if (!report.opening || !saveCombined(report.inputs, combinedStorageKey)) {
+        event.preventDefault();
+        storageError.textContent = "Use a valid opening mark and allow tab storage to transfer the current inputs.";
+      }
+    });
+    const jump = el("button", "See findings ↓", "button secondary ar-jump");
+    jump.type = "button";
+    heading.tabIndex = -1;
+    jump.addEventListener("click", () => heading.focus());
+    form.prepend(jump);
+  }
   layout.append(form,ledger);
   target.replaceChildren(layout);
   article.querySelector(".ar-static").hidden = true;
 
+  function values() {
+    return Object.fromEntries(Object.entries(controls).map(([key, {input}]) => [key, input.value]));
+  }
+
   function update(save) {
-    const raw = Object.fromEntries(Object.entries(controls).map(([key, {input}]) => [key, input.value]));
-    const clean = validated(opening, raw);
-    for (const f of getFields(opening)) {
+    const raw = values();
+    const report = combined ? evaluateCombined(raw) : evaluateAssembly(opening, raw);
+    const clean = report.inputs;
+    for (const f of activeFields) {
       const { input, error } = controls[f.key];
       const invalid = Boolean(input.value.trim()) && clean[f.key] === "";
       input.setAttribute("aria-invalid", String(invalid));
       error.hidden = !invalid;
-      error.textContent = invalid ? (f.type === "number" ? "Enter a positive number with up to six decimal places." : "Use a reference beginning with a letter or digit, followed by letters, digits, spaces, dots, dashes, underscores or slashes.") : "";
+      const hint = f.type === "number" ? "Enter a positive number with up to " + (combined ? "three" : "six") + " decimal places."
+        : f.type === "mark" ? "Start with a letter or digit and use letters, digits, dots, dashes, underscores or slashes."
+        : "Enter a document reference beginning with a letter or digit. Leave it blank if unconfirmed.";
+      error.textContent = invalid ? hint : "";
     }
-    if (save && !saveInputs(opening,raw)) persistence.textContent = "Tab storage is unavailable. Edits last while this page stays open.";
-    const report = evaluateAssembly(opening,raw);
+    if (save && !(combined ? saveCombined(clean) : saveInputs(opening, raw))) persistence.textContent = "Tab storage is unavailable. Edits last while this page stays open.";
+    if (combined) {
+      storageError.textContent = "";
+      cap.textContent = (report.opening || "Opening mark required") + " · Evidence findings";
+      handover.textContent = "Open team handover →";
+      handover.hidden = !report.opening;
+      for (const button of article.querySelectorAll("[data-example]")) {
+        const preset = combinedExamples[button.dataset.example];
+        button.setAttribute("aria-pressed", String(activeFields.every(f => preset[f.key] === clean[f.key])));
+      }
+    }
     ledger.dataset.status = report.status;
     heading.textContent = statusLabels[report.status];
     const outside = report.checks.filter(c => c.state === "outside").length;
     const missing = report.checks.filter(c => c.state === "missing").length;
     const counts = [outside + " outside scope", missing + " needing evidence"].join(" · ");
     summary.textContent = counts + ". Production release requires an authorised configuration review.";
+    if (combined) {
+      const feedback = article.querySelector(".ar-feedback");
+      feedback.dataset.status = report.status;
+      feedback.textContent = (report.opening || "Mark required") + " · " + heading.textContent + " · " + counts;
+    }
     const previouslyOpen = new Set([...items.querySelectorAll("details[open]")].map(d => d.closest("li[data-id]").dataset.id));
     items.replaceChildren();
     for (const c of report.checks) {
@@ -317,7 +396,8 @@ function editor(article, opening) {
       item.dataset.state = c.state;
       const meta = el("div", undefined, "ar-finding-meta");
       meta.append(el("strong", stateLabels[c.state]), el("span", c.owner));
-      const sources = evidenceDetails(c);
+      const sources = evidenceDetails(c, report.sources);
+      if (c.title) item.append(el("h4", c.title));
       sources.open = previouslyOpen.has(c.id);
       item.append(meta,el("p", c.summary),sources);
       items.append(item);
@@ -327,10 +407,11 @@ function editor(article, opening) {
   form.addEventListener("input", () => update(true));
   // Some native select controls only dispatch change when a selection is committed.
   form.addEventListener("change", e => { if (e.target.tagName === "SELECT") update(true); });
-  reset.addEventListener("click", () => {
-    for (const [key,value] of Object.entries(assemblyDefaults(opening))) controls[key].input.value = value;
+  function load(inputs) {
+    for (const [key, value] of Object.entries(inputs)) controls[key].input.value = value;
     update(true);
-  });
+  }
+  reset.addEventListener("click", () => load(combined ? combinedDefaults : assemblyDefaults(opening)));
   update(false);
 }
 if (typeof document !== "undefined") {
@@ -339,8 +420,9 @@ if (typeof document !== "undefined") {
     const mounted = new Set();
     function showCase() {
       const hash = location.hash.slice(1);
-      const active = Object.hasOwn(fields, hash) ? hash : "D03";
-      for (const opening of Object.keys(fields)) {
+      const available = ["combined", ...Object.keys(cases)];
+      const active = available.includes(hash) ? hash : "D03";
+      for (const opening of available) {
         const article = document.getElementById(opening);
         article.hidden = opening !== active;
         const link = root.querySelector('.ar-case-nav a[href="#' + opening + '"]');

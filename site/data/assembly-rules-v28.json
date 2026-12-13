@@ -1,0 +1,60 @@
+{
+  "version": "v2.8.0",
+  "reviewed": "2026-12-13",
+  "england": {
+    "change": "2029-09-02",
+    "progressBefore": "2030-03-02"
+  },
+  "trainingBrief": {
+    "minutes": 60,
+    "ambientSmoke": true,
+    "minimumRwDb": 35,
+    "documents": {
+      "FD60": { "basis": "national", "minutes": 60, "ambientSmoke": false },
+      "FD60S": { "basis": "national", "minutes": 60, "ambientSmoke": true },
+      "E30 Sa": { "basis": "en", "minutes": 30, "ambientSmoke": true },
+      "E60": { "basis": "en", "minutes": 60, "ambientSmoke": false },
+      "E60 Sa": { "basis": "en", "minutes": 60, "ambientSmoke": true },
+      "EI2 60 Sa": { "basis": "en", "minutes": 60, "ambientSmoke": true }
+    },
+    "builds": {
+      "P6": { "profile": "A.01", "widthMm": 1000, "heightMm": 2100, "massKg": 72, "closer": "ZDC0024A", "mount": "fig6", "threshold": "T1", "glazing": "none" },
+      "P6B": { "profile": "A.01", "widthMm": 1000, "heightMm": 2100, "massKg": 72, "closer": "ZDC0024A", "mount": "fig6", "threshold": "T2", "glazing": "none" },
+      "P1": { "profile": "A.01", "widthMm": 1000, "heightMm": 2100, "massKg": 72, "closer": "ZDC0024A", "mount": "fig1", "threshold": "T1", "glazing": "none" }
+    }
+  },
+  "catalogueDb": [38, 40, 41, 43],
+  "blue60": { "minimumDepthMm": { "FD30": 80, "FD60": 100 }, "gapMm": [5, 30], "firstFullMonth": "2022-06-01", "expiryMonth": "2027-05-01" },
+  "certificate": { "id": "IFCC 1486", "issue": 15, "revised": "2026-07-22", "printedEnd": "2029-04-16", "basis": "BS 476-22" },
+  "profiles": {
+    "A.01": {
+      "product": "54 mm Halspan Prima FD60",
+      "assembly": "Hardwood frame, single latched single-action leaf, no overpanel, lipping L60/1 or L60/8",
+      "report": "IFCA/06167 Rev D",
+      "basis": "BS 476-22",
+      "issued": "2025-03-07",
+      "printedEnd": "2030-03-06",
+      "plotMinimumMm": [800, 1600],
+      "upperCornersMm": [[1283, 2761], [1398, 2535]]
+    }
+  },
+  "closerHeadline": { "ZDC0024": { "maxWidthMm": 1100, "maxMassKg": 80 } },
+  "closers": {
+    "ZDC0024A": {
+      "fig1": { "label": "Fig 1 · door pull", "maxWidthMm": 1100, "maxMassKg": 80, "minTestWidthMm": 857 },
+      "fig6": { "label": "Fig 6 · door push", "maxWidthMm": 950, "maxMassKg": 60, "minTestWidthMm": 689 },
+      "fig61": { "label": "Fig 61 · frame push, no projection", "maxWidthMm": 1100, "maxMassKg": 80, "minTestWidthMm": 917 }
+    }
+  },
+  "sources": {
+    "CASE": { "title": "Illustrative consultation room", "issuer": "Leafline", "locator": "Training brief, invented reports and assembly codes", "date": "Revision 2.8", "href": "assembly.html#combined" },
+    "CIRCULAR": { "title": "England · Circular 05/2024", "issuer": "MHCLG", "locator": "Paragraphs 4–7 and Annex A, sufficient progress", "date": "2 Sep 2024", "href": "https://assets.publishing.service.gov.uk/media/66d5c09e6eb664e57141db15/Circular_052024_Fire_resistance.pdf#page=2" },
+    "ADB": { "title": "Approved Document B, Volume 2", "issuer": "MHCLG", "locator": "Appendix C, pp. 165–171, especially C1–C4 and Table C1", "date": "2026 compilation with 2029 amendments", "href": "https://assets.publishing.service.gov.uk/media/6aa3bb7492e72b8ac437f145/AD_B2_2026.pdf#page=181" },
+    "ISSUE": { "title": "IFCC 1486 · Issue 15", "issuer": "IFC Certification Ltd", "locator": "Cover dates and page 2, row 3, Halspan Prima FD60", "date": "22 Jul 2026", "href": "https://decrobond.co.uk/wp-content/uploads/2026/07/IFCC1486_issue_15_-_Decrobond_Limited.pdf#page=2" },
+    "DIRECTORY": { "title": "Check Decrobond’s current listing", "issuer": "IFC Certification Ltd", "locator": "Certified products, search Decrobond", "date": "Live directory", "href": "https://www.ifccertification.com/search/?query=Decrobond" },
+    "PRIMA": { "title": "Halspan Prima FD60 54 mm", "issuer": "Kiwa Fire Safety Compliance for Halspan", "locator": "IFC FOA · IFCA/06167 Rev D, pp. 1–3, 8, 18 and 79, Fig A.01", "date": "7 Mar 2025", "href": "https://www.halspan.com/door-cores/prima-fd60-54mm" },
+    "CLOSER": { "title": "ZDC0024A Series", "issuer": "Zoo Hardware", "locator": "V2.1, p. 1, mounting limits and opening force test widths", "date": "11 Dec 2025", "href": "https://store.zoohardware.co.uk/document/17839/zdc0024a_datasheet_v2-1.pdf#page=1" },
+    "LEGACY": { "title": "ZDC0024 product sheet", "issuer": "Zoo Hardware via Decrobond", "locator": "Ironmongery, p. 1, headline maxima only", "date": "Checked 13 Dec 2026", "href": "https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1" },
+    "SOUND": { "title": "HTM 08-01 · Acoustics", "issuer": "Department of Health", "locator": "Sections 2.54–2.56 and 2.72–2.86, descriptors and doorsets", "date": "2013", "href": "https://www.england.nhs.uk/wp-content/uploads/2021/05/HTM_08-01.pdf#page=19" }
+  }
+}

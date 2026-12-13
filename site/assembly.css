@@ -40,3 +40,27 @@
 .ar-route-note p { margin-bottom: 0; max-width: 98ch; }
 .ar-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 740px) { .ar-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } .ar-case-nav { gap: 4px 12px; } }
+
+.ar-presets [role="group"] { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 12px; }
+.ar-presets button { padding: 9px 15px; min-height: 44px; color: var(--ink); background: var(--card); border: 1px solid var(--rule); font-size: 15px; }
+.ar-presets button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+.ar-feedback { padding: 12px 16px; border-left: 3px solid var(--green); color: var(--green); background: var(--greenbg); font-weight: 600; margin: 0 0 12px; overflow-wrap: anywhere; }
+.ar-feedback[data-status="hold"], .ar-feedback[data-status="clarify"] { color: var(--accent); border-color: var(--accent); background: var(--redbg); }
+.ar-brief { font-size: 15px; max-width: 78ch; }
+.ar-brief summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ar-brief summary:focus-visible { outline: 3px solid #257083; }
+.ar-findings h4 { font-size: 18px; font-weight: 600; margin: 5px 0 4px; }
+.ar-findings p, .ar-ledger .kicker, .ar-finding-sources li { overflow-wrap: anywhere; }
+.ar-form .ar-jump { display: none; }
+#combined .ar-context { margin: 0; }
+#combined .ar-context summary { font-size: 16px; padding: 12px 0; }
+#combined .ar-context:last-of-type { margin-bottom: 12px; }
+#combined .ar-field { grid-template-columns: minmax(0, 1fr); }
+#combined .ar-field input, #combined .ar-field select { border: 1px solid #a9afa9; border-radius: 0; padding: 6px 8px; max-width: 100%; min-height: 44px; }
+#combined .ar-field [aria-invalid="true"] { border-color: var(--accent); }
+@media (max-width: 740px) {
+  .ar-form .ar-jump { display: inline-flex; margin-bottom: 12px; }
+  .ar-presets button { flex: 1 1 115px; line-height: 1.25; }
+  .ar-field { grid-template-columns: minmax(0, 1fr); }
+  #combined .ar-ledger h3 { scroll-margin-top: 25px; }
+}

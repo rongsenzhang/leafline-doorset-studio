@@ -56,3 +56,61 @@ test("the independently authored receipt retains the old door, recovers B and le
   assert.deepEqual(r.detections[1].box,a.box);
   assert.equal(r.status,"review-required");
 });
+
+test("the four-opening replay uses the frozen detector and requires new geometry for D",()=>{
+  const prefix="sample/v28/slider-detail";
+  const receipt=load(prefix+".observations.json");
+  const intent=load(prefix+".intent.json");
+  const replay=load(prefix+".replay.json");
+  const earlier=load("sample/v27/slider-detail.observations.json");
+  for(const [suffix,hash] of [[".svg","drawingSha256"],[".observations.json","receiptSha256"],[".intent.json","intentSha256"]]){
+    const bytes=readFileSync(new URL("../site/"+prefix+suffix,import.meta.url));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"),replay[hash]);
+  }
+  assert.deepEqual(receipt.source,intent.source);
+  assert.equal(receipt.source.sha256,replay.drawingSha256);
+  assert.deepEqual(replay.modelSha256,current.modelSha256);
+  assert.deepEqual(replay.sourceSha256,current.sourceSha256);
+  assert.deepEqual(receipt.detections.slice(0,2),earlier.detections);
+  assert.deepEqual(receipt.detections.map(row=>row.stage),["original","rescored","geometry"]);
+  assert.equal(receipt.detections[2].scoreKind,"geometry-score");
+  assert.equal(receipt.detections[2].status,"review-required");
+  assert.equal(replay.openings.D.detectionIndex,2);
+  assert(replay.openings.D.bestRawV26IoU < .5);
+  assert(replay.openings.D.matchedIoU >= .5);
+  assert.equal(replay.openings.C.detectionIndex,null);
+});
+
+test("swing diagnosis replays versioned outputs with disjoint instance and box counts",()=>{
+  const trace=load("data/swing-diagnostics-v28.json");
+  assert.equal(trace.testArchiveSha256,current.archiveSha256.test);
+  assert.equal(trace.baseModelSha256,current.modelSha256.v26);
+  assert.equal(trace.splitSha256,current.splitSha256);
+  assert.equal(trace.testCrops,current.split.test);
+  const hash=path=>createHash("sha256").update(readFileSync(new URL("../"+path,import.meta.url))).digest("hex");
+  assert.equal(trace.holdoutSha256,hash("site/data/door-recall-v27.json"));
+  const paths={"diagnose_swing.py":"door_recall_v27","run.py":"door_recall_v26","vector.py":"public_geometry","cad.py":"public_geometry"};
+  for(const [file,dir] of Object.entries(paths))assert.equal(trace.codeSha256[file],hash("research/"+dir+"/"+file));
+  const sum=obj=>Object.values(obj).reduce((a,b)=>a+b,0);
+  for(const [kind,row] of Object.entries(trace.perClass)){
+    const m=current.stages.v27.perClass[kind];
+    assert.equal(row.coverage.labels,m.tp+m.fn);
+    assert.equal(row.coverage.matched,m.tp);
+    assert.equal(sum(row.misses),m.fn);
+    assert.equal(sum(row.falseBoxes),m.fp);
+    assert.equal(sum(row.topCandidateBlockerWithinSuppressed),row.misses.suppressed);
+    assert(row.otherTypeRawOnlyWithinNoTypedProposal<=row.misses.noTypedProposal);
+    for(const [key,val] of Object.entries(row.misses)){
+      const stages=Object.values(row.coverage);
+      const position=Object.keys(row.misses).indexOf(key);
+      assert.equal(stages[position]-stages[position+1],val);
+    }
+  }
+  for(const group of ["coverage","misses","falseBoxes","topCandidateBlockerWithinSuppressed"]){
+    for(const [key,value] of Object.entries(trace.combined[group])){
+      assert.equal(trace.perClass.single[group][key]+trace.perClass.double[group][key],value);
+    }
+  }
+  assert.equal(trace.combined.fn,4182);
+  assert.equal(trace.combined.fp,2009);
+});

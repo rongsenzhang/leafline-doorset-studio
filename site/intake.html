@@ -10,10 +10,11 @@
 <header class="it-header"><p class="eyebrow"><i></i> Drawing and schedule intake</p><h1>Match the enquiry pack.</h1>
 <p>Trace a door mark from its drawing to an Excel cell and a specification line. Compare revisions before passing open questions to the estimator.</p></header>
 <section id="pack" class="it-panel" aria-labelledby="pack-title"><h2 id="pack-title">Read a drawing pack</h2>
-<div class="it-example"><label for="example-drawing">West Wing drawing source<select id="example-drawing"><option value="PDF">Vector PDF</option><option value="DXF">DXF · model-space text</option><option value="IFC">IFC · door entities</option><option value="OCR">OCR · scanned labels</option></select></label>
+<div class="it-example"><label for="example-drawing">Worked drawing source<select id="example-drawing"><option value="PDF">Vector PDF</option><option value="DXF">DXF · model-space text</option><option value="IFC">IFC · door entities</option><option value="OCR">OCR · scanned labels</option><option value="MARKS">Rook · mixed door marks</option></select></label>
 <button id="worked" class="button main" type="button">Open worked pack <span aria-hidden="true">→</span></button><a id="example-source" target="_blank" rel="noopener" href="sample/v2/west-wing-w101.pdf">Original drawing ↗</a></div>
 <p><a href="public-bim.html">Inspect an external IFC design model and its BCF issue references →</a></p>
-<p class="it-muted">The worked pack uses four authored door marks, a two-revision Excel schedule and a text specification. CAD and scan examples open source-linked receipts produced by the local adapters.</p>
+<p class="it-muted" id="sample-help">West Wing has four openings and two schedule revisions. Choose Rook to try five different door marks across two floors. CAD and scan examples use receipts from the local readers.</p>
+<p class="it-muted" id="marks-help" hidden>Rook is a synthetic label test. Look for G01 on both pages. Only the lower floor has a matching schedule row. Switch to Change AA to see the L1-04 fire revision. <a href="sample/v28/marks/marks.xlsx">Source workbook</a> · <a href="sample/v28/marks/clauses.txt">Specification</a></p>
 <details class="it-upload"><summary>Use my own files</summary>
 <form id="files-form"><div class="it-inputs">
 <label>Default project<input name="project" id="project" maxlength="120" placeholder="Your project ID" required></label>
@@ -25,11 +26,11 @@
 <p class="it-muted">Default project and level apply to unlabelled records. Explicit Project and Level fields override them. Files are read on this device. Only use the handover button to transfer the evidence to another page in this tab.</p>
 <button type="submit" class="button secondary">Read local files</button></form></details>
 <details class="it-help"><summary>Supported file contents and limits</summary><ul>
-<li>Vector PDF up to 16 MiB and 20 pages. The reader locates standalone text marks such as D02 or DR-12. A drawn swing without a text label needs manual review.</li>
+<li>Vector PDF up to 16 MiB and 20 pages. The reader locates standalone text marks such as D02 or DR-12. The selected current and baseline worksheets can supply other marks such as G01, L1-04, 01.12, 101A and 113.A. These must match the project and floor exactly and remain on hold for identity review. Use text cells to preserve leading zeros. An unlabelled swing needs manual review.</li>
 <li>XLSX up to 8 MiB per file. Select any worksheet with a Mark column and schedule fields such as Fire rating and Width (mm). Formula cells are held for review. Each opening requires a unique project, level and mark.</li>
 <li>UTF-8 specification up to 1 MiB. Use one opening per line, for example <code>D02: Fire FD60S; acoustic 35 dB; width 926 mm; height 2040 mm; finish Paint grade; evidence TRAIN-E02.</code> Separate blocks with <code>Project:</code> and <code>Level:</code> lines. Unassigned text is reported for review.</li>
 <li>Optional schedule columns and specification clauses include smoke rating, wall thickness, supply scope, glazing, vision panel, hardware set, handing and requested delivery date. Supply a value on both sides when known. Wall thickness accepts mm, cm or m. Delivery dates accept ISO dates, UK day/month/year or a numeric Excel date in the schedule.</li>
-<li>DXF, IFC and raster scans use a <code>leafline.drawing-marks.v1</code> JSON receipt from the <a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/main/research/drawing_sources.py">local drawing adapters</a>. Their entity identifiers, OCR boxes and source fingerprints are preserved.</li>
+<li>DXF, IFC and raster scans use a <code>leafline.drawing-marks.v1</code> JSON receipt from the <a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/main/research/drawing_sources.py">local drawing adapters</a>. For additional marks supply the reader with <code>--mark-list</code> and a text file containing one label per line. The worksheet still controls which extra labels enter review.</li>
 </ul></details></section>
 <p id="intake-status" role="status" aria-live="polite">Choose the worked pack or supply local files.</p>
 <section id="results" class="it-panel" aria-labelledby="results-title" hidden>

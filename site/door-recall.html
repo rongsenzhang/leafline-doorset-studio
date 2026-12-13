@@ -33,9 +33,14 @@
 <p id="uncertainty"></p><p>FloorPlanCAD is distributed for non-commercial research under the publisher’s terms. The published benchmark contains aggregate measurements. Related crops can share drawing conventions. Generalisation to UK enquiry packs needs another project-held-out test.</p>
 <div class="subnav"><a href="data/door-recall-v26.json">Download benchmark JSON</a><a href="public-geometry.html">Earlier vector and raster models</a><a href="https://floorplancad.github.io/#license">Dataset and licence</a><a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/v2.6.0/research/door_recall_v26">Detector and reproduction steps</a></div></details></section>
 <section id="review"><p class="eyebrow">Estimator’s review</p><h2>Check a detector receipt.</h2>
-<p>The example uses an original drawing and the detector’s recorded output. Select a proposal to inspect it, or record a door that the detector missed. Download the review to keep it before opening another receipt. <a id="intent" href="sample/v26/reviewer-plan.intent.json">See the author’s opening key.</a></p>
+<p id="review-intro">The example uses an original drawing and the Python detector’s recorded output. Select a proposal to inspect it, or record a door that the detector missed. <a id="intent" href="sample/v26/reviewer-plan.intent.json">See the author’s opening key.</a></p>
+<div id="stage-tour" hidden>
+  <div class="stage-picker" role="group" aria-label="Inspect the four authored openings"></div>
+  <p id="stage-note" class="source-note" aria-live="polite"></p>
+</div>
 <div class="split"><div>
   <figure class="sheet"><svg id="sheet" viewBox="0 0 140 140" role="img" aria-label="Drawing and numbered detector proposals"></svg><figcaption id="drawing-label">Loading original drawing…</figcaption></figure>
+  <a id="jump-to-miss" href="#missed-form" class="button lite" hidden>Check the missed door below ↓</a>
   <button type="button" id="zoom" class="button lite" aria-pressed="false" disabled>Zoom to selected door</button>
   <details id="author-key" hidden><summary>Show the author’s opening key on the drawing</summary><p>Dashed blue boxes are the author’s intended openings. The numbered red and green boxes are the detector’s proposals.</p><ul id="key-locations"></ul></details>
   <details><summary>Open a local detector receipt</summary><p>Run the linked Python detector on a vector crop, then select its JSON receipt. Attach the matching SVG to see the original linework. Files stay in this browser tab.</p>
@@ -52,7 +57,7 @@
   <div class="pair"><div><label for="miss-x">Centre X</label><input type="number" id="miss-x" step="any"></div><div><label for="miss-y">Centre Y</label><input type="number" id="miss-y" step="any"></div></div>
   <button class="button lite" id="add-miss" type="button" disabled>Record missed door</button><ul id="manual-list"></ul></details>
   <button type="button" class="button main" id="download" disabled>Download review JSON</button>
-  <p class="source-note">Every exported opening remains subject to technical review.</p>
+  <p class="source-note">Every exported opening remains subject to technical review. Download this review before changing drawings.</p>
 </div></div><p role="status" id="review-status"></p></section>
 <section id="fire"><p class="eyebrow">Door · wall · specification</p><h2>Follow the fire evidence.</h2>
 <p>A detected door box has no fire rating. Select a source to see which links can be traced and which require a project-specific decision.</p>

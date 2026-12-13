@@ -36,7 +36,9 @@ export function modelScenario(replay, inputs) {
 }
 
 /** Finite shop exercise in productive hours. Whole batches pass from preparation to assembly. */
-export function scheduleWorkshop(jobs, {prepStations, assemblyStations, hoursPerDay, targetDays}) {
+const isLater=(day,deadline)=>day-deadline>1e-9;
+export function scheduleWorkshop(jobs, {prepStations, assemblyStations, hoursPerDay, targetDays}, setupHours = 0) {
+  if (!Number.isFinite(setupHours) || setupHours < 0) throw Error("Check the setup time per stage.");
   for (const lanes of [prepStations,assemblyStations])
     if (!Number.isInteger(lanes) || lanes < 1 || lanes > 20) throw new Error("Use between one and 20 stations per process.");
   if (!Number.isFinite(hoursPerDay) || hoursPerDay <= 0 || hoursPerDay > 24 ||
@@ -54,13 +56,60 @@ export function scheduleWorkshop(jobs, {prepStations, assemblyStations, hoursPer
         ![job.prepHoursEach,job.assemblyHoursEach].every(x=>Number.isFinite(x) && x>=0) ||
         typeof job.eligible!=="boolean") throw new Error("Check quantities, stage durations and eligibility.");
     if (!job.eligible) return {id:job.id,quantity:job.quantity,reason:job.reason,prep:null,assembly:null,finishDay:null};
-    const preparation=reserve(prep,0,job.prepHoursEach*job.quantity);
-    const build=reserve(assembly,preparation.finish,job.assemblyHoursEach*job.quantity);
+    const preparation=reserve(prep,0,job.prepHoursEach*job.quantity+setupHours);
+    const build=reserve(assembly,preparation.finish,job.assemblyHoursEach*job.quantity+setupHours);
     return {id:job.id,quantity:job.quantity,prep:preparation,assembly:build,finishDay:build.finish/hoursPerDay};
   });
   return {rows,finishDay:Math.max(...assembly)/hoursPerDay,
-    outsideWindow:rows.filter(row=>row.finishDay!==null && row.finishDay>targetDays).length,
+    outsideWindow:rows.filter(row=>row.finishDay!==null && isLater(row.finishDay,targetDays)).length,
     excluded:rows.filter(row=>!row.prep).length};
+}
+
+/**
+ * Compare dispatch orders for the small workshop exercise. All lots of a
+ * parent stay together in the release sequence. Each lot can start assembly
+ * once its own preparation is complete. A held parent never enters a queue.
+ */
+export function compareBatchPlans(jobs, inputs, maxLot, setupMinutes) {
+  const eligible=jobs.filter(job=>job.eligible);
+  if (!eligible.length || eligible.length>6 || new Set(jobs.map(job=>job.id)).size!==jobs.length)
+    throw Error("Use one to six eligible batches with distinct names.");
+  if (!Number.isInteger(maxLot) || maxLot<1 || maxLot>1000 ||
+      !Number.isFinite(setupMinutes) || setupMinutes<0 || setupMinutes>240)
+    throw Error("Use a lot size from 1 to 1,000 and 0 to 240 setup minutes.");
+  if (eligible.some(job=>!Number.isSafeInteger(job.quantity) || job.quantity<1 || job.quantity>1000))
+    throw Error("Use between one and 1,000 units per batch.");
+  function run(order, limit) {
+    const parts=[];
+    for (const job of order) {
+      for (let remaining=job.quantity;remaining>0;remaining-=limit) {
+        const quantity=Math.min(limit,remaining);
+        parts.push({...job,quantity});
+      }
+    }
+    const schedule=scheduleWorkshop(parts,inputs,setupMinutes/60);
+    const finishByParent=new Map();
+    for (const lot of schedule.rows) {
+      finishByParent.set(lot.id,Math.max(lot.finishDay,finishByParent.get(lot.id)??0));
+    }
+    const late=[...finishByParent.values()].filter(day=>isLater(day,inputs.targetDays)).length;
+    return {order:order.map(job=>job.id),lots:schedule.rows,finishDay:schedule.finishDay,late};
+  }
+  const first=run(eligible,1000);
+  const better=(a,b)=>!b || a.late<b.late || (a.late===b.late && isLater(b.finishDay,a.finishDay));
+  let bestWhole=first,bestSplit=null,orders=0;
+  function search(prefix,remaining) {
+    if (!remaining.length) {
+      orders++;
+      const whole=run(prefix,1000), split=run(prefix,maxLot);
+      if (better(whole,bestWhole)) bestWhole=whole;
+      if (better(split,bestSplit)) bestSplit=split;
+      return;
+    }
+    for (const job of remaining) search([...prefix,job],remaining.filter(other=>other!==job));
+  }
+  search([],eligible);
+  return {orders,first,bestWhole,bestSplit,held:jobs.filter(job=>!job.eligible).map(job=>job.id)};
 }
 
 export const pilotColumns = ["project","pack","reviewer","method","minutes","missed_issues","unnecessary_holds","absolute_budget_error_gbp"];

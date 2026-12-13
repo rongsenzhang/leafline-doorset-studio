@@ -1,0 +1,43 @@
+{
+  "schema": "leafline.workshop-replay.v28",
+  "scope": "Original illustration selected after model freeze. Excluded from model evaluation.",
+  "receiptSha256": "442e57db450400a947e566d6b232597836bbf92326ff395f400e862539b244cb",
+  "intentSha256": "4f77eab014a48b5977583daf145444a2799c5ae20c7e4edf99cee152e951a276",
+  "drawingSha256": "d22a4f553fa9a254c511936d6c972788711e35875f6d95b8469993dc88bba6a1",
+  "modelSha256": {
+    "v26": "fb812bf61a998beb3027a95aeddc606698a9a61598cb980f8597cb23ea6b5ec2",
+    "rescore": "e9c40e1e6c065634dccfc5c144512e611085f203caa5c28c39abf05703a42379",
+    "geometry": "f9167df2be9106511615c7595938936978986024cc190b66069f96c89e7c38de"
+  },
+  "sourceSha256": {
+    "benchmark.py": "88181381d4d21d91c65734b3e9039e6db47aee1609987efa71fa980bb0d71998",
+    "scorer.py": "0e3676e0136312b87a40660193de136a18ac06e2c97a55e21c0a88e27c52bebf",
+    "geometry.py": "530ee32fb75c113e825b694c709909968269e131c6aa51860b966799fa93c57f"
+  },
+  "openings": {
+    "A": {
+      "bestRawV26IoU": 1.0,
+      "stage": "original",
+      "detectionIndex": 0,
+      "matchedIoU": 1.0
+    },
+    "B": {
+      "bestRawV26IoU": 1.0,
+      "stage": "rescored",
+      "detectionIndex": 1,
+      "matchedIoU": 1.0
+    },
+    "C": {
+      "bestRawV26IoU": 1.0,
+      "stage": null,
+      "detectionIndex": null,
+      "matchedIoU": null
+    },
+    "D": {
+      "bestRawV26IoU": 0.421053,
+      "stage": "geometry",
+      "detectionIndex": 2,
+      "matchedIoU": 0.989869
+    }
+  }
+}

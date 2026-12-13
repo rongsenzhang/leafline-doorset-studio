@@ -1,5 +1,5 @@
 /** Review-only handovers. Source findings and budget authority are separate from reviewer workflow decisions. */
-import {doorMark,intakeMark,isIfcMark,parseSpec,reconcile} from "./intake-model.mjs";
+import {checkedFields,intakeMark,isIfcMark,openingRegister,parseSpec,reconcile,scheduleMark,worksheetScopeMatches} from "./intake-model.mjs";
 import {evaluateHardwareCase} from "./hardware-case.mjs";
 export const roles = ["Estimating","Technical","Commercial"];
 export const decisions = {pending:"Awaiting review",requested:"Clarification requested",reviewed:"Evidence reviewed",escalated:"Escalated"};
@@ -92,6 +92,29 @@ function verifyIssue(item) {
   msg(obj(item) && str(item.code,160) && str(item.message,6000),"Invalid intake issue.");
   return item.code+" · "+item.message;
 }
+// Earlier v1 receipts only flagged pending values in optional fields. Accept
+// precisely that earlier result, then add the new holds to every current view.
+// The original receipt and its digest stay intact for existing decision ledgers.
+function verifyIntakeRecords(input, checked, lines) {
+  const reported = canonical(input.records);
+  if (canonical(checked.records) === reported) return;
+  const mismatch = "The reported holds or revision changes disagree with the intake source fields.";
+  msg(input.reconciliationVersion === undefined && checked.records.every(r => intakeMark(r.key.mark)), mismatch);
+  const added = [];
+  const legacy = checked.records.map(row => {
+    const newHolds = row.issues.filter(issue => issue.code === "unresolved-value" && checkedFields.includes(issue.field));
+    added.push(newHolds);
+    if (!newHolds.length) return row;
+    const issues = row.issues.filter(issue => !newHolds.includes(issue));
+    return {...row, issues, status: issues.length ? "held" : "aligned"};
+  });
+  msg(canonical(legacy) === reported, mismatch);
+  for (const [i, holds] of added.entries()) {
+    if (!holds.length) continue;
+    lines[i].legacyFindings = lines[i].findings;
+    lines[i].findings = [...holds.map(issue => "Earlier intake rechecked · "+verifyIssue(issue)), ...lines[i].findings];
+  }
+}
 function intakeView(input) {
   msg(str(input.project,256) && str(input.level,256) && obj(input.revision) &&
     str(input.revision.current,256) && (input.revision.baseline===null || str(input.revision.baseline,256)) &&
@@ -108,10 +131,18 @@ function intakeView(input) {
   const keys=new Set();
   const lines=input.records.map((r,i)=>{
     msg(obj(r) && obj(r.key) && [r.key.project,r.key.level,r.key.mark].every(v=>str(v,256)) &&
-      intakeMark(r.key.mark)===r.key.mark && ["aligned","held"].includes(r.status) && array(r.issues,2000) &&
+      (intakeMark(r.key.mark) ?? scheduleMark(r.key.mark))===r.key.mark && ["aligned","held"].includes(r.status) && array(r.issues,2000) &&
       array(r.changes,1000),"Invalid intake record identity or status.");
     const key=JSON.stringify([r.key.project,r.key.level,r.key.mark]);
     msg(!keys.has(key),"Duplicate intake record identity.");keys.add(key);
+    msg(array(r.schedule,4000) && array(r.previousSchedule,4000),"Missing schedule evidence.");
+    const scheduleRows=[...r.schedule,...r.previousSchedule];
+    msg(scheduleRows.every(e=>obj(e?.values)),"Invalid worksheet row.");
+    msg(scheduleRows.every(e=>worksheetScopeMatches(r.key,e.values)),
+      "The worksheet project or level disagrees with the opening identity.");
+    const registered=openingRegister(scheduleRows.map(e=>({key:r.key,values:e.values})));
+    const projectMark=!intakeMark(r.key.mark);
+    if(projectMark) msg(scheduleRows.length>0,"A project mark must have a worksheet source.");
     const ids=[];
     function ref(e,kind,loc,quote) {
       const doc=byId.get(e.sourceId);
@@ -128,7 +159,8 @@ function intakeView(input) {
       for(const e of r[field]) {
         msg(obj(e),"Invalid intake evidence.");
         if(kind==="drawing") {
-          msg(str(e.text,8000) && intakeMark(e.text)===r.key.mark,"Unmatched drawing opening identity.");
+          const mark=projectMark && registered(r.key,r.key.mark) ? scheduleMark(e.text) : intakeMark(e.text);
+          msg(str(e.text,8000) && mark===r.key.mark,"Unmatched drawing opening identity.");
           if(isIfcMark(r.key.mark)) msg(e.method==="IFC" && e.entityId===r.key.mark.slice(4),
             "The IFC key must match the source occurrence GlobalId.");
           const rectangle=[e.x,e.y,e.width,e.height,e.pageWidth,e.pageHeight];
@@ -151,8 +183,8 @@ function intakeView(input) {
             }
           }
         } else if(kind==="specification") {
-          msg(Number.isInteger(e.line) && e.line>0 && str(e.text,8000),"Invalid specification pointer.");
-          const parsed=parseSpec(e.text,r.key,e.sourceId);
+          msg(Number.isInteger(e.line) && e.line>0 && str(e.text,8000) && !/[\r\n]/.test(e.text),"Invalid specification pointer.");
+          const parsed=parseSpec(e.text,r.key,e.sourceId,registered);
           const spec=parsed.records[0];
           msg(!parsed.issues.length && parsed.records.length===1 && spec.key.mark===r.key.mark &&
             canonical(spec.values)===canonical(e.values) && canonical(spec.notes)===canonical(e.notes??[]),
@@ -161,7 +193,7 @@ function intakeView(input) {
         } else {
           msg(str(e.sheet,256) && Number.isInteger(e.row) && e.row>0 && obj(e.values),"Invalid schedule row.");
           msg(e.sheet===(kind==="schedule" ? input.revision.current : input.revision.baseline),"Worksheet name disagrees with its selected revision.");
-          msg(doorMark(e.values.mark?.value)===r.key.mark,"Unmatched worksheet opening identity.");
+          msg(scheduleMark(e.values.mark?.value)===r.key.mark,"Unmatched worksheet opening identity.");
           const cells=Object.entries(e.values);
           msg(cells.length>0 && cells.length<=200,"Invalid schedule evidence count.");
           const coordinates=new Set();
@@ -193,7 +225,7 @@ function intakeView(input) {
   const checked=reconcile({context:{project:input.project,level:input.level},sources:input.sources,drawing:collect("drawing"),
     current:collect("schedule"),previous:collect("previousSchedule"),specification:collect("specification"),
     revision:input.revision,issues:input.packIssues});
-  msg(canonical(checked.records)===canonical(input.records),"The reported holds or revision changes disagree with the intake source fields.");
+  verifyIntakeRecords(input,checked,lines);
   const projects=unique(lines.map(l=>l.project));
   return {type:"intake",title:projects.length===1?projects[0]:projects.join(" / "),revision:input.revision.current,
     scope:"Visitor intake covering "+projects.length+" project(s). Original SHA-256 values are supplied by the intake exporter.",
@@ -207,19 +239,34 @@ function assemblyView(input,assembly) {
   msg(Object.keys(input.inputs).every(k=>Object.hasOwn(defaults,k) && typeof input.inputs[k]==="string" && input.inputs[k].length<=500),
     "Unrecognised assembly input.");
   msg(canonical({...defaults,...input.inputs})===canonical(result.inputs),"Assembly input values require correction.");
+  return assemblyResult(result,assembly.assemblySources,input.opening,"Independent authored assembly example.");
+}
+function assemblyResult(result,sourceMap,opening,scope) {
   const sourceIds=unique([...result.sourceIds,...result.checks.flatMap(c=>c.sourceIds)]);
   const sources=sourceIds.map(id=>{
-    const s=assembly.assemblySources[id];
+    const s=sourceMap[id];
     msg(s && str(s.title),"Unresolved assembly source: "+id);
     return {id,title:s.title,locator:[s.issuer,s.date,s.locator].filter(Boolean).join(" · "),href:s.href};
   });
-  return {type:"assembly",title:input.opening+" · "+result.title,revision:result.reviewDate??"Assembly review",scope:"Independent authored assembly example.",
+  return {type:"assembly",title:opening+" · "+result.title,revision:result.reviewDate||"Assembly review",scope,
     sources,packIssues:[],subtotal:null,exclusions:["Technical and commercial approvals outstanding."],history:[],asOf:null,
-    lines:[{key:input.opening,mark:input.opening,location:"Independent assembly example",quantity:null,widthMm:null,heightMm:null,
+    lines:[{key:opening,mark:opening,location:"Independent assembly example",quantity:null,widthMm:null,heightMm:null,
       dimensionsBasis:"No production dimensions established",fire:null,acoustic:null,allowance:null,costs:null,rateId:null,pricedOn:null,
       priceBook:null,rates:null,budgetStatus:"Unpriced assembly review",sourceIds,rfi:null,
       checks:result.checks.map(c=>c.state+" · "+c.owner+" · "+c.summary),
       findings:[...result.checks.filter(c=>c.state==="outside" || c.state==="missing").map(c=>c.state+" · "+c.owner+" · "+c.summary),"Human assessment and production authority outstanding."]}]};
+}
+export async function combinedSource(inputs) {
+  const {evaluateCombined,combinedDefaults}=await import("./assembly-combined.mjs");
+  msg(obj(inputs) && Object.keys(inputs).length===Object.keys(combinedDefaults).length &&
+    Object.keys(combinedDefaults).every(name=>Object.hasOwn(inputs,name) && typeof inputs[name]==="string" && inputs[name].length<=500),
+    "Incomplete combined review. Reopen the assembly case and check the inputs.");
+  const result=evaluateCombined(inputs);
+  msg(result.productionReleased===false && str(result.opening,32) && result.opening===inputs.opening &&
+    canonical(inputs)===canonical(result.inputs), "Review the opening mark and assembly inputs before handover.");
+  const source={schema:"leafline.combined-inputs.v2.8",inputs:result.inputs,ruleVersion:result.ruleVersion,
+    evidenceDigest:await digest({sources:result.sources,checks:result.checks})};
+  return {source,result};
 }
 function hardwareView(input) {
   const v=input.inputs;
@@ -248,6 +295,13 @@ export async function openRecord(input,{quote,assembly}) {
   if(input.schema==="leafline.worked-quote.v2") view=quoteView(input,quote);
   else if(input.schema==="leafline.intake.v1") view=intakeView(input);
   else if(input.schema==="leafline.assembly-inputs.v2.3") view=assemblyView(input,assembly);
+  else if(input.schema==="leafline.combined-inputs.v2.8") {
+    const {source,result}=await combinedSource(input.inputs);
+    msg(canonical(source)===canonical(input),"The combined evidence or rule version has changed. Recheck this opening with the current rules.");
+    view=assemblyResult(result,result.sources,result.opening,"Combined evidence review · "+result.ruleVersion+" · Illustrative brief with public evidence.");
+    view.lines[0].fire=result.inputs.fireClass;
+    view.lines[0].checks=result.checks.map(c=>c.state+" · "+c.owner+" · "+c.summary+" ["+c.sourceIds.join(", ")+"]");
+  }
   else if(input.schema==="leafline.hardware-inputs.v2.3") view=hardwareView(input);
   else throw Error("Choose a worked D02 handover, intake evidence JSON, or an exported traceability pack.");
   const id=await digest(input);
@@ -286,7 +340,15 @@ export async function restore(input,dependencies) {
   msg(input.caseDigest===base.id,"The source fingerprint is invalid.");
   const record=await verifyLedger(base,input.decisions);
   const expected=trace(record);
-  msg(canonical(expected)===canonical(input),"Traceability fields do not match the source and decisions.");
+  const supplied=canonical(input);
+  if (canonical(expected) !== supplied) {
+    // A trace exported by the old reader contained the old findings. Rebuild
+    // just that representation for comparison. Return the stricter view above.
+    for (const [i,line] of record.view.lines.entries()) {
+      if (line.legacyFindings) expected.records[i].unresolved=line.legacyFindings;
+    }
+    msg(canonical(expected)===supplied,"Traceability fields do not match the source and decisions.");
+  }
   return record;
 }
 export function traceId(record,index) { return "DEMO-"+record.id.slice(0,16).toUpperCase()+"-"+String(index+1).padStart(3,"0"); }

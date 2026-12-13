@@ -89,6 +89,24 @@ try {
       await page.getByRole("button",{name:"Open in handover"}).click();
       await page.waitForURL("**/handover.html#intake");
     }
+    await page.goto(new URL("intake.html#mixed-marks",base).href);
+    await page.locator("#record").getByText("Schedule and specification disagree on fire.").waitFor();
+    const mixed=await exported(page);
+    assert.deepEqual(mixed.records.map(r=>r.key.mark).sort(),["01.12","101A","113.A","G01","L1-04"]);
+    assert(mixed.records.every(r=>r.drawing.length===1 && r.specification.length===1 && r.schedule.length===1));
+    assert.equal(mixed.records.find(r=>r.key.mark==="G01").drawing[0].page,1);
+    assert(mixed.packIssues.some(i=>i.code==="other-scope-label" && i.message.includes("G01")));
+    await page.locator("#current-sheet").selectOption("Change AA");
+    assert.equal(await page.locator("#baseline-sheet").inputValue(),"Tender 07");
+    const updated=await exported(page);
+    assert.deepEqual(updated.records.find(r=>r.key.mark==="L1-04").changes,[{field:"fire",from:"FD30S",to:"FD60S"}]);
+    assert(updated.records.every(r=>r.status==="held" && r.issues.some(i=>i.code==="schedule-defined-mark")));
+    await fits(page);
+    await page.locator("#open-handover").click();
+    await page.waitForURL("**/handover.html#intake");
+    await page.locator("#line option").nth(4).waitFor({state:"attached"});
+    assert.equal(await page.locator("#line option").count(),5);
+    await fits(page);
     assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
     console.log("PASS",engine,width,"actual vector PDF / OOXML revisions / source receipts / evidence export");
   } finally {await context.close();}

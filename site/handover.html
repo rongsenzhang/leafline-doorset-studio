@@ -14,6 +14,7 @@
       <p>Trace an opening from source evidence to the estimator’s budget, technical questions and handover record.</p></header>
     <section class="transfer-input" aria-labelledby="input-title">
       <h2 id="input-title">Choose a handover</h2>
+      <p class="help">To bring in a custom opening, run the <a href="assembly.html#combined">combined evidence review</a> and send the current inputs here.</p>
       <div class="transfer-formline"><label>Example<select id="example"><option value="worked">West Wing · D02 repriced budget</option><option value="D03">D03 · acoustic evidence</option><option value="D05">D05 · closer limits</option><option value="D08">D08 · core and hardware</option><option value="D11">D11 · installation conditions</option></select></label>
         <button type="button" id="load-example">Open example</button>
         <label>Or choose a JSON export<input type="file" id="import-file" accept=".json,application/json"></label></div>
@@ -44,7 +45,7 @@
         <button type="button" id="qr-download">Download printable label</button></section>
       <section class="transfer-block"><h3>Team exports</h3><div class="transfer-downloads">
         <article><h4>Estimator budget and RFIs</h4><p>Line values, exclusions, customer clarifications and internal follow-up questions.</p><button data-export="estimator">Download estimator JSON</button></article>
-        <article><h4>Production review BOM</h4><p>Review categories, source evidence and unresolved component requirements. Manufacturing sizes and SKUs require verification.</p><button data-export="bom-csv">Download BOM CSV</button><button data-export="bom-xlsx">Download BOM Excel</button><button data-export="bom-json">Download BOM JSON</button><p><a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/v2.3.0/research/bom-staging.md">Verify a BOM in SQLite ↗</a></p></article>
+        <article><h4>Production review BOM</h4><p>Review categories, source evidence and unresolved component requirements. Manufacturing sizes and SKUs require verification. The Excel workbook has three sheets — Review BOM, Opening evidence and Outstanding findings.</p><button data-export="bom-csv">Download BOM CSV</button><button data-export="bom-xlsx">Download BOM Excel (.xlsx)</button><button data-export="bom-json">Download BOM JSON</button><p><a href="https://github.com/rongsenzhang/leafline-doorset-studio/blob/v2.3.0/research/bom-staging.md">Verify a BOM in SQLite ↗</a></p></article>
         <article><h4>Traceability pack</h4><p>Original evidence, DEMO trace IDs, decision history and eight unassessed installation checks. Reopen this file to continue a review.</p><button data-export="trace">Download traceability JSON</button></article>
       </div></section>
     </section>

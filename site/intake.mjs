@@ -1,11 +1,12 @@
-import {parseSpec,reconcile,deliveryDate,fieldTitles as names} from "./intake-model.mjs";
+import {parseSpec,reconcile,openingRegister,deliveryDate,fieldTitles as names} from "./intake-model.mjs";
 import {readWorkbook,readSheet} from "./intake-workbook.mjs";
-import {readAdapter,readPdf} from "./intake-drawing.mjs";
+import {readAdapter,readPdf,scopedDrawing} from "./intake-drawing.mjs";
 
 const get = id => document.getElementById(id);
 const say = message => {get("intake-status").textContent=message;};
 const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const samples = {
+  MARKS:["sample/v28/marks/labels.pdf","sample/v28/marks/labels.pdf"],
   PDF:["sample/v2/west-wing-w101.pdf","sample/v2/west-wing-w101.pdf"],
   DXF:["sample/drawings/dxf-marks.json","sample/drawings/west-wing.dxf"],
   IFC:["sample/drawings/ifc-marks.json","sample/drawings/west-wing.ifc"],
@@ -50,10 +51,13 @@ async function openPack(worked) {
   let drawing;
   try {
     const mode=get("example-drawing").value;
+    const mixed=worked && mode==="MARKS";
+    const bookPath=mixed ? "sample/v28/marks/marks.xlsx" : "sample/v2/west-wing-schedules.xlsx";
+    const specPath=mixed ? "sample/v28/marks/clauses.txt" : "sample/specification.txt";
     const files=worked ?
-      await Promise.all([sampleFile(samples[mode][0]),sampleFile("sample/v2/west-wing-schedules.xlsx"),sampleFile("sample/specification.txt")]) :
+      await Promise.all([sampleFile(samples[mode][0]),sampleFile(bookPath),sampleFile(specPath)]) :
       [file("drawing-file"),file("workbook-file"),file("spec-file"),file("baseline-file")];
-    const context=worked ? {project:"West Wing",level:"Ground floor"} :
+    const context=mixed ? {project:"Rook",level:"Lower"} : worked ? {project:"West Wing",level:"Ground floor"} :
       {project:get("project").value.trim(),level:get("level").value.trim()};
     if(!context.project || !context.level) throw Error("Enter the default project and level.");
     const [d,w,s,b]=await Promise.all([sourceFile(files[0],"drawing","drawing",16),sourceFile(files[1],"current","schedule",8),
@@ -61,7 +65,7 @@ async function openPack(worked) {
     const pdf=/\.pdf$/i.test(d.metadata.name);
     if(!pdf && !/\.json$/i.test(d.metadata.name)) throw Error("Choose a vector PDF or drawing adapter JSON.");
     const current=readWorkbook(w.bytes),baseline=b ? readWorkbook(b.bytes) : null;
-    const specification=parseSpec(decode(s.bytes),context);
+    const specification=decode(s.bytes);
     drawing=pdf ? await readPdf(d.bytes,context) : readAdapter(decode(d.bytes),context);
     if(worked && drawing.original) {
       const original=await sourceFile(await sampleFile(samples[mode][1]),"original","original drawing",16);
@@ -91,9 +95,12 @@ function calculate() {
     const current=readSheet(pack.current,name,pack.context,"current");
     const base=old ? readSheet(pack.baseline??pack.current,old,pack.context,pack.baseline ? "previous":"current") :
       {records:[],issues:[]};
-    const issues=[...pack.drawing.issues,...current.issues,...base.issues,...pack.specification.issues];
-    report=reconcile({context:pack.context,sources:pack.sources,drawing:pack.drawing.records,current:current.records,previous:base.records,
-      specification:pack.specification.records,revision:{current:name,baseline:old||null},issues,drawingPages:pack.drawing.pages??[]});
+    const registered=openingRegister([...current.records,...base.records]);
+    const drawing=scopedDrawing(pack.drawing,registered);
+    const specification=parseSpec(pack.specification,pack.context,"spec",registered);
+    const issues=[...drawing.issues,...current.issues,...base.issues,...specification.issues];
+    report=reconcile({context:pack.context,sources:pack.sources,drawing:drawing.records,current:current.records,previous:base.records,
+      specification:specification.records,revision:{current:name,baseline:old||null},issues,drawingPages:pack.drawing.pages??[]});
     const held=report.records.filter(r=>r.status==="held").length;
     const projects=[...new Set(report.records.map(r=>r.key.project))],levels=[...new Set(report.records.map(r=>r.key.level))];
     get("scope").textContent=[projects.length===1 ? projects[0] : projects.length+" projects",
@@ -106,7 +113,7 @@ function calculate() {
     const select=get("mark-select");select.replaceChildren();
     for(const [i,r] of report.records.entries()) select.append(new Option(r.key.mark+" · "+r.key.project+" / "+r.key.level+" · "+r.status,String(i)));
     const keep=priorMark ? report.records.findIndex(r=>JSON.stringify(r.key)===JSON.stringify(priorMark)) : -1;
-    const defaultIndex=pack.worked ? report.records.findIndex(r=>r.key.mark==="D02"):-1;
+    const defaultIndex=pack.worked ? report.records.findIndex(r=>r.key.mark===(pack.mode==="MARKS"?"L1-04":"D02")):-1;
     select.selectedIndex=keep>=0 ? keep:defaultIndex>=0 ? defaultIndex:0;
     get("result-content").hidden=false;
     showRecord();
@@ -195,11 +202,17 @@ async function showMark(mark) {
 }
 get("worked").onclick=()=>openPack(true);
 get("files-form").onsubmit=e=>{e.preventDefault();openPack(false);};
-get("example-drawing").onchange=()=>{
+function showExampleSource(){
   const mode=get("example-drawing").value;get("example-source").href=samples[mode][1];
-  if(pack?.worked) openPack(true);
+  get("sample-help").hidden=mode==="MARKS";
+  get("marks-help").hidden=mode!=="MARKS";
+}
+get("example-drawing").onchange=()=>{
+  showExampleSource();
+  if(pack?.worked || get("worked").disabled) openPack(true);
 };
 get("current-sheet").onchange=()=>{
+  if(pack.worked && pack.mode==="MARKS" && get("current-sheet").value==="Change AA") get("baseline-sheet").value="Tender 07";
   if(pack.worked && get("current-sheet").value==="Rev C") get("baseline-sheet").value="Rev B";
   if(!pack.baseline && get("current-sheet").value===get("baseline-sheet").value) get("baseline-sheet").value="";
   calculate();
@@ -214,3 +227,12 @@ get("open-handover").onclick=()=>{
   try{sessionStorage.setItem("leafline:pending-intake:v2.3",JSON.stringify(report));location.assign("handover.html#intake");}
   catch{say("This browser could not transfer the evidence. Download the JSON and open it in Handover.");}
 };
+
+function openMarkExample() {
+  if (location.hash!=="#mixed-marks") return;
+  get("example-drawing").value="MARKS";
+  showExampleSource();
+  openPack(true);
+}
+window.addEventListener("hashchange",openMarkExample);
+openMarkExample();

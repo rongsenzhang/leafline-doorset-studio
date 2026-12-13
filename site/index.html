@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="A working study of drawing interpretation, specification review and timber doorset estimating."
+      content="Check a timber doorset enquiry against the schedule and specification, then follow the revised budget into a technical handover."
     />
     <meta name="theme-color" content="#252729" />
     <title>Leafline — Doorset review studio</title>
@@ -29,7 +29,7 @@
           ></a
         >
         <nav aria-label="Main navigation">
-          <a href="#case-D02">Cases</a>
+          <a href="#workflow">Paths</a>
           <a href="#workspace">Workspace</a>
           <a href="#methods">Methods</a>
           <a href="#fieldnotes">Field notes</a>
@@ -48,20 +48,19 @@
           <div class="hero-copy">
             <p class="eyebrow"><i></i> Timber doorset review studio</p>
             <h1 id="hero-title">
-              From drawing<br />
-              to quotation.
+              Which rating<br />
+              should we price?
             </h1>
             <p class="intro">
-              In the sample, opening D02 is marked FD30S on the schedule and
-              FD60S in the specification. Review the customer’s reply, recalculate
-              the budget and download the handover.
+              The door schedule says <strong>FD30S</strong>. The specification says <strong>FD60S</strong>. Follow a sample enquiry from the customer’s reply to a revised budget and team handover.
             </p>
             <div class="actions">
               <a class="button main" href="#case-D02"
                 >Review D02 enquiry <span aria-hidden="true">→</span></a>
               <a class="button secondary" href="#case-D05"
-                >Check D05 hardware <span aria-hidden="true">→</span></a>
+                >D05 hardware <span aria-hidden="true">→</span></a>
             </div>
+            <p class="project-byline">An independent KTP prototype by Rongsen Zhang</p>
           </div>
           <figure class="hero-image">
             <img
@@ -69,21 +68,35 @@
               alt="Illustrative architectural interior with a veneered timber doorset and a narrow vision panel."
               fetchpriority="high"
             />
-            <figcaption>Material study <span>/</span> Oak veneer</figcaption>
+            <figcaption>Illustrative interior <span>/</span> Oak veneer</figcaption>
           </figure>
         </section>
 
         <section class="wrap release-workflow" id="workflow" aria-labelledby="workflow-title">
-          <h2 id="workflow-title">Enquiry workflow</h2>
-          <div class="workflow-links">
-            <a href="intake.html"><strong>Read the enquiry pack →</strong><span>Match drawing marks to workbook cells and specification lines.</span></a>
-            <a href="assembly.html"><strong>Check assembly evidence →</strong><span>Review D03 acoustics, D08 hardware and D11 installation.</span></a>
-            <a href="handover.html"><strong>Prepare the team handover →</strong><span>Record a decision, inspect the BOM and print a trace label.</span></a>
-            <a href="sliding-doors.html"><strong>Trace the missing sliding doors →</strong><span>See where v2.6 lost an opening and what each v2.7 change adds on the same drawings.</span></a>
-            <a href="door-recall.html"><strong>Review missed doors and fire evidence →</strong><span>Compare v2.5 and v2.6 on the same drawings, then trace an opening to its wall and specification.</span></a>
-            <a href="audit.html"><strong>Inspect the v2.5 architecture audit →</strong><span>Trace working features, public validation and the evidence required for industry use.</span></a>
-            <a href="trial.html"><strong>Evaluate the workload →</strong><span>Replay detector results and compare review time, capacity and missed issues.</span></a>
+          <h2 id="workflow-title">Explore the review</h2>
+          <div class="review-routes">
+            <section aria-labelledby="business-path" class="workflow-links">
+              <h3 id="business-path">Estimating &amp; operations</h3>
+              <a href="intake.html"><strong>Match an enquiry pack</strong><span>Follow a drawing mark to the Excel cell and specification line.</span></a>
+              <a href="assembly.html#combined"><strong>Check one complete proposal</strong><span>Test the closer, leaf size, fire and acoustic records for L1-04.</span></a>
+              <a href="handover.html"><strong>Prepare a handover</strong><span>Record a decision and export a review workbook.</span></a>
+              <a href="trial.html#capacity"><strong>Plan the workshop queue</strong><span>Try a different batch order against a 15 or 20 day window.</span></a>
+            </section>
+            <section aria-labelledby="research-path" class="workflow-links">
+              <h3 id="research-path">Research &amp; evaluation</h3>
+              <a href="door-recall.html?example=v27#review"><strong>Review four sliding doors</strong><span>Inspect the three detection stages and add the missed door.</span></a>
+              <a href="sliding-doors.html"><strong>Compare detection errors</strong><span>See what changed across 3,283 public CAD crops.</span></a>
+              <a href="extraction.html"><strong>Inspect AI extraction errors</strong><span>Check 18 synthetic clauses against the words the model returned.</span></a>
+              <a href="trial.html"><strong>Measure the review workload</strong><span>Vary inspection effort and compare paired pilot records.</span></a>
+            </section>
           </div>
+          <nav class="workflow-links evidence-index" aria-label="Further evidence">
+            <a href="audit.html">Architecture audit</a>
+            <a href="intake.html#mixed-marks">Mixed door marks</a>
+            <a href="assembly.html">Individual evidence checks</a>
+            <a href="door-recall.html">Door and wall evidence</a>
+            <a href="trial.html#transfer">32-month pilot plan</a>
+          </nav>
         </section>
         <section
           class="wrap workspace"
@@ -118,6 +131,7 @@
           <a href="#case-D02">D02 · Customer clarification</a>
           <a href="#case-D05">D05 · Hardware check</a>
           <a href="assembly.html">D03, D08 &amp; D11 · Assembly evidence</a>
+          <a href="assembly.html#combined">L1-04 · Combined review</a>
           <a class="js-only" href="#opening-D02">Drawing workspace ↗</a>
         </nav>
         <section id="case-D02" hidden>
@@ -143,6 +157,7 @@
               <h1>D05 closer check</h1>
               <p>The sample proposes a 1,150 mm, 86 kg door leaf. The ZDC0024 product sheet lists up to 1,100 mm and 80 kg. Technical review is required.</p>
               <a href="https://decrobond.co.uk/wp-content/uploads/2023/04/Ironmongery.pdf#page=1">Read the product sheet, page 1 ↗</a>
+              <p>For the ZDC0024A, limits vary by fitting position. <a href="assembly.html#combined">Compare the separate mounting example →</a></p>
               <noscript><p>Enable JavaScript to check different dimensions or a missing leaf weight.</p></noscript>
             </article>
           </div>
@@ -157,6 +172,11 @@
           <a href="#enquiry">extract requirements from an enquiry excerpt</a>.
         </p>
         <p class="inline-links"><a href="trial.html">Run the workload and pilot experiment →</a></p>
+        <nav class="evidence-index" aria-label="Research evidence">
+          <a href="sliding-doors.html#residual">Six-class error analysis</a>
+          <a href="extraction.html">AI extraction study</a>
+          <a href="audit.html">Architecture audit</a>
+        </nav>
         <div id="method-content"></div>
         <div id="enquiry"></div>
       </section>
@@ -232,7 +252,7 @@
         <a class="brand" href="#home"
           ><img src="assets/mark.svg" width="26" height="26" alt="" />
           Leafline</a
-        ><span>Independent application project · v2.7.0</span
+        ><span>Independent application project · v2.8.0</span
         ><a href="https://github.com/rongsenzhang/leafline-doorset-studio"
           >Source on GitHub ↗</a
         >

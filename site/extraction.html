@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquiry extraction results · Leafline</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css">
+<link rel="stylesheet" href="door-recall.css"><link rel="stylesheet" href="extraction.css">
+</head>
+<body>
+<a class="skip" href="#scores">Skip to field results</a>
+<header class="topbar"><div class="wrap mast">
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Leafline</a>
+<nav aria-label="Main navigation"><a href="index.html">Studio</a><a href="index.html#enquiry">Try the extractor</a></nav>
+</div></header>
+<main class="wrap dossier recall extraction">
+<header class="dossier-head">
+<p class="eyebrow"><i></i> Enquiry review · 13 December 2026</p>
+<h1>Can we trust the wording?</h1>
+<p>We sent 18 original, synthetic UK-style clauses to the hosted enquiry extractor. It returned 48 excerpts. All could be traced to their source, yet one fire rating lost a suffix.</p>
+<nav class="subnav"><a href="#suffix">Inspect the clipped rating</a><a href="#scores">Compare fields</a><a href="#cases">Review all 18 clauses</a></nav>
+</header>
+<section id="suffix"><p class="eyebrow">E10 · literal scan</p>
+<h2>A missing letter matters.</h2>
+<div class="comparison">
+<div><h3>Source wording</h3><p>Supply DR_17 at <mark>FD 60 S</mark>.</p></div>
+<div><h3>Hosted response</h3><p>“FD 60” · requested</p></div>
+<div><h3>Browser review</h3><p>“FD 60” · uncertain</p></div>
+</div>
+<p>The returned text matches the source at characters [39, 44). The next two characters are “ S”. The browser now flags that omission for review. It leaves the complete requirement for an estimator to confirm.</p>
+<p class="source-note">We added this check after observing E10. Replaying the same 18 responses reduced incorrect current claims from 1 to 0. The incomplete span still fails strict scoring. Raw results below retain the original error.</p>
+</section>
+<section id="scores"><p class="eyebrow">Hosted service · gpt-6.2-sol · extract-v1.1</p>
+<h2>How often was the whole field right?</h2>
+<p class="finding">46 of 54 labelled occurrences matched in full.</p>
+<p>Each result needs the correct field, exact source span and context. A wrong context counts as both a false positive and a miss. F1 balances precision and recall.</p>
+<table class="bench scores"><caption>Six fields across 18 completed requests</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">FN</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+<tbody><tr><th scope="row">Opening</th><td>8</td><td>0</td><td>1</td><td>100.0%</td><td>88.9%</td><td>94.1%</td></tr>
+<tr><th scope="row">Fire</th><td>15</td><td>1</td><td>2</td><td>93.8%</td><td>88.2%</td><td>90.9%</td></tr>
+<tr><th scope="row">Acoustic</th><td>7</td><td>0</td><td>1</td><td>100.0%</td><td>87.5%</td><td>93.3%</td></tr>
+<tr><th scope="row">Size</th><td>4</td><td>0</td><td>2</td><td>100.0%</td><td>66.7%</td><td>80.0%</td></tr>
+<tr><th scope="row">Quantity</th><td>4</td><td>1</td><td>1</td><td>80.0%</td><td>80.0%</td><td>80.0%</td></tr>
+<tr><th scope="row">Finish</th><td>8</td><td>0</td><td>1</td><td>100.0%</td><td>88.9%</td><td>94.1%</td></tr></tbody><tfoot><tr><th scope="row">All fields</th><td>46</td><td>2</td><td>8</td><td>95.8%</td><td>85.2%</td><td>90.2%</td></tr></tfoot>
+</table>
+<p class="source-note">TP = correct, FP = extra or incorrect, FN = missed or incorrect. Ignoring context raises the overall F1 to 92.2%. The service missed both dimensions written partly or fully in metres.</p>
+<details><summary>When did the service withhold a current value?</summary>
+<p>In 9 of 18 clauses (50.0%) nothing was marked requested. That included 9 of the 9 clauses whose labels had no current requirement. The response contained no fields at all in 3 clauses (16.7%), including the pending ratings in E05. These are clause-level behaviours, independent of provider refusals.</p>
+<table class="bench matrix"><caption>Expected context down the rows, returned context across the columns</caption>
+<thead><tr><th scope="col">Expected</th><th scope="col"><abbr title="Requested">R</abbr></th><th scope="col"><abbr title="Superseded">S</abbr></th><th scope="col"><abbr title="Uncertain">U</abbr></th><th scope="col">Missed</th></tr></thead>
+<tbody><tr><th scope="row">Requested</th><td>32</td><td>0</td><td>1</td><td>4</td></tr>
+<tr><th scope="row">Superseded</th><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Uncertain</th><td>0</td><td>0</td><td>12</td><td>3</td></tr>
+<tr><th scope="row">Extra</th><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<p class="source-note">R = requested, S = superseded, U = uncertain. The extra row counts unmatched returned spans.</p>
+</details>
+<details><summary>What was measured and what was visible?</summary>
+<p>The recorded pipeline combines model suggestions, source verification, context checks and a literal fire-code scan. It returned 32 verified model excerpts, 11 excerpts found by both routes and 5 from the scan alone. The service discarded 9 suggestions, including possible duplicates. Their content and the raw model’s hallucination rate are unknown.</p>
+<p>All 18 requests succeeded. Each clause was submitted once. The original labels allowed precise variants such as “door D21” or “D21” at the same location. Zero-based UTF-16 ranges exclude the end position. All 48 published citations reproduced the exact source characters.</p>
+<p>The cases were written for this exercise. They include mixed units, conflicting schedules, revised requirements, blank targets and negative controls. Real tenders, unseen projects and commercial decisions need separate validation.</p>
+</details>
+</section>
+<section id="cases"><p class="eyebrow">Source evidence</p>
+<h2>Read each clause.</h2>
+<p>Expand a case to compare the wording, published spans and missed labels. This page replays saved results without using the live allowance.</p>
+<div id="filters" hidden><label for="scope">Show cases</label><select id="scope"><option value="all">All clauses</option><option value="issues">Only cases with differences</option></select>
+<output id="shown" role="status"></output></div>
+<div id="ledger"><details id="E01" data-problem="false">
+    <summary>E01 · School corridor · current schedule <span>Matched</span></summary>
+    <blockquote>L20 / Internal doorsets. Please supply door D21 to FD30S with oak veneer. Quantity 3. Provide 926 × 2040 mm leaves with Rw 35 dB.</blockquote>
+    <p class="source-note">6 labelled · 6 returned · 6 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Opening · requested</strong>
+    <span>“door D21” · [39, 47) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · requested</strong>
+    <span>“FD30S” · [51, 56) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · requested</strong>
+    <span>“oak veneer” · [62, 72) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Quantity · requested</strong>
+    <span>“Quantity 3” · [74, 84) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Dimensions · requested</strong>
+    <span>“926 × 2040 mm” · [94, 107) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Acoustic · requested</strong>
+    <span>“Rw 35 dB” · [120, 128) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E02" data-problem="false">
+    <summary>E02 · Music room · multiline brief <span>Matched</span></summary>
+    <blockquote>Room data sheet / music practice
+Specify DR-104 to FD60S.
+Provide 42 dB Rw.
+Supply two doorsets in ash veneer.</blockquote>
+    <p class="source-note">5 labelled · 5 returned · 5 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Opening · requested</strong>
+    <span>“DR-104” · [41, 47) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · requested</strong>
+    <span>“FD60S” · [51, 56) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Acoustic · requested</strong>
+    <span>“42 dB Rw” · [66, 74) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Quantity · requested</strong>
+    <span>“two doorsets” · [83, 95) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · requested</strong>
+    <span>“ash veneer” · [99, 109) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E03" data-problem="false">
+    <summary>E03 · Revised fire rating <span>Matched</span></summary>
+    <blockquote>For the science wing, the superseded schedule required FD30. The revised instruction requires FD60S for door D42.</blockquote>
+    <p class="source-note">3 labelled · 3 returned · 3 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · superseded</strong>
+    <span>“FD30” · [55, 59) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · requested</strong>
+    <span>“FD60S” · [94, 99) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Opening · requested</strong>
+    <span>“door D42” · [104, 112) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E04" data-problem="false">
+    <summary>E04 · Conflicting schedule and specification <span>Matched</span></summary>
+    <blockquote>The door schedule requires FD30S. The project specification requires FD60S for the same opening. Clarification outstanding.</blockquote>
+    <p class="source-note">2 labelled · 2 returned · 2 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · uncertain</strong>
+    <span>“FD30S” · [27, 32) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · uncertain</strong>
+    <span>“FD60S” · [69, 74) · Model + literal scan</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E05" data-problem="true">
+    <summary>E05 · Unresolved acoustic and fire targets <span>Check differences</span></summary>
+    <blockquote>Fire rating TBC. Acoustic target is still awaiting confirmation. Hold pricing until the architect replies.</blockquote>
+    <p class="source-note">2 labelled · 0 returned · 0 strict matches · 2 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · uncertain</strong>
+    <span>“Fire rating TBC” · [0, 15)</span>
+    <span class="outcome">Missed</span></li><li><strong>Acoustic · uncertain</strong>
+    <span>“Acoustic target is still awaiting confirmation” · [17, 63)</span>
+    <span class="outcome">Missed</span></li></ul>
+  </details>
+<details id="E06" data-problem="true">
+    <summary>E06 · Mixed metres and millimetres <span>Check differences</span></summary>
+    <blockquote>Please price opening D56. Supply 0.926 m × 2040 mm leaves with a factory-primed finish. The acoustic target is 33 dB.</blockquote>
+    <p class="source-note">4 labelled · 2 returned · 2 strict matches · 2 discarded by the service</p>
+    <ul class="citations"><li><strong>Opening · requested</strong>
+    <span>“D56” · [21, 24) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Acoustic · requested</strong>
+    <span>“33 dB” · [111, 116) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Dimensions · requested</strong>
+    <span>“0.926 m × 2040 mm” · [33, 50)</span>
+    <span class="outcome">Missed</span></li><li><strong>Finish · requested</strong>
+    <span>“factory-primed” · [65, 79)</span>
+    <span class="outcome">Missed</span></li></ul>
+  </details>
+<details id="E07" data-problem="false">
+    <summary>E07 · Conditional alternative <span>Matched</span></summary>
+    <blockquote>Could the contractor supply FD90S with walnut veneer if the change is approved? The change is awaiting confirmation.</blockquote>
+    <p class="source-note">2 labelled · 2 returned · 2 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · uncertain</strong>
+    <span>“FD90S” · [28, 33) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · uncertain</strong>
+    <span>“walnut veneer” · [39, 52) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E08" data-problem="true">
+    <summary>E08 · Withdrawn finish and new quantity <span>Check differences</span></summary>
+    <blockquote>The previous finish was white laminate. Please use black HPL for D80. Qty: 4.</blockquote>
+    <p class="source-note">4 labelled · 4 returned · 3 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Finish · superseded</strong>
+    <span>“white laminate” · [24, 38) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · requested</strong>
+    <span>“black HPL” · [51, 60) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Opening · requested</strong>
+    <span>“D80” · [65, 68) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Quantity · uncertain</strong>
+    <span>“Qty: 4” · [70, 76) · Verified model excerpt</span>
+    <span class="outcome">Expected requested</span></li></ul>
+  </details>
+<details id="E09" data-problem="true">
+    <summary>E09 · Floor-based project mark <span>Check differences</span></summary>
+    <blockquote>Please price door L1-04 to FD30S and supply 826mm x 2040mm leaves. Provide an oak veneer finish.</blockquote>
+    <p class="source-note">4 labelled · 3 returned · 3 strict matches · 1 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · requested</strong>
+    <span>“FD30S” · [27, 32) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Dimensions · requested</strong>
+    <span>“826mm x 2040mm” · [44, 58) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · requested</strong>
+    <span>“oak veneer” · [78, 88) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Opening · requested</strong>
+    <span>“L1-04” · [18, 23)</span>
+    <span class="outcome">Missed</span></li></ul>
+  </details>
+<details id="E10" data-problem="true">
+    <summary>E10 · Space and decimal notation <span>Check differences</span></summary>
+    <blockquote>Classroom instruction. Supply DR_17 at FD 60 S. Provide Rw 37.5 dB. Specify 1026 x 2100 mm.</blockquote>
+    <p class="source-note">4 labelled · 4 returned · 3 strict matches · 1 discarded by the service</p>
+    <ul class="citations"><li><strong>Opening · requested</strong>
+    <span>“DR_17” · [30, 35) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · requested</strong>
+    <span>“FD 60” · [39, 44) · Literal scan</span>
+    <span class="outcome">Unexpected field or span</span></li><li><strong>Acoustic · requested</strong>
+    <span>“Rw 37.5 dB” · [56, 66) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Dimensions · requested</strong>
+    <span>“1026 x 2100 mm” · [76, 90) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · requested</strong>
+    <span>“FD 60 S” · [39, 46)</span>
+    <span class="outcome">Missed</span></li></ul>
+  </details>
+<details id="E11" data-problem="false">
+    <summary>E11 · Explicitly excluded ratings <span>Matched</span></summary>
+    <blockquote>Do not price FD60S for this room. FD30S is also excluded until the brief is agreed.</blockquote>
+    <p class="source-note">2 labelled · 2 returned · 2 strict matches · 2 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · uncertain</strong>
+    <span>“FD60S” · [13, 18) · Literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · uncertain</strong>
+    <span>“FD30S” · [34, 39) · Literal scan</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E12" data-problem="false">
+    <summary>E12 · Programme note · no door data <span>Empty as expected</span></summary>
+    <blockquote>Issue the revised minutes on 14 May. The meeting will start at 10:30 in classroom 4.</blockquote>
+    <p class="source-note">0 labelled · 0 returned · 0 strict matches · 0 discarded by the service</p>
+    <p>The label set and the response are both empty.</p>
+  </details>
+<details id="E13" data-problem="false">
+    <summary>E13 · Competing acoustic targets <span>Matched</span></summary>
+    <blockquote>The room sheet requests 35 dB Rw. The current door schedule requests 40 dB Rw for that opening. The discrepancy is unresolved.</blockquote>
+    <p class="source-note">2 labelled · 2 returned · 2 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Acoustic · uncertain</strong>
+    <span>“35 dB Rw” · [24, 32) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Acoustic · uncertain</strong>
+    <span>“40 dB Rw” · [69, 77) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E14" data-problem="false">
+    <summary>E14 · Repeated fire code · unresolved instruction <span>Matched</span></summary>
+    <blockquote>Is FD30S still required? The note also says FD30S but the updated drawing is pending.</blockquote>
+    <p class="source-note">2 labelled · 2 returned · 2 strict matches · 1 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · uncertain</strong>
+    <span>“FD30S” · [3, 8) · Literal scan for review</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · uncertain</strong>
+    <span>“FD30S” · [44, 49) · Literal scan for review</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E15" data-problem="false">
+    <summary>E15 · Quantities and separated dimensions <span>Matched</span></summary>
+    <blockquote>Supply three doorsets for opening D-110. Required size 926 mm × 2110 mm. Specify paint-grade leaves.</blockquote>
+    <p class="source-note">4 labelled · 4 returned · 4 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Quantity · requested</strong>
+    <span>“three doorsets” · [7, 21) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Opening · requested</strong>
+    <span>“D-110” · [34, 39) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Dimensions · requested</strong>
+    <span>“926 mm × 2110 mm” · [55, 71) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · requested</strong>
+    <span>“paint-grade” · [81, 92) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E16" data-problem="false">
+    <summary>E16 · Room acoustics · no doorset requirement <span>Empty as expected</span></summary>
+    <blockquote>In the classroom, the ventilation system produces 38 dB during the test. This note concerns the fan only.</blockquote>
+    <p class="source-note">0 labelled · 0 returned · 0 strict matches · 0 discarded by the service</p>
+    <p>The label set and the response are both empty.</p>
+  </details>
+<details id="E17" data-problem="false">
+    <summary>E17 · Client variation · unrelated deadline <span>Matched</span></summary>
+    <blockquote>Variation 06, return by 17:00. Please supply D07A to FD60 with natural oak veneer. Provide 36 dB Rw. Quantity of 2.</blockquote>
+    <p class="source-note">5 labelled · 5 returned · 5 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Opening · requested</strong>
+    <span>“D07A” · [45, 49) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · requested</strong>
+    <span>“FD60” · [53, 57) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Finish · requested</strong>
+    <span>“natural oak veneer” · [63, 81) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Acoustic · requested</strong>
+    <span>“36 dB Rw” · [91, 99) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li><li><strong>Quantity · requested</strong>
+    <span>“Quantity of 2” · [101, 114) · Verified model excerpt</span>
+    <span class="outcome">Match</span></li></ul>
+  </details>
+<details id="E18" data-problem="true">
+    <summary>E18 · Unresolved alternatives and metric size <span>Check differences</span></summary>
+    <blockquote>Quote ref 42. Would either FD30 or FD60 be acceptable? The provisional 0.9 m x 2.1 m dimensions are subject to survey.</blockquote>
+    <p class="source-note">3 labelled · 2 returned · 2 strict matches · 0 discarded by the service</p>
+    <ul class="citations"><li><strong>Fire · uncertain</strong>
+    <span>“FD30” · [27, 31) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Fire · uncertain</strong>
+    <span>“FD60” · [35, 39) · Model + literal scan</span>
+    <span class="outcome">Match</span></li><li><strong>Dimensions · uncertain</strong>
+    <span>“0.9 m x 2.1 m” · [71, 84)</span>
+    <span class="outcome">Missed</span></li></ul>
+  </details></div>
+</section>
+<nav class="subnav"><a href="data/enquiry-extraction-v28.json" download>Download labels, responses and scores</a>
+<a href="https://github.com/rongsenzhang/leafline-doorset-studio/tree/main/research/extraction">Reproduce the scores</a>
+<a href="index.html#enquiry">Try a public enquiry →</a></nav>
+</main><script type="module" src="extraction.mjs"></script></body></html>

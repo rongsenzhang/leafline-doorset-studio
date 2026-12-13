@@ -1,5 +1,5 @@
 import {unzipSync} from "./intake-vendor/fflate.mjs";
-import {doorMark,scopeKey} from "./intake-model.mjs";
+import {scheduleMark,scopeKey} from "./intake-model.mjs";
 const MiB = 1024 * 1024;
 const headers = {
   mark:["mark","door","doorid","doormark","doornumber","opening","openingid","id"],location:["location","room","description"],
@@ -106,7 +106,7 @@ export function readSheet(workbook, name, context, sourceId) {
       if(key==="wallThickness" && wallHeaderUnit) evidence.headerUnit=wallHeaderUnit;
       return [key,evidence];
     }));
-    const mark = doorMark(values.mark.value);
+    const mark = scheduleMark(values.mark.value);
     if (!mark) { issues.push({code:"unassigned-schedule-row",message:name+"!"+values.mark.cell+" has no supported door mark."}); continue; }
     const project = values.project?.value.trim() || scoped.project;
     const level = values.level?.value.trim() || scoped.level;

@@ -25,6 +25,13 @@ test("both maxima are inclusive and fractional exceedances still hold the line",
   assert.equal(lower.weight.state, "below");
 });
 
+test("D05 never releases a quote or manufacture, even for a leaf inside both headline limits", () => {
+  for (const input of [scenario, {}, {widthBasis:"leaf",widthMm:1000,weightKg:72}]) {
+    const result = evaluateHardwareCase(input);
+    assert.deepEqual(result.approval, {customerQuote:false, production:false});
+  }
+});
+
 test("frame, structural opening and unspecified widths provide no leaf measurement", () => {
   for (const widthBasis of ["opening", "frame", "unknown", "", undefined, "other"]) {
     for (const widthMm of [900, 1150]) {

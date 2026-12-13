@@ -105,8 +105,8 @@ function route() {
   }
   for (const link of document.querySelectorAll(".mast nav a")) {
     const active = link.hash === hash || link.hash === "#" + section ||
-      (link.hash === "#case-D02" && activeCase) ||
-      (link.hash === "#workspace" && ["#home", "#opening-D02"].includes(hash));
+      (link.hash === "#workflow" && activeCase) ||
+      (link.hash === "#workspace" && hash === "#opening-D02");
     if (active)
       link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -137,8 +137,8 @@ function route() {
     detail.scrollIntoView({block:"start"});
   } else if (hash === "#enquiry") {
     requestAnimationFrame(() => el("enquiry").scrollIntoView());
-  } else if (hash === "#workspace")
-    requestAnimationFrame(() => el("workspace").scrollIntoView());
+  } else if (hash === "#workspace" || hash === "#workflow")
+    requestAnimationFrame(() => el(hash.slice(1)).scrollIntoView());
   else window.scrollTo(0, 0);
 }
 function record(role, door, action, note) {
@@ -315,7 +315,9 @@ function reviewView() {
         `<li><button data-row="${i}" aria-pressed="${i === s.selected}"><span class="door-id">${escape(row.id || "—")}</span><span class="room">${escape(row.location || "Unspecified location")}</span>${pill(lineState(row))}</button></li>`,
     )
     .join("");
-  return `<div class="work-grid"><article class="panel"><div class="panel-head"><h3>Drawing sheet</h3><span class="micro">${s.planSample ? "W-101 / Rev B" : "Visitor drawing"}</span></div>${sheet}
+  return `<div class="work-grid"><article class="panel"><div class="panel-head"><h3>Drawing sheet</h3><span class="micro">${s.planSample ? "W-101 / Rev B" : "Visitor drawing"}</span></div>
+ <p class="vision-mode"><strong>Browser preview</strong> · Pixel matching looks for single leaves with a 90° swing in PNG or JPEG plans. ${s.planSample ? "Sample IDs use known positions." : "Link the marks to your schedule manually."} <a href="door-recall.html?example=v27#review">Review offline Python detections from an SVG →</a></p>
+ ${sheet}
  <div class="inline-links">${button("Inspect sources", "sources", "textbtn")}${s.vision ? button("Review drawing links", "draw-links", "textbtn") : ""}${s.planURL ? `<a href="${escape(s.planURL)}" download="${escape(s.planSample ? "west-wing-plan.png" : s.planName)}">Download plan ↓</a>` : ""}</div></article>
  <article class="panel"><div class="panel-head"><h3>Opening register</h3><span class="micro">${s.rows.length} records</span></div><ul class="register">${register}</ul>
  <p class="hint">Select an opening to compare its drawing, schedule and specification.</p></article></div>${active ? detailView(active) : ""}`;
@@ -483,6 +485,7 @@ function importDialog() {
   showModal(
     "Import an enquiry pack",
     `<p>Use the sample formats below. Files are processed in this tab. Importing replaces the current workspace. Export its handover first to keep your work.</p><div class="inline-links">${sourceLink("schedule.csv", "CSV template")}${sourceLink("specification.txt", "TXT template")}${sourceLink("enquiry.txt", "English example")}${sourceLink("plan.png", "Test drawing")}</div>
+ <p class="vision-mode">This workspace pairs CSV and TXT with an optional image preview. For other formats, <a href="intake.html">read PDF and Excel</a> or <a href="door-recall.html?example=v27#review">open an SVG with its Python detector receipt</a>.</p>
  <form id="import-form"><label class="field">Project name<input id="import-name" required maxlength="80" placeholder="Project name"></label><label class="field">Door schedule · CSV<input id="import-csv" type="file" accept=".csv,text/csv" required></label><label class="field">Specification · TXT<input id="import-spec" type="file" accept=".txt,text/plain" required></label><label class="check"><input type="checkbox" id="import-natural"> Recognise supported English enquiry sentences</label><label class="field">Floor plan · PNG or JPEG (optional)<input id="import-plan" type="file" accept="image/png,image/jpeg"></label><p class="hint">One opening ID per schedule row. Use ID-prefixed field declarations, or select the English option and follow the example sentences. Text files up to 200 KB each. Plans up to 12 MiB, 24 megapixels and 16,384 pixels per edge. An omitted plan holds the budget.</p><div class="form-actions"><button class="button main">Open imported pack →</button>${button("Restore original sample", "reset-sample", "textbtn")}</div></form>`,
   );
 }

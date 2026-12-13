@@ -1,0 +1,2044 @@
+{
+  "schema": "leafline.extraction-assessment.v1",
+  "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+  "service": "Leafline /extract · hosted post-validation output",
+  "model": "gpt-6.2-sol",
+  "revision": "extract-v1.1",
+  "labelPolicy": "Original synthetic UK-style clauses. One labelled occurrence per value. Only listed literal alternatives at their declared zero-based UTF-16 offsets are accepted. Strict scores include context. Each label can match once.",
+  "coverage": {
+    "planned": 18,
+    "attempted": 18,
+    "scored": 18,
+    "failed": 0,
+    "notAttempted": 0
+  },
+  "metrics": {
+    "strict": {
+      "tp": 46,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.9583333333333334,
+      "recall": 0.8518518518518519,
+      "f1": 0.9019607843137255
+    },
+    "spansOnly": {
+      "tp": 47,
+      "fp": 1,
+      "fn": 7,
+      "precision": 0.9791666666666666,
+      "recall": 0.8703703703703703,
+      "f1": 0.9215686274509803
+    },
+    "byField": {
+      "opening": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.8888888888888888,
+        "f1": 0.9411764705882353
+      },
+      "fire": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.9375,
+        "recall": 0.8823529411764706,
+        "f1": 0.9090909090909091
+      },
+      "acoustic": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.875,
+        "f1": 0.9333333333333333
+      },
+      "dimensions": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "quantity": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8
+      },
+      "finish": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.8888888888888888,
+        "f1": 0.9411764705882353
+      }
+    },
+    "contextMatrix": {
+      "requested": {
+        "requested": 32,
+        "superseded": 0,
+        "uncertain": 1,
+        "missed": 4
+      },
+      "superseded": {
+        "requested": 0,
+        "superseded": 2,
+        "uncertain": 0,
+        "missed": 0
+      },
+      "uncertain": {
+        "requested": 0,
+        "superseded": 0,
+        "uncertain": 12,
+        "missed": 3
+      },
+      "extra": {
+        "requested": 1,
+        "superseded": 0,
+        "uncertain": 0,
+        "missed": 0
+      }
+    },
+    "sourceMethods": {
+      "model-verified": 32,
+      "model-and-literal": 11,
+      "literal-scan": 3,
+      "literal-review": 2
+    },
+    "citations": {
+      "cited": 48,
+      "unanchored": 0,
+      "exactFraction": 1,
+      "discarded": 9,
+      "wrongCurrent": 1
+    },
+    "abstention": {
+      "noFields": 3,
+      "emptyRate": 0.16666666666666666,
+      "noCurrent": 9,
+      "noCurrentRate": 0.5,
+      "shouldWithhold": 9,
+      "withheldCorrectly": 9,
+      "safeRate": 1,
+      "withheldOnCurrent": 0
+    }
+  },
+  "browserReplay": {
+    "holds": [
+      {
+        "id": "E10",
+        "start": 39,
+        "end": 44,
+        "before": "requested",
+        "after": "uncertain",
+        "reason": "The excerpt continues through “FD 60 S”. Check the separated suffix against the original before using this rating."
+      }
+    ],
+    "metrics": {
+      "strict": {
+        "tp": 46,
+        "fp": 2,
+        "fn": 8,
+        "precision": 0.9583333333333334,
+        "recall": 0.8518518518518519,
+        "f1": 0.9019607843137255
+      },
+      "spansOnly": {
+        "tp": 47,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.9791666666666666,
+        "recall": 0.8703703703703703,
+        "f1": 0.9215686274509803
+      },
+      "byField": {
+        "opening": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353
+        },
+        "fire": {
+          "tp": 15,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9375,
+          "recall": 0.8823529411764706,
+          "f1": 0.9090909090909091
+        },
+        "acoustic": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.875,
+          "f1": 0.9333333333333333
+        },
+        "dimensions": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "quantity": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8
+        },
+        "finish": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353
+        }
+      },
+      "contextMatrix": {
+        "requested": {
+          "requested": 32,
+          "superseded": 0,
+          "uncertain": 1,
+          "missed": 4
+        },
+        "superseded": {
+          "requested": 0,
+          "superseded": 2,
+          "uncertain": 0,
+          "missed": 0
+        },
+        "uncertain": {
+          "requested": 0,
+          "superseded": 0,
+          "uncertain": 12,
+          "missed": 3
+        },
+        "extra": {
+          "requested": 0,
+          "superseded": 0,
+          "uncertain": 1,
+          "missed": 0
+        }
+      },
+      "sourceMethods": {
+        "model-verified": 32,
+        "model-and-literal": 11,
+        "literal-scan": 3,
+        "literal-review": 2
+      },
+      "citations": {
+        "cited": 48,
+        "unanchored": 0,
+        "exactFraction": 1,
+        "discarded": 9,
+        "wrongCurrent": 0
+      },
+      "abstention": {
+        "noFields": 3,
+        "emptyRate": 0.16666666666666666,
+        "noCurrent": 9,
+        "noCurrentRate": 0.5,
+        "shouldWithhold": 9,
+        "withheldCorrectly": 9,
+        "safeRate": 1,
+        "withheldOnCurrent": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "title": "School corridor · current schedule",
+      "text": "L20 / Internal doorsets. Please supply door D21 to FD30S with oak veneer. Quantity 3. Provide 926 × 2040 mm leaves with Rw 35 dB.",
+      "gold": [
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "D21",
+              "start": 44,
+              "end": 47
+            },
+            {
+              "quote": "door D21",
+              "start": 39,
+              "end": 47
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "FD30S",
+              "start": 51,
+              "end": 56
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "oak veneer",
+              "start": 62,
+              "end": 72
+            }
+          ]
+        },
+        {
+          "field": "quantity",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "Quantity 3",
+              "start": 74,
+              "end": 84
+            }
+          ]
+        },
+        {
+          "field": "dimensions",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "926 × 2040 mm",
+              "start": 94,
+              "end": 107
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "Rw 35 dB",
+              "start": 120,
+              "end": 128
+            },
+            {
+              "quote": "35 dB",
+              "start": 123,
+              "end": 128
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E01",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:20.318Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "opening",
+              "quote": "door D21",
+              "start": 39,
+              "end": 47,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "fire",
+              "quote": "FD30S",
+              "start": 51,
+              "end": 56,
+              "context": "requested",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "finish",
+              "quote": "oak veneer",
+              "start": 62,
+              "end": 72,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "quantity",
+              "quote": "Quantity 3",
+              "start": 74,
+              "end": 84,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "dimensions",
+              "quote": "926 × 2040 mm",
+              "start": 94,
+              "end": 107,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "acoustic",
+              "quote": "Rw 35 dB",
+              "start": 120,
+              "end": 128,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 4,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 5,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E02",
+      "title": "Music room · multiline brief",
+      "text": "Room data sheet / music practice\nSpecify DR-104 to FD60S.\nProvide 42 dB Rw.\nSupply two doorsets in ash veneer.",
+      "gold": [
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "DR-104",
+              "start": 41,
+              "end": 47
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "FD60S",
+              "start": 51,
+              "end": 56
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "42 dB Rw",
+              "start": 66,
+              "end": 74
+            },
+            {
+              "quote": "42 dB",
+              "start": 66,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "field": "quantity",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "two doorsets",
+              "start": 83,
+              "end": 95
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "ash veneer",
+              "start": 99,
+              "end": 109
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E02",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:27.183Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "opening",
+              "quote": "DR-104",
+              "start": 41,
+              "end": 47,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "fire",
+              "quote": "FD60S",
+              "start": 51,
+              "end": 56,
+              "context": "requested",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "acoustic",
+              "quote": "42 dB Rw",
+              "start": 66,
+              "end": 74,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "quantity",
+              "quote": "two doorsets",
+              "start": 83,
+              "end": 95,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "finish",
+              "quote": "ash veneer",
+              "start": 99,
+              "end": 109,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 4,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E03",
+      "title": "Revised fire rating",
+      "text": "For the science wing, the superseded schedule required FD30. The revised instruction requires FD60S for door D42.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "superseded",
+          "allowed": [
+            {
+              "quote": "FD30",
+              "start": 55,
+              "end": 59
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "FD60S",
+              "start": 94,
+              "end": 99
+            }
+          ]
+        },
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "door D42",
+              "start": 104,
+              "end": 112
+            },
+            {
+              "quote": "D42",
+              "start": 109,
+              "end": 112
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E03",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:30.971Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD30",
+              "start": 55,
+              "end": 59,
+              "context": "superseded",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "fire",
+              "quote": "FD60S",
+              "start": 94,
+              "end": 99,
+              "context": "requested",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "opening",
+              "quote": "door D42",
+              "start": 104,
+              "end": 112,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E04",
+      "title": "Conflicting schedule and specification",
+      "text": "The door schedule requires FD30S. The project specification requires FD60S for the same opening. Clarification outstanding.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD30S",
+              "start": 27,
+              "end": 32
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD60S",
+              "start": 69,
+              "end": 74
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E04",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:32.571Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD30S",
+              "start": 27,
+              "end": 32,
+              "context": "uncertain",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "fire",
+              "quote": "FD60S",
+              "start": 69,
+              "end": 74,
+              "context": "uncertain",
+              "method": "model-and-literal"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E05",
+      "title": "Unresolved acoustic and fire targets",
+      "text": "Fire rating TBC. Acoustic target is still awaiting confirmation. Hold pricing until the architect replies.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "Fire rating TBC",
+              "start": 0,
+              "end": 15
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "Acoustic target is still awaiting confirmation",
+              "start": 17,
+              "end": 63
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E05",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:33.991Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [],
+          "discarded": 2
+        }
+      },
+      "review": {
+        "matches": [],
+        "missed": [
+          0,
+          1
+        ],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E06",
+      "title": "Mixed metres and millimetres",
+      "text": "Please price opening D56. Supply 0.926 m × 2040 mm leaves with a factory-primed finish. The acoustic target is 33 dB.",
+      "gold": [
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "D56",
+              "start": 21,
+              "end": 24
+            },
+            {
+              "quote": "opening D56",
+              "start": 13,
+              "end": 24
+            }
+          ]
+        },
+        {
+          "field": "dimensions",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "0.926 m × 2040 mm",
+              "start": 33,
+              "end": 50
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "factory-primed",
+              "start": 65,
+              "end": 79
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "33 dB",
+              "start": 111,
+              "end": 116
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E06",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:35.224Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "opening",
+              "quote": "D56",
+              "start": 21,
+              "end": 24,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "acoustic",
+              "quote": "33 dB",
+              "start": 111,
+              "end": 116,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 2
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [
+          1,
+          2
+        ],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E07",
+      "title": "Conditional alternative",
+      "text": "Could the contractor supply FD90S with walnut veneer if the change is approved? The change is awaiting confirmation.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD90S",
+              "start": 28,
+              "end": 33
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "walnut veneer",
+              "start": 39,
+              "end": 52
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E07",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:37.165Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD90S",
+              "start": 28,
+              "end": 33,
+              "context": "uncertain",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "finish",
+              "quote": "walnut veneer",
+              "start": 39,
+              "end": 52,
+              "context": "uncertain",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E08",
+      "title": "Withdrawn finish and new quantity",
+      "text": "The previous finish was white laminate. Please use black HPL for D80. Qty: 4.",
+      "gold": [
+        {
+          "field": "finish",
+          "context": "superseded",
+          "allowed": [
+            {
+              "quote": "white laminate",
+              "start": 24,
+              "end": 38
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "black HPL",
+              "start": 51,
+              "end": 60
+            }
+          ]
+        },
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "D80",
+              "start": 65,
+              "end": 68
+            }
+          ]
+        },
+        {
+          "field": "quantity",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "Qty: 4",
+              "start": 70,
+              "end": 76
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E08",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:38.548Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "finish",
+              "quote": "white laminate",
+              "start": 24,
+              "end": 38,
+              "context": "superseded",
+              "method": "model-verified"
+            },
+            {
+              "field": "finish",
+              "quote": "black HPL",
+              "start": 51,
+              "end": 60,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "opening",
+              "quote": "D80",
+              "start": 65,
+              "end": 68,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "quantity",
+              "quote": "Qty: 4",
+              "start": 70,
+              "end": 76,
+              "context": "uncertain",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "wrong-context"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E09",
+      "title": "Floor-based project mark",
+      "text": "Please price door L1-04 to FD30S and supply 826mm x 2040mm leaves. Provide an oak veneer finish.",
+      "gold": [
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "L1-04",
+              "start": 18,
+              "end": 23
+            },
+            {
+              "quote": "door L1-04",
+              "start": 13,
+              "end": 23
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "FD30S",
+              "start": 27,
+              "end": 32
+            }
+          ]
+        },
+        {
+          "field": "dimensions",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "826mm x 2040mm",
+              "start": 44,
+              "end": 58
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "oak veneer",
+              "start": 78,
+              "end": 88
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E09",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:40.056Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD30S",
+              "start": 27,
+              "end": 32,
+              "context": "requested",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "dimensions",
+              "quote": "826mm x 2040mm",
+              "start": 44,
+              "end": 58,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "finish",
+              "quote": "oak veneer",
+              "start": 78,
+              "end": 88,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 1
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [
+          0
+        ],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E10",
+      "title": "Space and decimal notation",
+      "text": "Classroom instruction. Supply DR_17 at FD 60 S. Provide Rw 37.5 dB. Specify 1026 x 2100 mm.",
+      "gold": [
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "DR_17",
+              "start": 30,
+              "end": 35
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "FD 60 S",
+              "start": 39,
+              "end": 46
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "Rw 37.5 dB",
+              "start": 56,
+              "end": 66
+            },
+            {
+              "quote": "37.5 dB",
+              "start": 59,
+              "end": 66
+            }
+          ]
+        },
+        {
+          "field": "dimensions",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "1026 x 2100 mm",
+              "start": 76,
+              "end": 90
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E10",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:41.871Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "opening",
+              "quote": "DR_17",
+              "start": 30,
+              "end": 35,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "fire",
+              "quote": "FD 60",
+              "start": 39,
+              "end": 44,
+              "context": "requested",
+              "method": "literal-scan"
+            },
+            {
+              "field": "acoustic",
+              "quote": "Rw 37.5 dB",
+              "start": 56,
+              "end": 66,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "dimensions",
+              "quote": "1026 x 2100 mm",
+              "start": 76,
+              "end": 90,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 1
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": null,
+            "outcome": "unexpected"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [
+          1
+        ],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E11",
+      "title": "Explicitly excluded ratings",
+      "text": "Do not price FD60S for this room. FD30S is also excluded until the brief is agreed.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD60S",
+              "start": 13,
+              "end": 18
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD30S",
+              "start": 34,
+              "end": 39
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E11",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:43.506Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD60S",
+              "start": 13,
+              "end": 18,
+              "context": "uncertain",
+              "method": "literal-scan"
+            },
+            {
+              "field": "fire",
+              "quote": "FD30S",
+              "start": 34,
+              "end": 39,
+              "context": "uncertain",
+              "method": "literal-scan"
+            }
+          ],
+          "discarded": 2
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E12",
+      "title": "Programme note · no door data",
+      "text": "Issue the revised minutes on 14 May. The meeting will start at 10:30 in classroom 4.",
+      "gold": [],
+      "receipt": {
+        "id": "E12",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:45.075Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E13",
+      "title": "Competing acoustic targets",
+      "text": "The room sheet requests 35 dB Rw. The current door schedule requests 40 dB Rw for that opening. The discrepancy is unresolved.",
+      "gold": [
+        {
+          "field": "acoustic",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "35 dB Rw",
+              "start": 24,
+              "end": 32
+            },
+            {
+              "quote": "35 dB",
+              "start": 24,
+              "end": 29
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "40 dB Rw",
+              "start": 69,
+              "end": 77
+            },
+            {
+              "quote": "40 dB",
+              "start": 69,
+              "end": 74
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E13",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:46.050Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "acoustic",
+              "quote": "35 dB Rw",
+              "start": 24,
+              "end": 32,
+              "context": "uncertain",
+              "method": "model-verified"
+            },
+            {
+              "field": "acoustic",
+              "quote": "40 dB Rw",
+              "start": 69,
+              "end": 77,
+              "context": "uncertain",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E14",
+      "title": "Repeated fire code · unresolved instruction",
+      "text": "Is FD30S still required? The note also says FD30S but the updated drawing is pending.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD30S",
+              "start": 3,
+              "end": 8
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD30S",
+              "start": 44,
+              "end": 49
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E14",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:47.483Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD30S",
+              "start": 3,
+              "end": 8,
+              "context": "uncertain",
+              "method": "literal-review"
+            },
+            {
+              "field": "fire",
+              "quote": "FD30S",
+              "start": 44,
+              "end": 49,
+              "context": "uncertain",
+              "method": "literal-review"
+            }
+          ],
+          "discarded": 1
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E15",
+      "title": "Quantities and separated dimensions",
+      "text": "Supply three doorsets for opening D-110. Required size 926 mm × 2110 mm. Specify paint-grade leaves.",
+      "gold": [
+        {
+          "field": "quantity",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "three doorsets",
+              "start": 7,
+              "end": 21
+            }
+          ]
+        },
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "D-110",
+              "start": 34,
+              "end": 39
+            },
+            {
+              "quote": "opening D-110",
+              "start": 26,
+              "end": 39
+            }
+          ]
+        },
+        {
+          "field": "dimensions",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "926 mm × 2110 mm",
+              "start": 55,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "paint-grade",
+              "start": 81,
+              "end": 92
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E15",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:48.661Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "quantity",
+              "quote": "three doorsets",
+              "start": 7,
+              "end": 21,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "opening",
+              "quote": "D-110",
+              "start": 34,
+              "end": 39,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "dimensions",
+              "quote": "926 mm × 2110 mm",
+              "start": 55,
+              "end": 71,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "finish",
+              "quote": "paint-grade",
+              "start": 81,
+              "end": 92,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E16",
+      "title": "Room acoustics · no doorset requirement",
+      "text": "In the classroom, the ventilation system produces 38 dB during the test. This note concerns the fan only.",
+      "gold": [],
+      "receipt": {
+        "id": "E16",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:50.773Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [],
+        "missed": [],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    },
+    {
+      "id": "E17",
+      "title": "Client variation · unrelated deadline",
+      "text": "Variation 06, return by 17:00. Please supply D07A to FD60 with natural oak veneer. Provide 36 dB Rw. Quantity of 2.",
+      "gold": [
+        {
+          "field": "opening",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "D07A",
+              "start": 45,
+              "end": 49
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "FD60",
+              "start": 53,
+              "end": 57
+            }
+          ]
+        },
+        {
+          "field": "finish",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "natural oak veneer",
+              "start": 63,
+              "end": 81
+            }
+          ]
+        },
+        {
+          "field": "acoustic",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "36 dB Rw",
+              "start": 91,
+              "end": 99
+            },
+            {
+              "quote": "36 dB",
+              "start": 91,
+              "end": 96
+            }
+          ]
+        },
+        {
+          "field": "quantity",
+          "context": "requested",
+          "allowed": [
+            {
+              "quote": "Quantity of 2",
+              "start": 101,
+              "end": 114
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E17",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:51.808Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "opening",
+              "quote": "D07A",
+              "start": 45,
+              "end": 49,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "fire",
+              "quote": "FD60",
+              "start": 53,
+              "end": 57,
+              "context": "requested",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "finish",
+              "quote": "natural oak veneer",
+              "start": 63,
+              "end": 81,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "acoustic",
+              "quote": "36 dB Rw",
+              "start": 91,
+              "end": 99,
+              "context": "requested",
+              "method": "model-verified"
+            },
+            {
+              "field": "quantity",
+              "quote": "Quantity of 2",
+              "start": 101,
+              "end": 114,
+              "context": "requested",
+              "method": "model-verified"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 2,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 3,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 4,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [],
+        "expectedCurrent": true,
+        "returnedCurrent": true
+      }
+    },
+    {
+      "id": "E18",
+      "title": "Unresolved alternatives and metric size",
+      "text": "Quote ref 42. Would either FD30 or FD60 be acceptable? The provisional 0.9 m x 2.1 m dimensions are subject to survey.",
+      "gold": [
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD30",
+              "start": 27,
+              "end": 31
+            }
+          ]
+        },
+        {
+          "field": "fire",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "FD60",
+              "start": 35,
+              "end": 39
+            }
+          ]
+        },
+        {
+          "field": "dimensions",
+          "context": "uncertain",
+          "allowed": [
+            {
+              "quote": "0.9 m x 2.1 m",
+              "start": 71,
+              "end": 84
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "id": "E18",
+        "corpusSha256": "6d271168677e9ef69c02e162415544ae8191faec2dbdec079a38a1bb30c87988",
+        "observedUtc": "2026-12-13T22:45:53.817Z",
+        "status": 200,
+        "result": {
+          "mode": "live",
+          "model": "gpt-6.2-sol",
+          "revision": "extract-v1.1",
+          "fields": [
+            {
+              "field": "fire",
+              "quote": "FD30",
+              "start": 27,
+              "end": 31,
+              "context": "uncertain",
+              "method": "model-and-literal"
+            },
+            {
+              "field": "fire",
+              "quote": "FD60",
+              "start": 35,
+              "end": 39,
+              "context": "uncertain",
+              "method": "model-and-literal"
+            }
+          ],
+          "discarded": 0
+        }
+      },
+      "review": {
+        "matches": [
+          {
+            "grounded": true,
+            "label": 0,
+            "outcome": "correct"
+          },
+          {
+            "grounded": true,
+            "label": 1,
+            "outcome": "correct"
+          }
+        ],
+        "missed": [
+          2
+        ],
+        "expectedCurrent": false,
+        "returnedCurrent": false
+      }
+    }
+  ]
+}

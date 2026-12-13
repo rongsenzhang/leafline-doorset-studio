@@ -1,4 +1,4 @@
-import {doorMark,scopeKey} from "./intake-model.mjs";
+import {doorMark,scheduleMark,scopeKey} from "./intake-model.mjs";
 
 // Packed path opcodes are pinned to Mozilla PDF.js 6.5.438 DrawOPS. The
 // display-list ordinal identifies this reader's operator, not a CAD entity ID.
@@ -52,6 +52,36 @@ function nearCurves(mark,paths) {
   return near.sort((a,b)=>a.distancePoints-b.distancePoints || a.operator-b.operator).slice(0,3);
 }
 
+export function scopedDrawing(drawing, registered) {
+  const issues = [...drawing.issues];
+  const excluded = new Map();
+  const records = drawing.records.filter(({key,page}) => {
+    if (doorMark(key.mark) || registered(key,key.mark)) return true;
+    if (drawing.format === "PDF" && registered.hasLabel?.(key.mark)) {
+      if (!excluded.has(page)) excluded.set(page,{scope:key, marks:new Set()});
+      excluded.get(page).marks.add(key.mark);
+    }
+    return false;
+  });
+  if (drawing.format === "PDF") {
+    const present = new Set(records.map(row => row.page));
+    for (const {page} of drawing.pages) {
+      const mismatch = excluded.get(page);
+      if (mismatch) {
+        const {scope, marks} = mismatch;
+        const labels = [...marks].slice(0,8).join(", ") + (marks.size > 8 ? " and "+(marks.size-8)+" more" : "");
+        issues.push({code:"other-scope-label",message:"PDF page "+page+" ("+scope.project+" / "+scope.level+
+          ") · Excluded "+labels+". The selected worksheets list these marks only in a different project or level."});
+      }
+      if (!present.has(page)) issues.push({code:"no-page-labels", message:"PDF page "+page+" contains no matching standalone labels. Review the source or supply an OCR receipt."});
+    }
+    for (const row of records) row.nearbyCurveCandidates ??= nearCurves(row,drawing.curvesByPage[row.page-1]);
+  } else if (records.length !== drawing.records.length) {
+    issues.push({code:"unmatched-adapter-label",message:(drawing.records.length-records.length)+" non-standard receipt labels have no worksheet match in the same project and level."});
+  }
+  return {records,issues};
+}
+
 export async function readPdf(bytes,context) {
   if (bytes.byteLength > 16*1024*1024) throw Error("Choose a PDF under 16 MiB.");
   const pdf = await import("./intake-vendor/pdf.mjs");
@@ -62,13 +92,14 @@ export async function readPdf(bytes,context) {
   try {
     document = await loading.promise;
     if (document.numPages > 20) throw Error("The drawing exceeds the 20-page limit.");
-    const records=[],issues=[],pages=[];
+    const records=[],issues=[],pages=[],curvesByPage=[];
     let items = 0;
     for (let n=1;n<=document.numPages;n++) {
       const page = await document.getPage(n), viewport = page.getViewport({scale:1});
       const content = await page.getTextContent();
       const {summary,curves}=await vectorEvidence(page,viewport,pdf);
       pages.push(summary);
+      curvesByPage.push(curves);
       items += content.items.length;
       if (items > 80000) throw Error("The drawing exceeds the text-item limit.");
       const scope = {...context};
@@ -82,9 +113,8 @@ export async function readPdf(bytes,context) {
         if (vals.length>1) throw Error("PDF page "+n+" names multiple "+field+" values. Split the drawing by scope.");
         if (vals.length) scope[field]=vals[0];
       }
-      const before = records.length;
       for (const item of content.items) {
-        const mark = doorMark(item.str);
+        const mark = scheduleMark(item.str);
         if (!mark) continue;
         const matrix = pdf.Util.transform(viewport.transform,item.transform);
         const [a,b,c,d,ox,oy] = matrix, advance = Math.max(1,Math.hypot(a,b));
@@ -99,10 +129,8 @@ export async function readPdf(bytes,context) {
           width:Math.max(...xs)-x,height:Math.max(...ys)-y,pageWidth:viewport.width,pageHeight:viewport.height,
           locator:"PDF page "+n+" · standalone text label",coordinateUnit:"PDF points at viewport scale 1"});
       }
-      if (records.length===before) issues.push({code:"no-page-labels",message:"PDF page "+n+" contains no supported standalone door labels. Review the drawing or supply an OCR receipt."});
-      for(let index=before;index<records.length;index++) records[index].nearbyCurveCandidates=nearCurves(records[index],curves);
     }
-    return {records,issues,pages,document,dispose:() => loading.destroy(),format:"PDF"};
+    return {records,issues,pages,curvesByPage,document,dispose:() => loading.destroy(),format:"PDF"};
   } catch (error) {
     await loading.destroy();
     throw error;
@@ -116,10 +144,11 @@ export function readAdapter(text,context) {
       !Array.isArray(doc.marks) || doc.marks.length>10000) throw Error("Unsupported drawing receipt. Use a leafline.drawing-marks.v1 export.");
   const records=[], issues=[];
   for (const [index, item] of doc.marks.entries()) {
-    const mark = doorMark(item?.mark);
+    // Numeric JSON values may have lost significant leading or trailing zeros.
+    const mark = typeof item?.mark === "string" ? scheduleMark(item.mark) : null;
     if (!mark || !item.locator || typeof item.locator!=="string" || item.locator.length>1000 ||
        !(typeof item.entityId==="string" && item.entityId || Number.isInteger(item.page) && item.page>0)) {
-      issues.push({code:"invalid-adapter-mark",message:"Check drawing receipt record "+(index+1)+" and its source locator."});
+      issues.push({code:"invalid-adapter-mark",message:"Check the text mark and source locator in drawing receipt record "+(index+1)+"."});
       continue;
     }
     const project=item.project ?? context.project, level=item.level ?? context.level;
@@ -141,5 +170,10 @@ export function readAdapter(text,context) {
     if (typeof warning==="string") issues.push({code:"adapter-warning",message:warning.slice(0,1000)});
   }
   if (!records.length) issues.push({code:"empty-drawing",message:"The drawing receipt contains no supported opening records."});
-  return {records,issues,format:src.format,original:{name:src.name,sha256:src.sha256,format:src.format}};
+  const original={name:src.name,sha256:src.sha256,format:src.format};
+  if (src.markListSha256!==undefined) {
+    if (!/^[a-f0-9]{64}$/i.test(src.markListSha256)) throw Error("Invalid schedule mark list fingerprint.");
+    original.markListSha256=src.markListSha256;
+  }
+  return {records,issues,format:src.format,original};
 }

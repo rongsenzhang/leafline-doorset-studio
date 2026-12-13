@@ -1,0 +1,60 @@
+{
+  "schema": "leafline.authored-plan-intent.v28",
+  "source": {
+    "sha256": "d22a4f553fa9a254c511936d6c972788711e35875f6d95b8469993dc88bba6a1",
+    "viewBox": [
+      0,
+      0,
+      140,
+      80
+    ]
+  },
+  "purpose": "An original four-opening exercise selected after the v2.7 model was frozen. This is a demonstration of detector stages, separate from the measured holdout.",
+  "coordinateSpace": "source-viewBox",
+  "openings": [
+    {
+      "id": "A",
+      "type": "sliding",
+      "box": [
+        24,
+        20.55,
+        42,
+        21.81
+      ],
+      "location": "North partition"
+    },
+    {
+      "id": "B",
+      "type": "sliding",
+      "box": [
+        80,
+        40,
+        92,
+        40.72
+      ],
+      "location": "East partition"
+    },
+    {
+      "id": "C",
+      "type": "sliding",
+      "box": [
+        41,
+        59,
+        53,
+        59.72
+      ],
+      "location": "South partition"
+    },
+    {
+      "id": "D",
+      "type": "sliding",
+      "box": [
+        96,
+        21,
+        106,
+        21.76
+      ],
+      "location": "North-east partition, single leaf with a travel arrow"
+    }
+  ]
+}

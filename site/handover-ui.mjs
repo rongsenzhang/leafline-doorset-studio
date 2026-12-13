@@ -1,7 +1,7 @@
 import {loadQuoteCase} from "./quote-case.mjs";
 import * as assembly from "./assembly.mjs";
 import * as hardware from "./hardware-case.mjs";
-import {roles,decisions,reasons,maxBytes,readJSON,workedSource,openRecord,restore,verifyLedger,decided,exportReview,traceId} from "./handover-domain.mjs";
+import {roles,decisions,reasons,maxBytes,readJSON,workedSource,combinedSource,openRecord,restore,verifyLedger,decided,exportReview,traceId} from "./handover-domain.mjs";
 import {openStore,token} from "./handover-store.mjs";
 import {labelSVG,locator,tracePattern} from "./handover-qr.mjs";
 
@@ -220,6 +220,21 @@ await act(async()=>{
   try{store=await openStore();}catch{store=null;}
   if(location.hash.startsWith("#trace-")) {
     await resolveTrace();return;
+  }
+  if(location.hash==="#combined") {
+    const key="leafline.assembly.combined.v1";
+    const pending=sessionStorage.getItem(key);
+    if (!pending) {
+      await refreshSaved();
+      message("Open the combined case in Evidence and send it to Handover, or select a saved review below.");
+      return;
+    }
+    const {source}=await combinedSource(readJSON(pending));
+    currentRole="Technical";
+    await select(await openRecord(source,dependencies));
+    history.replaceState(null,"","#trace-"+traceId(record,0));
+    sessionStorage.removeItem(key);
+    return;
   }
   const assemblyMark=location.hash.match(/^#assembly-(D03|D08|D11)$/)?.[1];
   if(assemblyMark) { $("example").value=assemblyMark; await select(await example(assemblyMark));return; }
